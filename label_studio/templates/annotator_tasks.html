@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block divider %}
+{% endblock %}
+
+{% block frontend_settings %}
+  {
+    breadcrumbs: [
+      {
+        title: "我的标注任务"
+      }
+    ],
+  }
+{% endblock %}
+
+{% block content %}
+<div class="full_content">
+  <div id="annotator-tasks-app">
+    <!-- React app will be mounted here -->
+  </div>
+</div>
+{% endblock %}

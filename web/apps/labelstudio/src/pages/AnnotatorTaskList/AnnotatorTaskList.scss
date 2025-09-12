@@ -1,0 +1,269 @@
+@import '../../themes/default/variables';
+
+.annotator-task-list {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  &--loading {
+    .annotator-task-list__loading-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 400px;
+      gap: 16px;
+
+      .annotator-task-list__loading-text {
+        color: var(--text-secondary);
+        font-size: 16px;
+      }
+    }
+  }
+
+  &--error {
+    .annotator-task-list__error-container {
+      text-align: center;
+      padding: 40px;
+      color: var(--error-color);
+      border: 1px solid var(--error-border);
+      border-radius: 8px;
+      background-color: var(--error-bg);
+
+      .annotator-task-list__error-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .annotator-task-list__error-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .annotator-task-list__error-message {
+        font-size: 16px;
+        margin-bottom: 20px;
+        color: var(--text-secondary);
+      }
+    }
+  }
+
+  &__header {
+    margin-bottom: 30px;
+
+    .annotator-task-list__title {
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .annotator-task-list__subtitle {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+
+  &__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 0;
+
+    .annotator-task-list__task-count {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .annotator-task-list__actions {
+      display: flex;
+      gap: 10px;
+    }
+  }
+}
+
+// TaskFilterBar 样式
+.task-filter-bar {
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 15px;
+
+    .task-filter-bar__title {
+      margin: 0;
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .task-filter-bar__status-filters {
+      display: flex;
+      gap: 10px;
+    }
+  }
+
+  &__search-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .task-filter-bar__search-label {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .task-filter-bar__search-input {
+      input {
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        font-size: 14px;
+        min-width: 250px;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+
+        &:focus {
+          outline: none;
+          border-color: var(--primary-color);
+          box-shadow: 0 0 0 2px var(--primary-color-alpha);
+        }
+
+        &::placeholder {
+          color: var(--text-tertiary);
+        }
+      }
+    }
+  }
+}
+
+// TaskTable 样式
+.task-table {
+  &--empty {
+    .task-table__empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-secondary);
+
+      .task-table__icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .task-table__title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text-primary);
+      }
+
+      .task-table__description {
+        font-size: 16px;
+        margin: 0;
+      }
+    }
+  }
+
+  &__table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-primary);
+      border-radius: 8px;
+      overflow: hidden;
+
+      th {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+        font-weight: 600;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+      }
+
+      td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border-light);
+        color: var(--text-primary);
+
+        .task-table__task-title {
+          font-weight: 500;
+        }
+      }
+
+      tbody tr {
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: var(--bg-hover);
+        }
+
+        &:last-child td {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+}
+
+// StatusTag 样式
+.status-tag {
+  &__label {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 60px;
+  }
+
+  &--pending .status-tag__label {
+    color: #ff9500;
+    background-color: #fff3e0;
+    border: 1px solid #ff9500;
+  }
+
+  &--in-progress .status-tag__label {
+    color: #2196f3;
+    background-color: #e3f2fd;
+    border: 1px solid #2196f3;
+  }
+
+  &--completed .status-tag__label {
+    color: #4caf50;
+    background-color: #e8f5e8;
+    border: 1px solid #4caf50;
+  }
+
+  &--skipped .status-tag__label {
+    color: #9e9e9e;
+    background-color: #f5f5f5;
+    border: 1px solid #9e9e9e;
+  }
+
+  &--unknown .status-tag__label {
+    color: #666;
+    background-color: #f0f0f0;
+    border: 1px solid #666;
+  }
+}

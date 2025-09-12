@@ -1,0 +1,23 @@
+var _path, _path2;
+function _extends() { _extends = Object.assign ? Object.assign.bind() : function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; }; return _extends.apply(this, arguments); }
+import * as React from "react";
+import { forwardRef } from "react";
+var SvgTasks = function SvgTasks(props, ref) {
+  return /*#__PURE__*/React.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 96,
+    height: 96,
+    className: "tasks_svg__icon",
+    viewBox: "0 0 1024 1024",
+    ref: ref
+  }, props), _path || (_path = /*#__PURE__*/React.createElement("path", {
+    fill: "#979797",
+    d: "m666.304 473.536-175.616 192a32.101 32.101 0 0 1-23.648 10.4h-.16a32.064 32.064 0 0 1-23.68-10.688l-85.728-96a32 32 0 1 1 47.744-42.624l62.112 69.6L619.04 430.336a32.032 32.032 0 0 1 47.264 43.2m133.568-312.32H736c-.064 0 0 20.544 0 32.32v63.36a64.16 64.16 0 0 1-63.808 64.384h-320.32A64.16 64.16 0 0 1 288 256.928v-63.36c0-11.84-.128-21.472-.128-32.32h-64.128A63.808 63.808 0 0 0 160 224.96v576.512c0 35.168 28.576 63.744 63.744 63.744H800.32A63.808 63.808 0 0 0 864 801.504V224.96c0-35.136-28.8-63.744-64.128-63.744"
+  })), _path2 || (_path2 = /*#__PURE__*/React.createElement("path", {
+    fill: "#979797",
+    d: "M668.608 149.44a42.56 42.56 0 0 0-36.8-21.44H395.84c-15.776 0-29.44 8.64-36.864 21.408a43.136 43.136 0 0 0-6.016 21.728v42.496c0 23.84 19.2 43.2 42.88 43.2h235.968c23.616 0 42.816-19.36 42.816-43.2v-42.496c0-8-2.272-15.264-6.016-21.696"
+  })));
+};
+var ForwardRef = /*#__PURE__*/forwardRef(SvgTasks);
+export { ForwardRef as ReactComponent };
+export default "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/PjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+PHN2ZyB0PSIxNzU3NjY1NzI3NTMxIiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjI1MTYiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiPjxwYXRoIGQ9Ik02NjYuMzA0IDQ3My41MzZsLTE3NS42MTYgMTkyYy02LjA4IDYuNjI0LTE0LjY1NiAxMC40LTIzLjY0OCAxMC40aC0wLjE2YTMyLjA2NCAzMi4wNjQgMCAwIDEtMjMuNjgtMTAuNjg4bC04NS43MjgtOTZhMzIgMzIgMCAxIDEgNDcuNzQ0LTQyLjYyNGw2Mi4xMTIgNjkuNiAxNTEuNzEyLTE2NS44ODhhMzIuMDMyIDMyLjAzMiAwIDAgMSA0Ny4yNjQgNDMuMm0xMzMuNTY4LTMxMi4zMkg3MzZjLTAuMDY0IDAgMCAyMC41NDQgMCAzMi4zMnY2My4zNmE2NC4xNiA2NC4xNiAwIDAgMS02My44MDggNjQuMzg0aC0zMjAuMzJBNjQuMTYgNjQuMTYgMCAwIDEgMjg4IDI1Ni45Mjh2LTYzLjM2YzAtMTEuODQtMC4xMjgtMjEuNDcyLTAuMTI4LTMyLjMySDIyMy43NDRBNjMuODA4IDYzLjgwOCAwIDAgMCAxNjAgMjI0Ljk2djU3Ni41MTJjMCAzNS4xNjggMjguNTc2IDYzLjc0NCA2My43NDQgNjMuNzQ0SDgwMC4zMkE2My44MDggNjMuODA4IDAgMCAwIDg2NCA4MDEuNTA0VjIyNC45NmMwLTM1LjEzNi0yOC44LTYzLjc0NC02NC4xMjgtNjMuNzQ0IiBmaWxsPSIjOTc5Nzk3IiBwLWlkPSIyNTE3Ij48L3BhdGg+PHBhdGggZD0iTTY2OC42MDggMTQ5LjQ0YTQyLjU2IDQyLjU2IDAgMCAwLTM2LjgtMjEuNDRIMzk1Ljg0Yy0xNS43NzYgMC0yOS40NCA4LjY0LTM2Ljg2NCAyMS40MDhhNDMuMTM2IDQzLjEzNiAwIDAgMC02LjAxNiAyMS43Mjh2NDIuNDk2YzAgMjMuODQgMTkuMiA0My4yIDQyLjg4IDQzLjJoMjM1Ljk2OGMyMy42MTYgMCA0Mi44MTYtMTkuMzYgNDIuODE2LTQzLjJWMTcxLjEzNmMwLTgtMi4yNzItMTUuMjY0LTYuMDE2LTIxLjY5NiIgZmlsbD0iIzk3OTc5NyIgcC1pZD0iMjUxOCI+PC9wYXRoPjwvc3ZnPg==";

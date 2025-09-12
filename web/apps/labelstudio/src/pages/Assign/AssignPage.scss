@@ -1,0 +1,468 @@
+.assign-page {
+  padding: 24px;
+  height: 100vh;
+  overflow: hidden;
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+  }
+
+  &__header {
+    margin-bottom: 24px;
+    
+    h1 {
+      margin: 0 0 8px 0;
+      color: #1f2937;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 16px;
+    }
+  }
+
+  &__main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    height: calc(100vh - 140px);
+  }
+
+  &__projects-panel,
+  &__workspaces-panel {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  &__panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+  }
+
+  &__selected-workspace {
+    font-size: 14px;
+    color: #059669;
+    font-weight: 500;
+  }
+
+  &__projects-list,
+  &__workspaces-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  &__project-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+    overflow: hidden;
+
+    &--selected {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+  }
+
+  &__project-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #f8faff;
+    }
+  }
+
+  &__project-checkbox {
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+  }
+
+  &__project-info {
+    flex: 1;
+  }
+
+  &__project-title {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  &__project-description {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  &__project-stats {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  &__expand-button {
+    padding: 4px 8px;
+    color: #6b7280;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #e5e7eb;
+      color: #374151;
+    }
+  }
+
+  &__project-tasks {
+    border-top: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    padding: 12px;
+  }
+
+  &__tasks-header {
+    margin-bottom: 8px;
+
+    h4 {
+      margin: 0;
+      font-size: 14px;
+      color: #374151;
+      font-weight: 600;
+    }
+  }
+
+  &__tasks-list {
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  &__task-item {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  &__task-id {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+  }
+
+  &__task-data {
+    color: #6b7280;
+    margin-bottom: 4px;
+    word-break: break-word;
+  }
+
+  &__task-status {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  &__no-tasks {
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+    padding: 20px;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__workspace-item {
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &:hover {
+      border-color: #3b82f6;
+      background-color: #f8faff;
+    }
+
+    &--selected {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+  }
+
+  &__workspace-info {
+    flex: 1;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+  }
+
+  &__workspace-title {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  &__workspace-description {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  &__workspace-stats {
+    color: #9ca3af;
+    font-size: 12px;
+  }
+
+  &__workspace-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__assign-section {
+    padding: 20px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__assign-summary {
+    font-size: 14px;
+    color: #6b7280;
+    text-align: center;
+  }
+
+  &__empty-projects,
+  &__empty-workspaces {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: #9ca3af;
+    font-style: italic;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    gap: 16px;
+
+    p {
+      color: #dc2626;
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+}
+
+// 工作区设置弹窗样式
+.workspace-settings-modal {
+  .modal-content {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .settings-section {
+    margin-bottom: 24px;
+
+    h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .section-content {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 16px;
+      background-color: #f9fafb;
+    }
+
+    .member-item,
+    .project-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .member-info,
+      .project-info {
+        flex: 1;
+
+        .member-name,
+        .project-title {
+          font-weight: 600;
+          color: #1f2937;
+          margin-bottom: 4px;
+        }
+
+        .member-details,
+        .project-details {
+          font-size: 12px;
+          color: #6b7280;
+        }
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #9ca3af;
+      font-style: italic;
+      padding: 20px;
+    }
+  }
+
+  .assignment-section {
+    .assignment-info {
+      background-color: #f3f4f6;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #374151;
+    }
+  }
+}
+
+// 添加成员弹窗样式
+.add-member-modal {
+  .user-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+  }
+
+  .note {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 8px;
+  }
+}
+
+// 分配项目弹窗样式
+.assign-project-modal {
+  .member-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+    margin-bottom: 16px;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+  }
+
+  .projects-list {
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: white;
+
+    .project-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      input[type="checkbox"] {
+        margin-right: 8px;
+        width: 16px;
+        height: 16px;
+      }
+
+      label {
+        cursor: pointer;
+        font-size: 14px;
+        color: #374151;
+        flex: 1;
+      }
+    }
+  }
+
+  .assignment-summary {
+    background-color: #f3f4f6;
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #374151;
+
+    strong {
+      color: #1f2937;
+    }
+  }
+} 

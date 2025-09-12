@@ -1,0 +1,5 @@
+torch==2.6.0
+torchvision==0.21.0
+timm==1.0.15
+easydict==1.13
+scipy==1.15.1
