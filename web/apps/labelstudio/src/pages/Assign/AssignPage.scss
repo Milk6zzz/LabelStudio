@@ -51,12 +51,42 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 
     h2 {
       margin: 0;
       font-size: 18px;
       font-weight: 600;
       color: #1f2937;
+    }
+
+    .search-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 300px;
+      
+      .search-input {
+        flex: 1;
+        height: 32px;
+        padding: 0 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        font-size: 14px;
+        
+        &:focus {
+          outline: none;
+          border-color: #3b82f6;
+          box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+      }
+      
+      .clear-search {
+        padding: 0 8px;
+        height: 32px;
+      }
     }
   }
 
@@ -465,4 +495,4 @@
       color: #1f2937;
     }
   }
-} 
+}

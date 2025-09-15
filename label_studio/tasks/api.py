@@ -1347,10 +1347,10 @@ class AnnotationConvertAPI(generics.RetrieveAPIView):
             openapi.Parameter(
                 name='status',
                 type=openapi.TYPE_STRING,
-                enum=['all', 'pending', 'in_progress', 'completed'],
+                enum=['all', 'pending', 'completed'],
                 default='all',
                 in_=openapi.IN_QUERY,
-                description='任务状态筛选：all(全部), pending(待处理), in_progress(进行中), completed(已完成)'
+                description='任务状态筛选：all(全部), pending(待处理), completed(已完成)'
             ),
             openapi.Parameter(
                 name='search',
@@ -1444,12 +1444,6 @@ class AnnotatorTaskListAPI(generics.ListAPIView):
                 queryset = queryset.filter(is_labeled=False)
             elif status_filter == 'completed':
                 queryset = queryset.filter(is_labeled=True)
-            elif status_filter == 'in_progress':
-                # 进行中的任务：未完成但有标注记录
-                queryset = queryset.filter(
-                    is_labeled=False,
-                    annotations__isnull=False
-                ).distinct()
         
         # 应用搜索筛选
         search_term = self.request.query_params.get('search', '')

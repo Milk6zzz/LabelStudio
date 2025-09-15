@@ -33,12 +33,16 @@ const AssignPageComponent = () => {
   const [workspaceMembers, setWorkspaceMembers] = useState([]);
   const [workspaceProjects, setWorkspaceProjects] = useState([]);
   const [allUsers, setAllUsers] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredUsers, setFilteredUsers] = useState([]);
   const [loadingSettings, setLoadingSettings] = useState(false);
   const [showAddMemberModal, setShowAddMemberModal] = useState(false);
   const [selectedUsersToAdd, setSelectedUsersToAdd] = useState([]);
   const [showAssignProjectModal, setShowAssignProjectModal] = useState(false);
   const [selectedMember, setSelectedMember] = useState(null);
   const [selectedProjectsForMember, setSelectedProjectsForMember] = useState([]);
+  const [projectSearchQuery, setProjectSearchQuery] = useState("");
+  const [filteredProjects, setFilteredProjects] = useState([]);
 
   // 获取所有项目 - 用于分配的项目列表
   const fetchProjects = useCallback(async () => {
@@ -54,10 +58,12 @@ const AssignPageComponent = () => {
       
       console.log("项目API响应:", response);
       
-      setProjects(response.results || []);
+      const projectResults = response.results || [];
+      setProjects(projectResults);
+      setFilteredProjects(projectResults);
       setNetworkState("loaded");
       
-      console.log("项目数据加载完成，共", response.results?.length || 0, "个项目");
+      console.log("项目数据加载完成，共", projectResults.length, "个项目");
     } catch (error) {
       console.error("获取项目失败:", error);
       console.error("错误详情:", error.response?.data || error.message);
@@ -130,11 +136,29 @@ const AssignPageComponent = () => {
         },
       });
       setAllUsers(response.results || []);
+      setFilteredUsers(response.results || []);
     } catch (error) {
       console.error("获取用户列表失败:", error);
       setAllUsers([]);
+      setFilteredUsers([]);
     }
   }, [api]);
+  
+  // 处理搜索用户
+  const handleSearchUser = useCallback((query) => {
+    setSearchQuery(query);
+    if (!query.trim()) {
+      setFilteredUsers(allUsers);
+      return;
+    }
+    
+    const lowercaseQuery = query.toLowerCase();
+    const filtered = allUsers.filter(user => 
+      (user.username && user.username.toLowerCase().includes(lowercaseQuery)) ||
+      (user.email && user.email.toLowerCase().includes(lowercaseQuery))
+    );
+    setFilteredUsers(filtered);
+  }, [allUsers]);
 
   // 获取工作区成员
   const fetchWorkspaceMembers = useCallback(async (workspaceId) => {
@@ -173,6 +197,7 @@ const AssignPageComponent = () => {
     setCurrentWorkspace(workspace);
     setShowSettingsModal(true);
     setLoadingSettings(true);
+    setSearchQuery(""); // 重置搜索查询
     
     try {
       await Promise.all([
@@ -311,10 +336,10 @@ const AssignPageComponent = () => {
 
   // 全选/取消全选项目
   const handleSelectAllProjects = () => {
-    if (selectedProjects.length === projects.length) {
+    if (selectedProjects.length === filteredProjects.length) {
       setSelectedProjects([]);
     } else {
-      setSelectedProjects(projects.map(project => project.id));
+      setSelectedProjects(filteredProjects.map(project => project.id));
     }
   };
 
@@ -436,6 +461,21 @@ const AssignPageComponent = () => {
       workspaceSelected: !!selectedWorkspace,
     });
   }, [selectedProjects.length, selectedWorkspace, setContextProps]);
+  
+  // 处理项目搜索
+  useEffect(() => {
+    if (!projectSearchQuery.trim()) {
+      setFilteredProjects(projects);
+      return;
+    }
+    
+    const lowercaseQuery = projectSearchQuery.toLowerCase();
+    const filtered = projects.filter(project => 
+      (project.title && project.title.toLowerCase().includes(lowercaseQuery)) ||
+      (project.description && project.description.toLowerCase().includes(lowercaseQuery))
+    );
+    setFilteredProjects(filtered);
+  }, [projectSearchQuery, projects]);
 
   // 添加调试日志来监控状态变化
   useEffect(() => {
@@ -495,18 +535,37 @@ const AssignPageComponent = () => {
             {/* 左侧项目列表 */}
             <Elem name="projects-panel">
               <Elem name="panel-header">
-                <h2>项目列表 ({projects.length})</h2>
+                <h2>项目列表 ({filteredProjects.length}/{projects.length})</h2>
+                <div className="search-container">
+                  <input
+                    type="text"
+                    placeholder="搜索项目..."
+                    value={projectSearchQuery}
+                    onChange={(e) => setProjectSearchQuery(e.target.value)}
+                    className="search-input"
+                  />
+                  {projectSearchQuery && (
+                    <Button 
+                      size="small" 
+                      look="outlined" 
+                      onClick={() => setProjectSearchQuery("")}
+                      className="clear-search"
+                    >
+                      清除
+                    </Button>
+                  )}
+                </div>
                 <Button
                   size="small"
-                  look={selectedProjects.length === projects.length ? "primary" : "outlined"}
+                  look={selectedProjects.length === filteredProjects.length ? "primary" : "outlined"}
                   onClick={handleSelectAllProjects}
                 >
-                  {selectedProjects.length === projects.length ? "取消全选" : "全选"}
+                  {selectedProjects.length === filteredProjects.length ? "取消全选" : "全选"}
                 </Button>
               </Elem>
               
               <Elem name="projects-list">
-                {projects.map((project) => {
+                {filteredProjects.map((project) => {
                   const isExpanded = expandedProjects.has(project.id);
                   const tasks = projectTasks[project.id] || [];
                   
@@ -885,10 +944,69 @@ const AssignPageComponent = () => {
             <Modal title="添加工作区成员" visible width={600} onHide={() => {
               setShowAddMemberModal(false);
               setSelectedUsersToAdd([]);
+              setSearchQuery("");
             }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 <div>
                   <h4 style={{ margin: "0 0 12px 0" }}>可添加的标注员列表</h4>
+                  
+                  {/* 搜索用户组件 */}
+                  <div style={{ marginBottom: "12px" }}>
+                    <div style={{ 
+                      display: "flex", 
+                      alignItems: "center", 
+                      border: "1px solid #ddd", 
+                      borderRadius: "4px", 
+                      padding: "4px 8px",
+                      backgroundColor: "#fff"
+                    }}>
+                      <span style={{ marginRight: "8px" }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="#999"/>
+                        </svg>
+                      </span>
+                      <input 
+                        type="text" 
+                        placeholder="搜索用户名或邮箱" 
+                        value={searchQuery}
+                        onChange={(e) => handleSearchUser(e.target.value)}
+                        style={{ 
+                          border: "none", 
+                          outline: "none", 
+                          width: "100%", 
+                          fontSize: "14px",
+                          padding: "8px 0"
+                        }}
+                      />
+                      {searchQuery && (
+                        <button 
+                          onClick={() => handleSearchUser("")}
+                          style={{ 
+                            background: "none", 
+                            border: "none", 
+                            cursor: "pointer", 
+                            padding: "0 4px"
+                          }}
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#999"/>
+                          </svg>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  
+                  {/* 搜索结果统计 */}
+                  {searchQuery && (
+                    <div style={{ 
+                      marginBottom: "8px", 
+                      fontSize: "13px", 
+                      color: "#666" 
+                    }}>
+                      找到 {filteredUsers.length} 个匹配的用户
+                    </div>
+                  )}
+                  
                   <div style={{ 
                     border: "1px solid #ddd", 
                     borderRadius: 4, 
@@ -897,8 +1015,8 @@ const AssignPageComponent = () => {
                     overflowY: "auto",
                     backgroundColor: "#fafafa"
                   }}>
-                    {allUsers.length > 0 ? (
-                      allUsers.map(user => (
+                    {filteredUsers.length > 0 ? (
+                      filteredUsers.map(user => (
                         <div key={user.id} style={{ 
                           display: "flex", 
                           alignItems: "center", 
@@ -931,7 +1049,7 @@ const AssignPageComponent = () => {
                       ))
                     ) : (
                       <p style={{ color: "#666", textAlign: "center", margin: "20px 0" }}>
-                        暂无可添加的标注员
+                        {searchQuery ? `没有找到匹配"${searchQuery}"的用户` : "暂无可添加的标注员"}
                       </p>
                     )}
                   </div>
@@ -1126,4 +1244,4 @@ export const AssignPage = {
     }
     return null;
   },
-}; 
+};

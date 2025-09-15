@@ -10,15 +10,15 @@ import './AnnotatorTaskList.scss';
 export const AnnotatorTaskList = function() {
   // 调试日志
   console.log('AnnotatorTaskList component loaded!');
-  
-  const { 
-    tasks, 
-    loading, 
-    error, 
-    filters, 
-    updateFilters, 
+
+  const {
+    tasks,
+    loading,
+    error,
+    filters,
+    updateFilters,
     handleTaskClick,
-    refreshTasks 
+    refreshTasks
   } = useTaskData();
 
   if (loading) {
@@ -68,18 +68,18 @@ export const AnnotatorTaskList = function() {
           共找到 {tasks.length} 个任务
         </Elem>
         <Elem name="actions">
-          <Button
-            look="primary"
-            onClick={function() { alert('新建任务功能待实现'); }}
-          >
-            新建任务
-          </Button>
-          <Button
-            look="secondary"
-            onClick={function() { alert('批量操作功能待实现'); }}
-          >
-            批量操作
-          </Button>
+          {/*<Button*/}
+          {/*  look="primary"*/}
+          {/*  onClick={function() { alert('新建任务功能待实现'); }}*/}
+          {/*>*/}
+          {/*  新建任务*/}
+          {/*</Button>*/}
+          {/*<Button*/}
+          {/*  look="secondary"*/}
+          {/*  onClick={function() { alert('批量操作功能待实现'); }}*/}
+          {/*>*/}
+          {/*  批量操作*/}
+          {/*</Button>*/}
         </Elem>
       </Elem>
 

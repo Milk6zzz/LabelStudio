@@ -6,7 +6,7 @@ const StatusTag = ({ status }) => {
   let validStatus = status;
   if (!validStatus || typeof validStatus !== 'string') {
     console.warn('StatusTag: invalid status prop:', status);
-    validStatus = 'unknown';
+    validStatus = 'pending';
   }
 
   const getStatusConfig = (statusValue) => {
@@ -18,13 +18,6 @@ const StatusTag = ({ status }) => {
           bgColor: '#fff3e0',
           className: 'pending'
         };
-      case 'in_progress':
-        return { 
-          color: '#2196f3', 
-          label: '进行中', 
-          bgColor: '#e3f2fd',
-          className: 'in-progress'
-        };
       case 'completed':
         return { 
           color: '#4caf50', 
@@ -32,20 +25,12 @@ const StatusTag = ({ status }) => {
           bgColor: '#e8f5e8',
           className: 'completed'
         };
-      case 'skipped':
-        return { 
-          color: '#9e9e9e', 
-          label: '已跳过', 
-          bgColor: '#f5f5f5',
-          className: 'skipped'
-        };
-      case 'unknown':
       default:
         return { 
-          color: '#666', 
-          label: '未知', 
-          bgColor: '#f0f0f0',
-          className: 'unknown'
+          color: '#ff9500', 
+          label: '待处理', 
+          bgColor: '#fff3e0',
+          className: 'pending'
         };
     }
   };

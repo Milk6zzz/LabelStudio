@@ -81,17 +81,7 @@ export const useTaskData = () => {
       // 如果状态不是'all'，则添加状态过滤
       if (filters.status !== 'all') {
         // 根据状态值设置相应的参数
-        if (filters.status === 'pending') {
-          params.is_labeled = 'false';
-        } else if (filters.status === 'completed') {
-          params.is_labeled = 'true';
-        } else if (filters.status === 'in_progress') {
-          // 对于进行中的状态，我们暂时使用is_labeled=false，因为可能没有annotation_status字段
-          params.is_labeled = 'false';
-        } else if (filters.status === 'in_progress') {
-          // 对于进行中的状态，我们暂时使用is_labeled=false，因为可能没有annotation_status字段
-          params.is_labeled = 'false';
-        }
+        params.status = filters.status;
         
         // 添加调试信息
         console.log('筛选参数:', params);
@@ -256,30 +246,29 @@ export const useTaskData = () => {
               console.log('❌ 无法确定项目信息，使用默认值');
             }
           
-          // 获取任务状态 - 支持更多状态值
-          let status = 'unknown';
+          // 获取任务状态 - 只处理待处理和已完成状态
+          let status = 'pending'; // 默认为待处理
           
           // 检查多种可能的状态字段
           if (task.is_labeled !== undefined) {
             status = task.is_labeled ? 'completed' : 'pending';
           } else if (task.status) {
-            // 如果task.status存在，直接使用
-            status = task.status;
+            // 如果task.status存在，标准化处理
+            if (task.status === 'labeled' || task.status === 'done' || task.status === 'true' || task.status === 'completed') {
+              status = 'completed';
+            } else {
+              status = 'pending';
+            }
           } else if (task.annotation_status) {
             // 检查annotation_status字段
-            status = task.annotation_status;
+            if (task.annotation_status === 'labeled' || task.annotation_status === 'done' || task.annotation_status === 'completed') {
+              status = 'completed';
+            } else {
+              status = 'pending';
+            }
           } else if (task.completed_at) {
             // 如果有完成时间，认为是已完成
             status = 'completed';
-          }
-          
-          // 标准化状态值，确保与筛选器匹配
-          if (status === 'labeled' || status === 'done' || status === 'true') {
-            status = 'completed';
-          } else if (status === 'unlabeled' || status === 'new' || status === 'false') {
-            status = 'pending';
-          } else if (status === 'in_progress' || status === 'progress') {
-            status = 'in_progress';
           }
           
           // 添加状态调试信息

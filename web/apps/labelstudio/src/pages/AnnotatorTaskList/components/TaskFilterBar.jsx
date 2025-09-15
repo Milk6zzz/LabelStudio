@@ -6,7 +6,6 @@ const TaskFilterBar = function({ filters, onStatusChange, onSearchChange }) {
                 const statusOptions = [
                 { value: 'all', label: '全部' },
                 { value: 'pending', label: '待处理' },
-                { value: 'in_progress', label: '进行中' },
                 { value: 'completed', label: '已完成' }
               ];
 
