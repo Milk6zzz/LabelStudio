@@ -77,16 +77,22 @@ export const useTaskData = () => {
         page_size: 100
         // 不指定 project 参数，让后端返回用户有权限的所有任务
       };
-      
+
       // 如果状态不是'all'，则添加状态过滤
       if (filters.status !== 'all') {
         // 根据状态值设置相应的参数
         params.status = filters.status;
-        
-        // 添加调试信息
-        console.log('筛选参数:', params);
-        console.log('当前筛选状态:', filters.status);
       }
+
+      // 添加搜索参数传递给后端
+      if (filters.search && filters.search.trim()) {
+        params.search = filters.search.trim();
+      }
+
+      // 添加调试信息
+      console.log('筛选参数:', params);
+      console.log('当前筛选状态:', filters.status);
+      console.log('当前搜索词:', filters.search);
 
       console.log('API对象:', api);
       console.log('调用方法: annotatorTasks');
@@ -330,7 +336,7 @@ export const useTaskData = () => {
       console.log('清理fetchTasks请求');
       abortController.abort();
     };
-  }, [api, filters.status, isMounted]);
+  }, [api, filters.status, filters.search, isMounted]);
 
   // 组件挂载状态管理
   useEffect(() => {
@@ -355,23 +361,10 @@ export const useTaskData = () => {
       const cleanup = fetchTasks();
       return cleanup;
     }
-  }, [filters.status, isMounted, fetchTasks]);
+  }, [filters.status, filters.search, isMounted, fetchTasks]);
 
-  // 过滤任务（本地搜索过滤）
-  const filteredTasks = tasks.filter(function(task) {
-    if (!filters.search) return true;
-    
-    const searchTerm = filters.search.toLowerCase();
-    const title = task.title || '';
-    const description = task.description || '';
-    const projectName = task.project_name || '';
-    
-    return (
-      title.toLowerCase().indexOf(searchTerm) !== -1 ||
-      description.toLowerCase().indexOf(searchTerm) !== -1 ||
-      projectName.toLowerCase().indexOf(searchTerm) !== -1
-    );
-  });
+  // 后端已经处理了所有筛选逻辑，前端直接使用返回的数据
+  const filteredTasks = tasks;
 
   // 更新筛选条件
   const updateFilters = useCallback(function(newFilters) {
@@ -418,9 +411,9 @@ export const useTaskData = () => {
         return;
       }
       
-      // 跳转到项目的数据管理页面
-      history.push('/projects/' + projectId + '/data');
-      console.log('正在跳转到项目 ' + projectId + ' 的数据管理页面...');
+      // 直接跳转到任务的标注界面
+      history.push('/projects/' + projectId + '/data?task=' + task.id);
+      console.log('正在跳转到任务 ' + task.id + ' 的详细标注页面...');
       
     } catch (err) {
       console.error('Error navigating to task:', err);
