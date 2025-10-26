@@ -84,7 +84,7 @@ const TaskTable = function({ tasks, onTaskClick }) {
                         onTaskClick(task);
                       }}
                     >
-                      查看详情
+                      开始标注
                     </Button>
                   </td>
                 </tr>
