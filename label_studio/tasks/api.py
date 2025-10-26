@@ -156,15 +156,25 @@ class AssignableTasksAPI(generics.ListAPIView):
         page_size = int(request.query_params.get('page_size', 50))
         search = request.query_params.get('search', '')
         project_exclude = request.query_params.get('project_exclude')
+        project_id = request.query_params.get('project')
 
         logger.info(f"AssignableTasksAPI: User {request.user} requesting assignable tasks")
-        logger.info(f"AssignableTasksAPI: page={page}, page_size={page_size}, search='{search}', project_exclude={project_exclude}")
+        logger.info(f"AssignableTasksAPI: page={page}, page_size={page_size}, search='{search}', project_exclude={project_exclude}, project_id={project_id}")
 
         # Build base queryset
         queryset = Task.objects.filter(
             project__organization=request.user.active_organization
         ).select_related('project')
 
+        # Apply project filter if specified
+        if project_id:
+            try:
+                project_id = int(project_id)
+                queryset = queryset.filter(project_id=project_id)
+                logger.info(f"AssignableTasksAPI: Filtered by project {project_id}")
+            except ValueError:
+                logger.warning(f"AssignableTasksAPI: Invalid project_id value: {project_id}")
+        
         # Apply project exclusion filter
         if project_exclude:
             try:

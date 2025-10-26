@@ -193,24 +193,25 @@ export const Menubar = ({ enabled, defaultOpened, defaultPinned, children, onSid
 
                 <Menu.Spacer />
 
-                <VersionNotifier showNewVersion />
+                {/* 注释掉左下角的功能组件 */}
+                {/* <VersionNotifier showNewVersion /> */}
 
-                <Menu.Item
+                {/* <Menu.Item
                   label="API"
                   href="https://api.labelstud.io/api-reference/introduction/getting-started"
                   icon={<IconTerminal />}
                   target="_blank"
-                />
-                <Menu.Item label="Docs" href="https://labelstud.io/guide" icon={<IconBook />} target="_blank" />
-                <Menu.Item
+                /> */}
+                {/* <Menu.Item label="Docs" href="https://labelstud.io/guide" icon={<IconBook />} target="_blank" /> */}
+                {/* <Menu.Item
                   label="GitHub"
                   href="https://github.com/HumanSignal/label-studio"
                   icon={<LsGitHub />}
                   target="_blank"
                   rel="noreferrer"
-                />
+                /> */}
 
-                <VersionNotifier showCurrentVersion />
+                {/* <VersionNotifier showCurrentVersion /> */}
 
                 <Menu.Divider />
 

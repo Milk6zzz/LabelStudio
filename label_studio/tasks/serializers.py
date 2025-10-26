@@ -597,9 +597,52 @@ TaskSerializer = load_func(settings.TASK_SERIALIZER)
 class AssignableTaskSerializer(TaskSerializer):
     """Task Serializer for assignable tasks API that includes project title"""
     project_title = serializers.CharField(source='project.title', read_only=True)
+    file_name = serializers.SerializerMethodField(read_only=True, help_text='Extracted filename from task data for display')
+
+    def get_file_name(self, obj):
+        data = getattr(obj, 'data', None) or {}
+        value = None
+        try:
+            if isinstance(data, dict):
+                if isinstance(data.get('image'), str):
+                    value = data.get('image')
+                else:
+                    for v in data.values():
+                        if isinstance(v, str):
+                            value = v
+                            if ('/' in v) or ('\\' in v):
+                                break
+            elif isinstance(data, str):
+                value = data
+            if not value:
+                return ''
+            # decode percent-encoding
+            try:
+                from urllib.parse import unquote
+                decoded = unquote(value)
+            except Exception:
+                decoded = value
+            import re
+            # basename
+            base = re.split(r'[\\/]', decoded)[-1]
+            # strip query/hash and braces
+            base = re.split(r'[?#]', base)[0]
+            base = re.sub(r'^\{+|\}+$', '', base)
+            # strip common hash/uuid/timestamp prefixes
+            patterns = [
+                r'^[0-9a-f]{32}[-_]',
+                r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[-_]',
+                r'^[0-9a-f]{6,}[-_]',
+                r'^\d{8,}[-_]'
+            ]
+            for p in patterns:
+                base = re.sub(p, '', base, flags=re.I)
+            return base
+        except Exception:
+            return ''
 
     class Meta(TaskSerializer.Meta):
-        fields = TaskSerializer.Meta.fields + ('project_title',) if hasattr(TaskSerializer.Meta, 'fields') and TaskSerializer.Meta.fields != '__all__' else '__all__'
+        fields = TaskSerializer.Meta.fields + ('project_title', 'file_name',) if hasattr(TaskSerializer.Meta, 'fields') and TaskSerializer.Meta.fields != '__all__' else '__all__'
 
 
 class AssignableProjectSerializer(serializers.ModelSerializer):

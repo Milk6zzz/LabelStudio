@@ -546,8 +546,8 @@ const AssignPageComponent = () => {
                   />
                   {projectSearchQuery && (
                     <Button 
-                      size="small" 
-                      look="outlined" 
+                      size="small"
+                      look="outlined"
                       onClick={() => setProjectSearchQuery("")}
                       className="clear-search"
                     >
@@ -616,13 +616,13 @@ const AssignPageComponent = () => {
                                   <Elem name="task-id">任务 #{task.id}</Elem>
                                   <Elem name="task-data">
                                     {task.data?.text && (
-                                      <span>文本: {task.data.text.substring(0, 100)}...</span>
+                                      <span>文本: {normalizeFilename(task.data.text)}</span>
                                     )}
                                     {task.data?.image && (
-                                      <span>图像: {task.data.image}</span>
+                                      <span>图像: {getTaskFilename(task)}</span>
                                     )}
                                     {task.data && !task.data.text && !task.data.image && (
-                                      <span>数据: {JSON.stringify(task.data).substring(0, 100)}...</span>
+                                      <span>数据: {getTaskFilename(task) || "未知文件"}</span>
                                     )}
                                     {!task.data && (
                                       <span>无数据</span>
@@ -889,8 +889,8 @@ const AssignPageComponent = () => {
                                         <div style={{ fontWeight: 600 }}>任务 #{task.id}</div>
                                         <div style={{ color: "#666" }}>
                                           {task.data?.text && (<span>文本: {task.data.text.substring(0, 100)}...</span>)}
-                                          {task.data?.image && (<span>图像: {task.data.image}</span>)}
-                                          {task.data && !task.data.text && !task.data.image && (<span>数据: {JSON.stringify(task.data).substring(0, 100)}...</span>)}
+                                          {task.data?.image && (<span>图像: {(() => { try { return decodeURIComponent(task.data.image).split(/[\\/]/).pop(); } catch(_) { return (task.data.image || '').split(/[\\/]/).pop(); } })()}</span>)}
+                                          {task.data && !task.data.text && !task.data.image && (<span>数据: {"{"}{(() => { try { const vals = Object.values(task.data).filter(v => typeof v === "string"); const candidate = vals.find(v => /\\|\//.test(v)) || vals[0] || ""; return decodeURIComponent(candidate).split(/[\\/]/).pop() || "未知文件"; } catch(_) { const vals = Object.values(task.data).filter(v => typeof v === "string"); const candidate = vals.find(v => /\\|\//.test(v)) || vals[0] || ""; return (candidate.split(/[\\/]/).pop()) || "未知文件"; } })()}{"}"}</span>)}
                                           {!task.data && (<span>无数据</span>)}
                                         </div>
                                         <div style={{ fontSize: 12, color: "#9ca3af" }}>
@@ -914,7 +914,7 @@ const AssignPageComponent = () => {
 
                   {/* 为标注员分配项目 */}
                   <div>
-                    <h3>为标注员分配项目</h3>
+                    {/* <h3>为标注员分配项目</h3>
                     <div style={{ border: "1px solid #ddd", borderRadius: "4px", padding: "12px" }}>
                       {workspaceMembers.filter(m => m.role === 'annotator').length > 0 ? (
                         <div>
@@ -932,7 +932,7 @@ const AssignPageComponent = () => {
                       ) : (
                         <p style={{ color: "#666", textAlign: "center" }}>暂无标注员，请先添加标注员</p>
                       )}
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               )}
@@ -1244,4 +1244,32 @@ export const AssignPage = {
     }
     return null;
   },
+};
+
+// 统一的文件名清理函数：去除路径、查询、花括号和前缀哈希
+const normalizeFilename = (raw) => {
+  if (!raw) return "";
+  let name = raw;
+  try { name = decodeURIComponent(name); } catch (e) {}
+  // 取基础文件名
+  name = String(name).split(/[\\\/]/).pop();
+  // 去掉花括号
+  name = name.replace(/^\{+|\}+$/g, "");
+  // 去掉查询或片段
+  name = name.split(/[?#]/)[0];
+  // 去掉常见的哈希/UUID/时间戳前缀
+  name = name.replace(/^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{6,}|\d{8,})[-_]/i, "");
+  return name;
+};
+
+// 从任务对象提取文件名（优先使用后端提供的 file_name）
+const getTaskFilename = (task) => {
+  const data = task?.data || {};
+  const fromSerializer = task?.file_name;
+  if (fromSerializer) return normalizeFilename(fromSerializer);
+  if (typeof data.image === "string") return normalizeFilename(data.image);
+  if (typeof data.text === "string") return normalizeFilename(data.text);
+  const vals = Object.values(data).filter(v => typeof v === "string");
+  const candidate = vals.find(v => /\\|\//.test(v)) || vals[0] || "";
+  return normalizeFilename(candidate);
 };

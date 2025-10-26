@@ -3,7 +3,7 @@ import { useHistory } from "react-router";
 import { Button, ToggleItems } from "../../components";
 import { Modal } from "../../components/Modal/Modal";
 import { Space } from "../../components/Space/Space";
-import { HeidiTips } from "../../components/HeidiTips/HeidiTips";
+// import { HeidiTips } from "../../components/HeidiTips/HeidiTips";
 import { useAPI } from "../../providers/ApiProvider";
 import { cn } from "../../utils/bem";
 import { ConfigPage } from "./Config/Config";
@@ -17,7 +17,7 @@ import { Caption } from "../../components/Caption/Caption";
 import { FF_LSDV_E_297, isFF } from "../../utils/feature-flags";
 import { createURL } from "../../components/HeidiTips/utils";
 
-const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, setDescription, show = true }) =>
+const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, setDescription, show = true, workspaces = [], onWorkspaceSelect, selectedWorkspace }) =>
   !show ? null : (
     <form
       className={cn("project-name")}
@@ -54,7 +54,12 @@ const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, 
             Workspace
             <EnterpriseBadge />
           </label>
-          <Select placeholder="Select an option" disabled options={[]} />
+          <Select 
+            placeholder="Select a workspace" 
+            options={workspaces} 
+            value={selectedWorkspace}
+            onChange={(e) => onWorkspaceSelect(e?.target?.value ?? "")}
+          />
           <Caption>
             Simplify project management by organizing projects into workspaces.
             <a
@@ -71,8 +76,8 @@ const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, 
               Learn more
             </a>
           </Caption>
-          <HeidiTips collection="projectCreation" />
-        </div>
+          {/* <HeidiTips collection="projectCreation" /> */}
+            </div>
       )}
     </form>
   );
@@ -89,6 +94,8 @@ export const CreateProject = ({ onClose }) => {
   const [error, setError] = React.useState();
   const [description, setDescription] = React.useState("");
   const [config, setConfig] = React.useState("<View></View>");
+  const [workspaces, setWorkspaces] = React.useState([]);
+  const [selectedWorkspace, setSelectedWorkspace] = React.useState(null);
   const setStep = React.useCallback((step) => {
     _setStep(step);
     const eventNameMap = {
@@ -117,11 +124,40 @@ export const CreateProject = ({ onClose }) => {
   // this should trigger only once when we got project loaded
   React.useEffect(() => project && !name && setName(project.title), [project]);
 
+  // Fetch workspaces for dropdown
+  React.useEffect(() => {
+    const fetchWorkspaces = async () => {
+      try {
+        const response = await api.callApi("workspaces", {
+          params: {
+            page_size: 1000,
+          },
+        });
+        
+        // Format workspaces for Select component
+        const formattedWorkspaces = response.results.map(workspace => ({
+          value: workspace.id,
+          label: workspace.name
+        }));
+        
+        setWorkspaces(formattedWorkspaces);
+      } catch (error) {
+        console.error("获取工作区失败:", error);
+        setWorkspaces([]);
+      }
+    };
+
+    if (isFF(FF_LSDV_E_297)) {
+      fetchWorkspaces();
+    }
+  }, [api]);
+
   const projectBody = React.useMemo(
     () => ({
       title: name,
       description,
       label_config: config,
+      // do NOT include workspace here; assignment handled via separate API
     }),
     [name, description, config],
   );
@@ -139,12 +175,28 @@ export const CreateProject = ({ onClose }) => {
       body: projectBody,
     });
 
+    // If a workspace is selected, assign this project to the workspace
+    if (response && selectedWorkspace) {
+      try {
+        await api.callApi("assignProjects", {
+          method: "POST",
+          body: {
+            project_ids: [response.id],
+            target_workspace_id: Number(selectedWorkspace),
+            copy_mode: false,
+          },
+        });
+      } catch (assignErr) {
+        console.error("项目分配到工作区失败:", assignErr);
+      }
+    }
+
     setWaitingStatus(false);
 
     if (response !== null) {
       history.push(`/projects/${response.id}/data`);
     }
-  }, [project, projectBody, finishUpload]);
+  }, [project, projectBody, finishUpload, selectedWorkspace]);
 
   const onSaveName = async () => {
     if (error) return;
@@ -192,10 +244,10 @@ export const CreateProject = ({ onClose }) => {
               size="compact"
               onClick={onCreate}
               waiting={waiting || uploading}
-              disabled={!project || uploadDisabled || error}
-            >
-              Save
-            </Button>
+          disabled={!project || uploadDisabled || error}
+        >
+          Save
+        </Button>
           </Space>
         </Modal.Header>
         <ProjectName
@@ -206,8 +258,11 @@ export const CreateProject = ({ onClose }) => {
           onSubmit={onCreate}
           description={description}
           setDescription={setDescription}
-          show={step === "name"}
-        />
+        show={step === "name"}
+        workspaces={workspaces}
+        selectedWorkspace={selectedWorkspace}
+        onWorkspaceSelect={setSelectedWorkspace}
+      />
         <ImportPage project={project} show={step === "import"} {...pageProps} />
         <ConfigPage
           project={project}
