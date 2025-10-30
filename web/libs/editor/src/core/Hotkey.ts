@@ -5,7 +5,7 @@ import { createElement, Fragment } from "react";
 import { Tooltip } from "../common/Tooltip/Tooltip";
 import Hint from "../components/Hint/Hint";
 import { Block, Elem } from "../utils/bem";
-import { FF_LSDV_1148, FF_MULTI_OBJECT_HOTKEYS, isFF } from "../utils/feature-flags";
+import { FF_MULTI_OBJECT_HOTKEYS, isFF } from "../utils/feature-flags";
 import { isDefined, isMacOS } from "../utils/utilities";
 import defaultKeymap from "./settings/keymap.json";
 
@@ -24,12 +24,12 @@ if (!isFF(FF_MULTI_OBJECT_HOTKEYS)) {
 }
 
 // Validate keymap integrity
-const allowedKeympaKeys = ["key", "mac", "description", "modifier", "modifierDescription"];
+const allowedKeymapKeys = ["key", "mac", "description", "modifier", "modifierDescription"];
 
 const validateKeymap = (keymap: Keymap) => {
   Object.entries(keymap).forEach(([name, settings]) => {
     Object.keys(settings).forEach((key) => {
-      if (!allowedKeympaKeys.includes(key)) {
+      if (!allowedKeymapKeys.includes(key)) {
         throw new Error(`Unknown keymap property ${key} for key ${name}`);
       }
     });
@@ -72,7 +72,7 @@ const _scopes: HotkeyScopes = {
   [INPUT_SCOPE]: {},
 };
 
-const translateNumpad = (event: any) => {
+const translateNumpad = (event: KeyboardEvent) => {
   const numPadKeyCode = event.keyCode;
   const translatedToDigit = numPadKeyCode - 48;
 
@@ -82,10 +82,12 @@ const translateNumpad = (event: any) => {
 keymaster.filter = (event) => {
   if (keymaster.getScope() === "__none__") return false;
 
-  const tag = (event.target || event.srcElement)?.tagName;
-  const inNumberPadCodeRange = event.keyCode >= 96 && event.keyCode <= 105;
+  const tag = (event.target || (event as any).srcElement)?.tagName;
+  const e = (event as unknown) as KeyboardEvent & { keyCode?: number };
+  const keyCode = e.keyCode ?? 0;
+  const inNumberPadCodeRange = keyCode >= 96 && keyCode <= 105;
 
-  if (inNumberPadCodeRange) translateNumpad(event);
+  if (inNumberPadCodeRange) translateNumpad(e as KeyboardEvent);
   if (tag) {
     keymaster.setScope(/^(INPUT|TEXTAREA|SELECT)$/.test(tag) ? INPUT_SCOPE : DEFAULT_SCOPE);
   }
@@ -93,12 +95,31 @@ keymaster.filter = (event) => {
   return true;
 };
 
-const ALIASES = {
+const ALIASES: Record<string, string> = {
   plus: "=", // "ctrl plus" is actually a "ctrl =" because shift is not used
   minus: "-",
   // Here is a magic trick. Keymaster doesn't work with comma correctly (it breaks down everything upon unbinding), but the key code for comma it expects is 188
   // And the magic is that '¼' has the same keycode. So we are going to trick keymaster to handle this in the right way.
   ",": "¼",
+};
+
+type HotkeyEntry = {
+  key: string;
+  mac?: string;
+  description?: string;
+  modifier?: string;
+  modifierDescription?: string;
+};
+
+const getHotkeyEntry = (name: keyof Keymap): HotkeyEntry => {
+  const e = (Hotkey.keymap as unknown as Record<string, any>)[name as string];
+  return {
+    key: e?.key,
+    mac: e?.mac,
+    description: e?.description,
+    modifier: e?.modifier,
+    modifierDescription: e?.modifierDescription,
+  } as HotkeyEntry;
 };
 
 export const Hotkey = (namespace = "global", description = "Hotkeys") => {
@@ -110,13 +131,13 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
       return _hotkeys_map;
     },
     get descriptions() {
-      const descriptions = Object.keys(this.keys).reduce<[string, string][]>((res, key) => {
+      const descriptions = Object.keys(this.keys).reduce<[string, string][]>((res, key: string) => {
         if (_hotkeys_desc[key]) res.push([key, _hotkeys_desc[key]]);
 
         return res;
       }, []);
 
-      return Object.fromEntries(descriptions);
+      return descriptions;
     },
   };
 
@@ -170,13 +191,9 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
         const keys = getKeys(key);
 
         for (const key of keys) {
-          if (isFF(FF_LSDV_1148)) {
-            removeKeyHandlerRef(scope, key);
-            keymaster.unbind(key, scope);
-            rebindKeyHandlers(scope, key);
-          } else {
-            keymaster.unbind(key, scope);
-          }
+          removeKeyHandlerRef(scope, key);
+          keymaster.unbind(key, scope);
+          rebindKeyHandlers(scope, key);
           delete _hotkeys_desc[key];
         }
       }
@@ -229,9 +246,7 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
             func(...args);
           };
 
-          if (isFF(FF_LSDV_1148)) {
-            addKeyHandlerRef(scope, keyName, handler);
-          }
+          addKeyHandlerRef(scope, keyName, handler);
           keymaster(keyName, scope, handler);
         });
     },
@@ -256,7 +271,7 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
     removeKey(key: string, scope: string = DEFAULT_SCOPE) {
       if (!isDefined(key)) return;
 
-      const keyName = key.toLowerCase();
+      const keyName = this.applyAliases(key.toLowerCase());
 
       if (this.hasKey(keyName)) {
         scope
@@ -264,13 +279,12 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
           .map((s) => s.trim())
           .filter(Boolean)
           .forEach((scope) => {
-            if (isFF(FF_LSDV_1148)) {
-              removeKeyHandlerRef(scope, key);
-              keymaster.unbind(keyName, scope);
-              rebindKeyHandlers(scope, key);
-            } else {
-              keymaster.unbind(keyName, scope);
-            }
+            const keys = getKeys(keyName);
+            keys.forEach((k) => {
+              removeKeyHandlerRef(scope, k);
+              keymaster.unbind(k, scope);
+              rebindKeyHandlers(scope, k);
+            });
           });
 
         delete _hotkeys_map[keyName];
@@ -281,38 +295,38 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
     /**
      * Add hotkey from keymap
      */
-    addNamed(name: string, func: keymaster.KeyHandler, scope?: string) {
-      const hotkey = Hotkey.keymap[name];
+    addNamed(name: keyof Keymap, func: keymaster.KeyHandler, scope?: string) {
+      const hk = getHotkeyEntry(name as keyof Keymap);
 
-      if (isDefined(hotkey)) {
-        const shortcut = isMacOS() ? hotkey.mac ?? hotkey.key : hotkey.key;
+      if (isDefined(hk) && isDefined(hk.key)) {
+        const shortcut = isMacOS() ? hk.mac ?? hk.key : hk.key;
 
-        this.addKey(shortcut, func, hotkey.description, scope);
+        this.addKey(shortcut, func, hk.description, scope);
 
-        if (hotkey.modifier) {
-          this.addKey(`${hotkey.modifier}+${shortcut}`, func, hotkey.modifierDescription, scope);
+        if (hk.modifier) {
+          this.addKey(`${hk.modifier}+${shortcut}`, func, hk.modifierDescription, scope);
         }
       } else {
-        throw new Error(`Unknown named hotkey ${hotkey}`);
+        throw new Error(`Unknown named hotkey ${String(name)}`);
       }
     },
 
     /**
      * Removed named hotkey
      */
-    removeNamed(name: string, scope?: string) {
-      const hotkey = Hotkey.keymap[name];
+    removeNamed(name: keyof Keymap, scope?: string) {
+      const hk = getHotkeyEntry(name as keyof Keymap);
 
-      if (isDefined(hotkey)) {
-        const shortcut = isMacOS() ? hotkey.mac ?? hotkey.key : hotkey.key;
+      if (isDefined(hk) && isDefined(hk.key)) {
+        const shortcut = isMacOS() ? hk.mac ?? hk.key : hk.key;
 
         this.removeKey(shortcut, scope);
 
-        if (hotkey.modifier) {
-          this.removeKey(`${hotkey.modifier}+${shortcut}`);
+        if (hk.modifier) {
+          this.removeKey(`${hk.modifier}+${shortcut}`, scope);
         }
       } else {
-        throw new Error(`Unknown named hotkey ${hotkey}`);
+        throw new Error(`Unknown named hotkey ${String(name)}`);
       }
     },
 
@@ -322,26 +336,26 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
      * @param {keymaster.KeyHandler} func
      * @param {DEFAULT_SCOPE | INPUT_SCOPE} scope
      */
-    overwriteNamed(name: string, func: keymaster.KeyHandler, scope?: string) {
-      const hotkey = Hotkey.keymap[name];
+    overwriteNamed(name: keyof Keymap, func: keymaster.KeyHandler, scope?: string) {
+      const hk = getHotkeyEntry(name as keyof Keymap);
 
-      if (isDefined(hotkey)) {
-        const shortcut = isMacOS() ? hotkey.mac ?? hotkey.key : hotkey.key;
+      if (isDefined(hk) && isDefined(hk.key)) {
+        const shortcut = isMacOS() ? hk.mac ?? hk.key : hk.key;
 
-        this.overwriteKey(shortcut, func, hotkey.description, scope);
+        this.overwriteKey(shortcut, func, hk.description, scope);
 
-        if (hotkey.modifier) {
-          this.overwriteKey(`${hotkey.modifier}+${shortcut}`, func, hotkey.modifierDescription, scope);
+        if (hk.modifier) {
+          this.overwriteKey(`${hk.modifier}+${shortcut}`, func, hk.modifierDescription, scope);
         }
       } else {
-        throw new Error(`Unknown named hotkey ${name}`);
+        throw new Error(`Unknown named hotkey ${String(name)}`);
       }
     },
 
     hasKey(key: string) {
       if (!isDefined(key)) return;
 
-      const keyName = key.toLowerCase();
+      const keyName = this.applyAliases(key.toLowerCase());
 
       return isDefined(_hotkeys_map[keyName]);
     },
@@ -361,9 +375,7 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
     },
 
     removeDescription(key: string) {
-      if (!_hotkeys_map) {
-        _hotkeys_desc[key];
-      }
+      delete _hotkeys_desc[key];
     },
 
     /**
@@ -382,6 +394,7 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
       const combs = st.split("");
 
       for (let i = 0; i <= combs.length; i++) {
+        // i should be strictly less than combs.length to avoid undefined
         let comb;
 
         if (prefix) comb = `${prefix}+${combs[i]}`;
@@ -398,6 +411,8 @@ export const Hotkey = (namespace = "global", description = "Hotkeys") => {
 Hotkey.DEFAULT_SCOPE = DEFAULT_SCOPE;
 
 Hotkey.INPUT_SCOPE = INPUT_SCOPE;
+
+Hotkey.ALL_SCOPES = [DEFAULT_SCOPE, INPUT_SCOPE].join(",");
 
 Hotkey.keymap = { ...defaultKeymap } as Keymap;
 
@@ -430,18 +445,18 @@ Hotkey.setScope = (scope: string) => {
  */
 Hotkey.Tooltip = inject("store")(
   observer(({ store, name, children, ...props }: any) => {
-    const hotkey = Hotkey.keymap[name as string];
+    const hk = getHotkeyEntry(name as keyof Keymap);
     const enabled = store.settings.enableTooltips && store.settings.enableHotkeys;
 
-    if (isDefined(hotkey)) {
-      const shortcut = isMacOS() ? hotkey.mac ?? hotkey.key : hotkey.key;
+    if (isDefined(hk) && isDefined(hk.key)) {
+      const shortcut = isMacOS() ? hk.mac ?? hk.key : hk.key;
 
-      const description = props.title ?? hotkey.description;
+      const description = props.title ?? hk.description;
       const hotkeys: JSX.Element[] = [];
 
       if (enabled) {
-        shortcut.split(",").forEach((combination) => {
-          const keys = combination.split("+").map((key) =>
+        shortcut.split(",").forEach((combination: string) => {
+          const keys = combination.split("+").map((key: string) =>
             createElement(
               Elem,
               {
@@ -486,10 +501,10 @@ Hotkey.Tooltip = inject("store")(
  */
 Hotkey.Hint = inject("store")(
   observer(({ store, name }: any) => {
-    const hotkey = Hotkey.keymap[name];
+    const hotkey = getHotkeyEntry(name as keyof Keymap);
     const enabled = store.settings.enableTooltips && store.settings.enableHotkeys;
 
-    if (isDefined(hotkey) && enabled) {
+    if (isDefined(hotkey) && isDefined(hotkey.key) && enabled) {
       const shortcut = isMacOS() ? hotkey.mac ?? hotkey.key : hotkey.key;
 
       return createElement(Hint, {}, [shortcut]);
