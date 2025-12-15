@@ -19,17 +19,22 @@
   }
 
   &__control {
-    padding: 0 16px;
-    margin-top: 10px;
+    padding: 4px 16px 8px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   &__info {
     display: flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+      display: block;
+    }
   }
 
   &__input {
@@ -86,7 +91,6 @@
     background: var(--button-color);
   }
 
-
   input[type="range"]::-moz-range-thumb:hover {
     background: var(--button-color);
   }
@@ -109,7 +113,6 @@
     background: transparent;
   }
 
-
   input[type="range"]::-ms-track {
     appearance: none;
     box-shadow: none;
@@ -117,3 +120,5 @@
     background: transparent;
   }
 }
+
+

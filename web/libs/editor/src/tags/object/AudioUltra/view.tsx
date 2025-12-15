@@ -1,14 +1,16 @@
 import { observer } from "mobx-react";
-import { type FC, useEffect, useMemo, useRef } from "react";
+import { type FC, useCallback, useEffect, useMemo, useRef } from "react";
+import { usePersistentJSONState } from "@humansignal/core";
 import { TimelineContextProvider } from "../../../components/Timeline/Context";
+import { ErrorMessage } from "../../../components/ErrorMessage/ErrorMessage";
+import { Controls } from "../../../components/Timeline/Controls";
+import type { TimelineSettings } from "../../../components/Timeline/Types";
 import { Hotkey } from "../../../core/Hotkey";
 import { useWaveform } from "../../../lib/AudioUltra/react";
-import { Controls } from "../../../components/Timeline/Controls";
 import type { Region } from "../../../lib/AudioUltra/Regions/Region";
 import type { Segment } from "../../../lib/AudioUltra/Regions/Segment";
 import type { Regions } from "../../../lib/AudioUltra/Regions/Regions";
 import { Block } from "../../../utils/bem";
-import { ErrorMessage } from "../../../components/ErrorMessage/ErrorMessage";
 
 import "./view.scss";
 
@@ -18,7 +20,11 @@ interface AudioUltraProps {
 
 const NORMALIZED_STEP = 0.1;
 
-const AudioUltraView: FC<AudioUltraProps> = ({ item }) => {
+interface AudioUltraViewProps extends AudioUltraProps {
+  settings: TimelineSettings;
+}
+
+const AudioUltraView: FC<AudioUltraViewProps> = ({ item, settings }) => {
   const rootRef = useRef<HTMLElement | null>();
 
   const { waveform, ...controls } = useWaveform(rootRef, {
@@ -58,11 +64,16 @@ const AudioUltraView: FC<AudioUltraProps> = ({ item }) => {
       backgroundCompute: true,
       denoize: true,
     },
-    autoPlayNewSegments: true,
     onFrameChanged: (frameState) => {
       item.setWFFrame(frameState);
     },
   });
+
+  useEffect(() => {
+    if (waveform.current) {
+      waveform.current.settings = settings;
+    }
+  }, [settings, waveform]);
 
   useEffect(() => {
     const hotkeys = Hotkey("Audio", "Audio Segmentation");
@@ -153,22 +164,6 @@ const AudioUltraView: FC<AudioUltraProps> = ({ item }) => {
     };
   }, []);
 
-  const contextValue = useMemo(() => {
-    return {
-      position: 0,
-      length: 0,
-      regions: [],
-      step: 10,
-      playing: false,
-      visibleWidth: 0,
-      seekOffset: 0,
-      data: undefined,
-      settings: {
-        playpauseHotkey: "audio:playpause",
-      },
-    };
-  }, []);
-
   return (
     <Block name="audio-tag">
       {item.errors?.map((error: any, i: any) => (
@@ -180,49 +175,84 @@ const AudioUltraView: FC<AudioUltraProps> = ({ item }) => {
           item.stageRef.current = el;
         }}
       />
-      <TimelineContextProvider value={contextValue}>
-        <Controls
-          position={controls.currentTime}
-          playing={controls.playing}
-          volume={controls.volume}
-          speed={controls.rate}
-          zoom={controls.zoom}
-          duration={controls.duration}
-          onPlay={() => controls.setPlaying(true)}
-          onPause={() => controls.setPlaying(false)}
-          allowFullscreen={false}
-          onVolumeChange={(vol) => controls.setVolume(vol)}
-          onStepBackward={() => {
-            waveform.current?.seekBackward(NORMALIZED_STEP);
-            waveform.current?.syncCursor();
-          }}
-          onStepForward={() => {
-            waveform.current?.seekForward(NORMALIZED_STEP);
-            waveform.current?.syncCursor();
-          }}
-          onPositionChange={(pos) => {
-            waveform.current?.seek(pos);
-            waveform.current?.syncCursor();
-          }}
-          onSpeedChange={(speed) => controls.setRate(speed)}
-          onZoom={(zoom) => controls.setZoom(zoom)}
-          amp={controls.amp}
-          onAmpChange={(amp) => controls.setAmp(amp)}
-          mediaType="audio"
-          toggleVisibility={(layerName: string, isVisible: boolean) => {
-            if (waveform.current) {
-              const layer = waveform.current?.getLayer(layerName);
+      <Controls
+        position={controls.currentTime}
+        playing={controls.playing}
+        volume={controls.volume}
+        speed={controls.rate}
+        zoom={controls.zoom}
+        duration={controls.duration}
+        onPlay={() => controls.setPlaying(true)}
+        onPause={() => controls.setPlaying(false)}
+        allowFullscreen={false}
+        onVolumeChange={(vol) => controls.setVolume(vol)}
+        onStepBackward={() => {
+          waveform.current?.seekBackward(NORMALIZED_STEP);
+          waveform.current?.syncCursor();
+        }}
+        onStepForward={() => {
+          waveform.current?.seekForward(NORMALIZED_STEP);
+          waveform.current?.syncCursor();
+        }}
+        onPositionChange={(pos) => {
+          waveform.current?.seek(pos);
+          waveform.current?.syncCursor();
+        }}
+        onSpeedChange={(speed) => controls.setRate(speed)}
+        onZoom={(zoom) => controls.setZoom(zoom)}
+        amp={controls.amp}
+        onAmpChange={(amp) => controls.setAmp(amp)}
+        mediaType="audio"
+        toggleVisibility={(layerName: string, isVisible: boolean) => {
+          if (waveform.current) {
+            const layer = waveform.current?.getLayer(layerName);
 
-              if (layer) {
-                layer.setVisibility(isVisible);
-              }
+            if (layer) {
+              layer.setVisibility(isVisible);
             }
-          }}
-          layerVisibility={controls.layerVisibility}
-        />
-      </TimelineContextProvider>
+          }
+        }}
+        layerVisibility={controls.layerVisibility}
+      />
     </Block>
   );
 };
 
-export const AudioUltra = observer(AudioUltraView);
+const AudioUltraWithSettings: FC<AudioUltraProps> = ({ item }) => {
+  const [settings, setSettings] = usePersistentJSONState<TimelineSettings>("ls:audio-tag:settings", {
+    // @todo this hotkey should be moved from these settings for a more appropriate place;
+    // @todo we are planning to have a central hotkeys management, that would be a better option.
+    playpauseHotkey: "audio:playpause",
+    loopRegion: false,
+    autoPlayNewSegments: true,
+  });
+  const changeSetting = useCallback((key: string, value: any) => {
+    setSettings((prev) => ({ ...prev, [key]: value }));
+  }, []);
+
+  // @todo seems like this context is not used at all; and its values are static; better to check and remove
+  const contextValue = useMemo(() => {
+    return {
+      position: 0,
+      length: 0,
+      regions: [],
+      step: 10,
+      playing: false,
+      visibleWidth: 0,
+      seekOffset: 0,
+      data: undefined,
+      settings,
+      changeSetting,
+    };
+  }, [settings]);
+
+  return (
+    <TimelineContextProvider value={contextValue}>
+      <AudioUltraView item={item} settings={settings} />
+    </TimelineContextProvider>
+  );
+};
+
+export const AudioUltra = observer(AudioUltraWithSettings);
+
+
