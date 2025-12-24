@@ -7,6 +7,7 @@ from collections import Counter
 
 import pandas as pd
 
+
 try:
     import ujson as json
 except:  # noqa: E722
@@ -15,7 +16,7 @@ except:  # noqa: E722
 from django.conf import settings
 from django.db import models
 from rest_framework.exceptions import ValidationError
-
+from django.utils.functional import cached_property
 logger = logging.getLogger(__name__)
 
 
@@ -39,6 +40,10 @@ class FileUpload(models.Model):
     @property
     def filepath(self):
         return self.file.name
+
+    @cached_property
+    def file_name(self):
+        return os.path.basename(self.file.name)
 
     @property
     def url(self):
@@ -149,7 +154,7 @@ class FileUpload(models.Model):
                 tasks = self.read_task_from_uploaded_file()
 
         except Exception as exc:
-            raise ValidationError('Failed to parse input file ' + self.file.name + ': ' + str(exc))
+            raise ValidationError('Failed to parse input file ' + self.file_name + ': ' + str(exc))
         return tasks
 
     @classmethod
