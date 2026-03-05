@@ -63,10 +63,6 @@
     --border-color: var(--sand_300);
   }
 
-  &_outliner &__item,
-  &_outliner &__form {
-    margin: 0 0 0 -8px;
-  }
 
   &_outliner &__item + &__item,
   &_outliner &__item + &__form,
@@ -87,7 +83,7 @@
     background-color: var(--sand_100);
 
     .ff_outliner_optim & {
-      padding: 8px 20px 8px 8px;
+      padding: 8px;
     }
 
     &::placeholder {
