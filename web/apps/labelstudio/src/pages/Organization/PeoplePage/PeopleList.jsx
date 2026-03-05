@@ -356,16 +356,16 @@ export const PeopleList = ({ onSelect, selectedUser, defaultSelected }) => {
               <Elem name="header">
                 <Elem name="column" mix="avatar" />
                 <Elem name="column" mix="email">
-                  Email
+                  邮箱
                 </Elem>
                 <Elem name="column" mix="name">
-                  Name
+                  用户名
                 </Elem>
                 <Elem name="column" mix="last-activity">
-                  Last Activity
+                  上次活动
                 </Elem>
                 <Elem name="column" mix="role">
-                  Role
+                  角色
                 </Elem>
               </Elem>
               <Elem name="body">

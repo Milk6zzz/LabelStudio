@@ -27,7 +27,7 @@ const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, 
       }}
     >
       <div className="field field--wide">
-        <label htmlFor="project_name">Project Name</label>
+        <label htmlFor="project_name">项目名称</label>
         <input
           name="name"
           id="project_name"
@@ -38,11 +38,11 @@ const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, 
         {error && <span className="error">{error}</span>}
       </div>
       <div className="field field--wide">
-        <label htmlFor="project_description">Description</label>
+        <label htmlFor="project_description">项目描述</label>
         <textarea
           name="description"
           id="project_description"
-          placeholder="Optional description of your project"
+          placeholder="可选，输入您的项目描述"
           rows="4"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -51,17 +51,17 @@ const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, 
       {isFF(FF_LSDV_E_297) && (
         <div className="field field--wide">
           <label>
-            Workspace
+            工作区
             <EnterpriseBadge />
           </label>
           <Select 
-            placeholder="Select a workspace" 
+            placeholder="选择一个工作区" 
             options={workspaces} 
             value={selectedWorkspace}
             onChange={(e) => onWorkspaceSelect(e?.target?.value ?? "")}
           />
           <Caption>
-            Simplify project management by organizing projects into workspaces.
+            将项目组织到工作区中，从而简化项目管理。
             <a
               href={createURL(
                 "https://docs.humansignal.com/guide/manage_projects#Create-workspaces-to-organize-projects",
@@ -115,9 +115,9 @@ export const CreateProject = ({ onClose }) => {
   const rootClass = cn("create-project");
   const tabClass = rootClass.elem("tab");
   const steps = {
-    name: <span className={tabClass.mod({ disabled: !!error })}>Project Name</span>,
-    import: <span className={tabClass.mod({ disabled: uploadDisabled })}>Data Import</span>,
-    config: "Labeling Setup",
+    name: <span className={tabClass.mod({ disabled: !!error })}>项目名称</span>,
+    import: <span className={tabClass.mod({ disabled: uploadDisabled })}>数据导入</span>,
+    config: "标注设置",
   };
 
   // name intentionally skipped from deps:
@@ -234,12 +234,12 @@ export const CreateProject = ({ onClose }) => {
     <Modal onHide={onDelete} closeOnClickOutside={false} allowToInterceptEscape fullscreen visible bare>
       <div className={rootClass}>
         <Modal.Header>
-          <h1>Create Project</h1>
+          <h1>创建项目</h1>
           <ToggleItems items={steps} active={step} onSelect={setStep} />
 
           <Space>
             <Button look="danger" size="compact" onClick={onDelete} waiting={waiting}>
-              Delete
+              删除
             </Button>
             <Button
               look="primary"
@@ -248,7 +248,7 @@ export const CreateProject = ({ onClose }) => {
               waiting={waiting || uploading}
           disabled={!project || uploadDisabled || error}
         >
-          Save
+          保存
         </Button>
           </Space>
         </Modal.Header>

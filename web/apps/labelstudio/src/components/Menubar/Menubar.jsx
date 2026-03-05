@@ -185,11 +185,11 @@ export const Menubar = ({ enabled, defaultOpened, defaultPinned, children, onSid
               style={{ width: 240 }}
             >
               <Menu>
-                <Menu.Item label="Projects" to="/projects" icon={<IconFolder />} data-external exact />
-                <Menu.Item label="Organization" to="/organization" icon={<IconPersonInCircle />} data-external exact />
-                <Menu.Item label="Assign" to="/assign" icon={<IconAssign />} data-external exact />
-                {isFF(FF_DIA_835) && <Menu.Item label="Models" to={ModelsPage.path} icon={<IconModel />} exact />}
-                <Menu.Item label="AnnotatorTask" to="/tasks" icon={<IconTasks />} exact />
+                <Menu.Item label="项目" to="/projects" icon={<IconFolder />} data-external exact />
+                <Menu.Item label="组织" to="/organization" icon={<IconPersonInCircle />} data-external exact />
+                <Menu.Item label="分配" to="/assign" icon={<IconAssign />} data-external exact />
+                {isFF(FF_DIA_835) && <Menu.Item label="模型" to={ModelsPage.path} icon={<IconModel />} exact />}
+                <Menu.Item label="标注任务" to="/tasks" icon={<IconTasks />} exact />
 
                 <Menu.Spacer />
 
