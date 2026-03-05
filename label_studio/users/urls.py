@@ -23,6 +23,10 @@ urlpatterns = [
     path('api/current-user/reset-token/', api.UserResetTokenAPI.as_view(), name='current-user-reset-token'),
     path('api/current-user/token', api.UserGetTokenAPI.as_view(), name='current-user-token'),
     path('api/current-user/whoami', api.UserWhoAmIAPI.as_view(), name='current-user-whoami'),
+    # Email verification and authentication
+    path('api/send_email_code/', api.SendEmailCodeAPI.as_view(), name='send-email-code'),
+    path('api/verify_email_code/', api.VerifyEmailCodeAPI.as_view(), name='verify-email-code'),
+    path('api/login/', api.UserLoginAPI.as_view(), name='api-login'),
 ]
 
 # When CLOUD_FILE_STORAGE_ENABLED is set, avatars are uploaded to cloud storage with a different URL pattern.

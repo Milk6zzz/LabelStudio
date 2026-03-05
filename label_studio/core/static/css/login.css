@@ -85,7 +85,7 @@ html, body {
   font-size: 16px;
   font-style: normal;
   font-weight: bold;
-  line-height: 24px; 
+  line-height: 24px;
   letter-spacing: 0.15px;
   margin-bottom: 8px;
 }
@@ -137,7 +137,7 @@ html, body {
   border-top: 2px solid transparent;
 }
 .login_page_new_ui .toggle > *.active {
-  border-color: var(--primary_link); 
+  border-color: var(--primary_link);
   color: var(--primary_link);
 }
 .login_page_new_ui .toggle > *:hover {
@@ -322,3 +322,62 @@ label{
 .text-wrapper a:hover{
   text-decoration: none;
 }
+
+/* Email row layout - 将Email输入框和发送验证码按钮放在同一行 */
+/* 强制 .email-row 在 form 的 grid 环境下仍然使用 flex 布局 */
+.login_page_new_ui form .email-row {
+  display: flex !important;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  grid-column: 1 / -1; /* 确保在 grid 布局中占据整行 */
+}
+
+/* 覆盖 form 级别对 input / button 的 width:100% 影响 */
+.login_page_new_ui form .email-row input,
+.login_page_new_ui form .email-row button {
+  width: auto !important;
+  min-width: 0;
+}
+
+/* 使用 flex: 0 0 72% / 28% 控制比例 */
+.login_page_new_ui form .email-row .email-input {
+  flex: 0 0 72%;
+  height: 40px;
+  min-height: 40px;
+}
+
+.login_page_new_ui form .email-row .send-code-btn {
+  flex: 0 0 28%;
+  height: 40px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+/* 普通版本（auth-card）的样式 */
+.auth-card .email-row {
+  display: flex !important;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+}
+
+.auth-card .email-row input,
+.auth-card .email-row button {
+  width: auto !important;
+  min-width: 0;
+}
+
+.auth-card .email-row .email-input {
+  flex: 0 0 72%;
+  height: 40px;
+  min-height: 40px;
+}
+
+.auth-card .email-row .send-code-btn {
+  flex: 0 0 28%;
+  height: 40px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+

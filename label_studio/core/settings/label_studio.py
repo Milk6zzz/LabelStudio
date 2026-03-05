@@ -1,12 +1,22 @@
-"""This file and its contents are licensed under the Apache License 2.0. Please see the included NOTICE for copyright information and LICENSE for a copy of the license.
-"""
+"""This file and its contents are licensed under the Apache License 2.0."""
 import json
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load .env file from project root (parent directory of label_studio package)
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+env_path = _PROJECT_ROOT / '.env'
+if env_path.exists():
+    load_dotenv(dotenv_path=env_path)
 
 from core.settings.base import *  # noqa
 from core.utils.secret_key import generate_secret_key_if_missing
 
+# ---------------------------------------------------------
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = generate_secret_key_if_missing(BASE_DATA_DIR)
+
 
 DJANGO_DB = get_env('DJANGO_DB', DJANGO_DB_SQLITE)
 DATABASES = {'default': DATABASES_ALL[DJANGO_DB]}

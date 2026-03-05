@@ -14,10 +14,16 @@ import logging
 import os
 import re
 from datetime import timedelta
-
+from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
-
+from dotenv import load_dotenv
 from label_studio.core.utils.params import get_bool_env, get_env_list
+
+# Load environment variables from .env file in project root
+# This must be done BEFORE any other imports that might use env vars
+BASE_DIR_ROOT = Path(__file__).resolve().parents[3]
+ENV_FILE = BASE_DIR_ROOT / ".env"
+load_dotenv(ENV_FILE, override=True)
 
 formatter = 'standard'
 JSON_LOG = get_bool_env('JSON_LOG', False)
@@ -284,7 +290,18 @@ CORS_ALLOW_METHODS = [
     'POST',
     'PUT',
 ]
+CORS_ALLOW_CREDENTIALS = True
 ALLOWED_HOSTS = get_env_list('ALLOWED_HOSTS', default=['*'])
+
+# Email / SMTP settings
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = os.getenv("SMTP_HOST", "smtp.qq.com")
+EMAIL_HOST_USER = os.getenv("SMTP_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("SMTP_PASS", "")
+EMAIL_PORT = int(os.getenv("SMTP_PORT", "465"))
+EMAIL_USE_SSL = os.getenv("SMTP_SSL", "1") == "1"
+EMAIL_USE_TLS = False if EMAIL_USE_SSL else True
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 # Auth modules
 AUTH_USER_MODEL = 'users.User'
@@ -523,7 +540,7 @@ BATCH_SIZE = 1000
 PROJECT_TITLE_MIN_LEN = 3
 PROJECT_TITLE_MAX_LEN = 50
 LOGIN_REDIRECT_URL = '/'
-LOGIN_URL = '/user/login/'
+LOGIN_URL = '/'
 MIN_GROUND_TRUTH = 10
 DATA_UNDEFINED_NAME = '$undefined$'
 LICENSE = {}

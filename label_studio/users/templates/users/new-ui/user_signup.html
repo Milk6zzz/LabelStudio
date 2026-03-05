@@ -4,14 +4,17 @@
 {% block user_content %}
   <div class="form-wrapper">
     <h2>Sign Up</h2>
-    <form id="signup-form"
-    action="{% url 'user-signup' %}?next={{ next }}{% if token %}&token={{ token }}{% endif %}"
+    <form id="signup-form" class="signup-form"
+        action="{% url 'user-signup' %}?{% if next %}&next={{ next }}{% endif %}{% if token %}&token={{ token }}{% endif %}"
         method="post"
     >
     {% csrf_token %}
-      <div class="input-wrapper">
-        <label>Email Address</label>
-        <input type="text" class="lsf-input-ls" name="email" id="email" value="{{ user_form.data.email }}">
+      <div class="form-row">
+        <label for="email">Email Address</label>
+        <div class="email-row">
+          <input type="email" class="lsf-input-ls signup-input email-input" name="email" id="email" value="{{ user_form.data.email }}">
+          <button type="button" id="send-code-btn" class="lsf-button-ls send-code-btn">发送验证码</button>
+        </div>
         {% if user_form.errors.email %}
           <ul class="field_errors">
             {% for error in user_form.errors.email %}
@@ -19,10 +22,16 @@
             {% endfor %}
           </ul>
         {% endif %}
-        </div>
-      <div class="input-wrapper">
-        <label>Password</label>
-        <input type="password" class="lsf-input-ls" name="password" id="password">
+        <p id="email-code-error" class="error-message" hidden></p>
+      </div>
+      <div class="form-row">
+        <label for="email_code">Verification Code</label>
+        <input type="text" class="lsf-input-ls signup-input" name="email_code" id="email_code" placeholder="请输入6位验证码" maxlength="6">
+        <p id="code-error" class="error-message" hidden></p>
+      </div>
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input type="password" class="lsf-input-ls signup-input" name="password" id="password">
         {% if user_form.errors.password %}
           <ul class="field_errors">
             {% for error in user_form.errors.password %}
@@ -30,6 +39,7 @@
             {% endfor %}
           </ul>
         {% endif %}
+        <p id="password-error" class="error-message" hidden></p>
       </div>
 
       {% if form.non_field_errors %}
@@ -39,8 +49,203 @@
           </p>
         {% endfor %}
       {% endif %}
-      <p><button type="submit" aria-label="Create Account" class="lsf-button-ls lsf-button-ls_look_primary">Create Account</button></p>
+      <p><button type="submit" aria-label="Create Account" class="lsf-button-ls lsf-button-ls_look_primary submit-btn">Create Account</button></p>
     </form>
+
+    <script>
+      (function() {
+        const emailInput = document.getElementById('email');
+        const codeInput = document.getElementById('email_code');
+        const sendCodeBtn = document.getElementById('send-code-btn');
+        const form = document.getElementById('signup-form');
+        const emailError = document.getElementById('email-code-error');
+        const codeError = document.getElementById('code-error');
+        const passwordError = document.getElementById('password-error');
+        const passwordInput = document.getElementById('password');
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        const redirectUrl = new URLSearchParams(window.location.search).get('next') || '{% url "projects:project-index" %}';
+
+        let countdownInterval = null;
+
+        const showMessage = (target, message, type = 'error') => {
+          if (!target) return;
+          target.textContent = message;
+          target.hidden = false;
+          target.classList.toggle('success', type === 'success');
+        };
+
+        const hideMessage = (target) => {
+          if (!target) return;
+          target.hidden = true;
+          target.textContent = '';
+          target.classList.remove('success');
+        };
+
+        const resetSendButton = () => {
+          sendCodeBtn.disabled = false;
+          sendCodeBtn.textContent = '发送验证码';
+          if (countdownInterval) {
+            clearInterval(countdownInterval);
+          }
+        };
+
+        const startCountdown = () => {
+          let remaining = 60;
+          sendCodeBtn.disabled = true;
+          sendCodeBtn.textContent = `${remaining}秒后重试`;
+
+          countdownInterval = setInterval(() => {
+            remaining -= 1;
+            if (remaining > 0) {
+              sendCodeBtn.textContent = `${remaining}秒后重试`;
+            } else {
+              resetSendButton();
+            }
+          }, 1000);
+        };
+
+        sendCodeBtn.addEventListener('click', () => {
+          const email = emailInput.value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!email) {
+            showMessage(emailError, '请先输入邮箱地址');
+            return;
+          }
+
+          if (!emailRegex.test(email)) {
+            showMessage(emailError, '请输入有效的邮箱地址');
+            return;
+          }
+
+          hideMessage(emailError);
+          startCountdown();
+
+          fetch('/api/send_email_code/', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': csrfToken,
+            },
+            body: JSON.stringify({ email }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.detail && !data.email) {
+                showMessage(emailError, data.detail, 'success');
+                setTimeout(() => hideMessage(emailError), 3000);
+              } else {
+                const errorText = data.email ? data.email[0] : data.detail || '发送失败，请稍后重试';
+                showMessage(emailError, errorText);
+                resetSendButton();
+              }
+            })
+            .catch((error) => {
+              console.error('Error:', error);
+              showMessage(emailError, '发送失败，请稍后重试');
+              resetSendButton();
+            });
+        });
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const email = emailInput.value.trim();
+          const code = codeInput.value.trim();
+          const password = passwordInput.value;
+
+          hideMessage(emailError);
+          hideMessage(codeError);
+          if (passwordError) hideMessage(passwordError);
+
+          if (!email || !code || !password) {
+            if (!email) {
+              showMessage(emailError, '请输入邮箱地址');
+            }
+            if (!code) {
+              showMessage(codeError, '请输入验证码');
+            }
+            if (!password) {
+              if (passwordError) showMessage(passwordError, '请输入密码');
+              else showMessage(codeError, '请输入密码');
+            }
+            return;
+          }
+
+          fetch('/api/verify_email_code/', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': csrfToken,
+            },
+            body: JSON.stringify({ email, code, password }),
+          })
+            .then((response) => {
+              // 首先解析JSON响应
+              return response.json().then((data) => ({
+                status: response.status,
+                ok: response.ok,
+                data: data
+              }));
+            })
+            .then((result) => {
+              // 清除所有错误消息
+              hideMessage(emailError);
+              hideMessage(codeError);
+              if (passwordError) hideMessage(passwordError);
+
+              // 如果请求成功
+              if (result.ok && result.data.detail === '注册成功') {
+                window.location.href = redirectUrl;
+                return;
+              }
+
+              // 处理错误响应
+              const data = result.data;
+
+              // Label Studio 的自定义异常处理器会将验证错误放在 validation_errors 字段中
+              const validationErrors = data.validation_errors || data;
+              let hasFieldErrors = false;
+
+              // 独立显示各字段的错误信息
+              if (validationErrors.email) {
+                const emailErrMsg = Array.isArray(validationErrors.email) ? validationErrors.email[0] : validationErrors.email;
+                showMessage(emailError, emailErrMsg);
+                hasFieldErrors = true;
+              }
+
+              if (validationErrors.code) {
+                const codeErrMsg = Array.isArray(validationErrors.code) ? validationErrors.code[0] : validationErrors.code;
+                showMessage(codeError, codeErrMsg);
+                hasFieldErrors = true;
+              }
+
+              if (validationErrors.password) {
+                const passwordErrMsg = Array.isArray(validationErrors.password) ? validationErrors.password[0] : validationErrors.password;
+                if (passwordError) {
+                  showMessage(passwordError, passwordErrMsg);
+                } else {
+                  showMessage(codeError, passwordErrMsg);
+                }
+                hasFieldErrors = true;
+              }
+
+              // 如果没有字段错误但有detail，可能是其他类型的错误
+              if (!hasFieldErrors && data.detail && data.detail !== 'Validation error') {
+                showMessage(codeError, data.detail);
+              }
+
+              // 如果没有任何错误信息，显示通用错误
+              if (!hasFieldErrors && (!data.detail || data.detail === 'Validation error')) {
+                showMessage(codeError, '注册失败，请检查输入信息');
+              }
+            })
+            .catch((error) => {
+              console.error('Error:', error);
+              showMessage(codeError, '注册失败，请稍后重试');
+            });
+        });
+      })();
+    </script>
   </div>
   <div class="text-wrapper">
     <p class="">Already have an account?</p>
