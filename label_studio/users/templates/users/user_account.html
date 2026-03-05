@@ -13,7 +13,7 @@
   {
     breadcrumbs: [
       {
-        title: "Account & Settings"
+        title: "账户与设置"
       }
     ],
   }
@@ -103,22 +103,22 @@
     <form action="{% url 'user-detail' pk=user.pk %}" method="patch" class="user__info">
       <input type="hidden" name="_method" value="patch"/>
 
-      <header>Account info</header>
+      <header>账户信息</header>
       <ul>
         <li class="field">
-          <label for="">E-mail</label>
+          <label for="">电子邮件</label>
           <input type="text" class="lsf-input-ls" value="{{user.email}}" disabled />
         </li>
         <li class="field">
-          <label for="">First Name</label>
+          <label for="">名字</label>
           <input type="text" class="lsf-input-ls" name="first_name" value="{{user.first_name}}" />
         </li>
         <li class="field">
-          <label for="">Last Name</label>
+          <label for="">姓氏</label>
           <input type="text" class="lsf-input-ls" name="last_name" value="{{user.last_name}}" />
         </li>
         <li class="field">
-          <label for="">Phone</label>
+          <label for="">电话</label>
           <input type="text" class="lsf-input-ls" name="phone" value="{{user.phone}}" />
           <!-- <span>We'll send you sms with code if you change your number</span>
           <span class="error">Incorrect phone number!</span> -->
@@ -153,25 +153,25 @@
         </div> -->
       </div>
       <footer>
-        <p class="secondary">Registered {{ user.date_joined|date:"M j, Y" }}, user ID {{ user.id }}</p>
-        <button class="lsf-button-ls lsf-button-ls_look_primary" onclick="smart_submit()">Save</button>
+        <p class="secondary">注册日期 {{ user.date_joined|date:"M j, Y" }}, 用户 ID {{ user.id }}</p>
+        <button class="lsf-button-ls lsf-button-ls_look_primary" onclick="smart_submit()">保存</button>
       </footer>
     </form>
 
     <!-- Token -->
     <form action="" class="access_token__info">
-      <header>Access Token</header>
+      <header>访问令牌</header>
       <div class="field field--wide">
-        <label for="access_token">Use this token to authenticate with our API:</label>
+        <label for="access_token">使用此令牌与我们的API进行身份验证：</label>
         <input id="access_token" class="lsf-input-ls" name="access_token" type="text" value="{{token}}" readonly />
         <p class="actions">
-          <button type="button" class="blinking-status lsf-button-ls" data-copy="access_token">Copy</button>
-          <button type="button" class="blinking-status lsf-button-ls" name="renew">Renew</button>
+          <button type="button" class="blinking-status lsf-button-ls" data-copy="access_token">复制</button>
+          <button type="button" class="blinking-status lsf-button-ls" name="renew">刷新</button>
         </p>
       </div>
       <!-- Example -->
       <div class="field field--wide">
-        <label for="example_fetch">Example fetch projects data:</label>
+        <label for="example_fetch">示例获取项目数据：</label>
         <textarea id="example_fetch" class="example_code ls-textarea" type="text" readonly
                   style="height: 92px; font-size: 14px">
           {% if settings.HOSTNAME %}
@@ -181,7 +181,7 @@
           {% endif %}
         </textarea>
         <p class="actions">
-          <button type="button" class="blinking-status lsf-button-ls" data-copy="example_fetch">Copy</button>
+          <button type="button" class="blinking-status lsf-button-ls" data-copy="example_fetch">复制</button>
 
           {% block api_docs %}
           <a
@@ -189,7 +189,7 @@
             href="https://labelstud.io/guide/api.html"
             target="_blank"
           >
-            Documentation
+            参考文档
           </a>
           {% endblock %}
         </p>
@@ -202,7 +202,7 @@
       <header>
         {{ user.active_organization.title }}
         <br>
-        <sub>Your active organization</sub>
+        <sub>您的活跃组织</sub>
       </header>
 
       <table>
@@ -211,12 +211,12 @@
             <tr><td>Your role</td><td>{{ user.get_pretty_role }}</td></tr>
           {% endif %}
         {% endwith %}
-        <tr><td>Annotations completed by you</td><td>{{ user.active_organization_annotations.count }}</td></tr>
-        <tr><td>Projects contributed by you</td><td>{{ user.active_organization_contributed_project_number }}</td></tr>
+        <tr><td>您完成的注释</td><td>{{ user.active_organization_annotations.count }}</td></tr>
+        <tr><td>您贡献的项目</td><td>{{ user.active_organization_contributed_project_number }}</td></tr>
         <tr><td></td><td></td></tr>
-        <tr><td style="min-width: 75px">Organization ID</td><td>{{ user.active_organization.id }}</td></tr>
-        <tr><td>Organization owner</td><td>{{ user.active_organization.created_by }}</td></tr>
-        <tr><td>Organization created at</td><td>{{ user.active_organization.created_at }}</td></tr>
+        <tr><td style="min-width: 75px">组织 ID</td><td>{{ user.active_organization.id }}</td></tr>
+        <tr><td>组织所有者</td><td>{{ user.active_organization.created_by }}</td></tr>
+        <tr><td>组织创建时间</td><td>{{ user.active_organization.created_at }}</td></tr>
       </table>
 
     </form>
@@ -225,9 +225,9 @@
     {% block notifications %}
     <form action="{% url 'user-detail' pk=user.pk %}?update-notifications=1" method="patch" class="notifications block-info" id="notifications">
       <header>
-        Notifications
+        通知
         <br>
-        <sub>Email and other notifications</sub>
+        <sub>电子邮件及其他通知</sub>
       </header>
 
       <table>
@@ -242,7 +242,7 @@
                  onclick="smart_submit()">
 
           <label for="allow_newsletters_visual" style="display: inline-block; cursor: pointer; margin-top: -10px">
-            Get the latest news & tips from Heidi
+            获取Heidi的最新消息和小贴士
             <img src="{{ settings.HOSTNAME }}{% static 'images/heidi.png' %}" alt="Heidi"
                  width="25" style="display: inline; margin: 0; position: relative; top: 5px; left: 0">
           </label>

@@ -1,6 +1,6 @@
-title: Coreference Resolution & Entity Linking
+title: 共指消解与实体链接
 type: community
-group: Conversational AI
+group: 对话式人工智能
 image: /static/templates/coreference-resolution-and-entity-linking.png
 details: <h1>Do coreference resolution between parts of speech and link entities in text</h1>
 config: |

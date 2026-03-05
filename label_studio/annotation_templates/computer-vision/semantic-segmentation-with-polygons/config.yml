@@ -1,6 +1,6 @@
-title: Semantic Segmentation with Polygons
+title: 基于多边形的语义分割
 type: community
-group: Computer Vision
+group: 计算机视觉
 order: 1
 image: /static/templates/semantic-segmentation-with-polygons.png
 details: <h1>Draw a polygon around object</h1>

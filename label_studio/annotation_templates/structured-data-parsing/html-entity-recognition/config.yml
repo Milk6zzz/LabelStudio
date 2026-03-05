@@ -1,6 +1,6 @@
-title: HTML Entity Recognition
+title: HTML 实体识别
 type: community
-group: Structured Data Parsing
+group: 结构化数据解析
 image: /static/templates/html-entity-recognition.png
 details: <h1>Extract entities from hypertext documents</h1>
 config: |

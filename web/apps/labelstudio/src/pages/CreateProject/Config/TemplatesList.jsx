@@ -68,7 +68,7 @@ export const TemplatesList = ({ selectedGroup, selectedRecipe, onCustomTemplate,
           ))}
         </ul>
         <button type="button" onClick={onCustomTemplate} className={listClass.elem("custom-template")}>
-          Custom template
+          自定义模板
         </button>
       </aside>
       <main>
@@ -77,11 +77,11 @@ export const TemplatesList = ({ selectedGroup, selectedRecipe, onCustomTemplate,
       </main>
       <footer>
         <IconInfo className={listClass.elem("info-icon")} width="20" height="20" />
-        See the documentation to{" "}
+        请参阅文档以{" "}
         <a href="https://labelstud.io/guide" target="_blank" rel="noreferrer">
-          contribute a template
+          提供模板
         </a>
-        .
+        。
       </footer>
     </div>
   );

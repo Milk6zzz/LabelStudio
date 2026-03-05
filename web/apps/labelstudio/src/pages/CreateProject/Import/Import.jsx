@@ -75,15 +75,15 @@ const Footer = () => {
   return (
     <Modal.Footer>
       <IconInfo className={importClass.elem("info-icon")} width="20" height="20" />
-      See the&nbsp;documentation to{" "}
+      请查阅&nbsp;参考文档以{" "}
       <a target="_blank" href="https://labelstud.io/guide/predictions.html" rel="noreferrer">
-        import preannotated data
+        导入预先标注的数据
       </a>{" "}
-      or&nbsp;to{" "}
+      ，或&nbsp;从{" "}
       <a target="_blank" href="https://labelstud.io/guide/storage.html" rel="noreferrer">
-        sync data from a&nbsp;database or&nbsp;cloud storage
+        数据库或云存储同步数据
       </a>
-      .
+      。
     </Modal.Footer>
   );
 };
@@ -334,10 +334,10 @@ export const ImportPage = ({
 
       <header>
         <form className={`${importClass.elem("url-form")} inline`} method="POST" onSubmit={onLoadURL}>
-          <input placeholder="Dataset URL" name="url" ref={urlRef} />
-          <button type="submit">Add URL</button>
+          <input placeholder="数据集网址" name="url" ref={urlRef} />
+          <button type="submit">添加网址</button>
         </form>
-        <span>or</span>
+        <span> 或 </span>
         <button
           type="button"
           onClick={() => document.getElementById("file-input").click()}
@@ -349,12 +349,12 @@ export const ImportPage = ({
         <div
           className={importClass.elem("csv-handling").mod({ highlighted: highlightCsvHandling, hidden: !csvHandling })}
         >
-          <span>Treat CSV/TSV as</span>
+          <span>将 CSV/TSV 文件视为</span>
           <label>
-            <input {...csvProps} value="tasks" checked={csvHandling === "tasks"} /> List of tasks
+            <input {...csvProps} value="tasks" checked={csvHandling === "tasks"} /> 任务列表
           </label>
           <label>
-            <input {...csvProps} value="ts" checked={csvHandling === "ts"} /> Time Series or Whole Text File
+            <input {...csvProps} value="ts" checked={csvHandling === "ts"} /> 时间序列或完整文本文件
           </label>
         </div>
         <div className={importClass.elem("status")}>
@@ -370,34 +370,34 @@ export const ImportPage = ({
             <label htmlFor="file-input">
               <div className={dropzoneClass.elem("content")}>
                 <header>
-                  Drag & drop files here
+                  在这里拖放文件
                   <br />
-                  or click to browse
+                  或点击浏览
                 </header>
                 <IconUpload height="64" className={dropzoneClass.elem("icon")} />
                 <dl>
-                  <dt>Text</dt>
+                  <dt>文本</dt>
                   <dd>{supportedExtensions.text.join(", ")}</dd>
-                  <dt>Audio</dt>
+                  <dt>音频</dt>
                   <dd>{supportedExtensions.audio.join(", ")}</dd>
-                  <dt>Video</dt>
+                  <dt>视频</dt>
                   <dd>mpeg4/H.264 webp, webm* {/* Keep in sync with supportedExtensions.video */}</dd>
-                  <dt>Images</dt>
+                  <dt>图片</dt>
                   <dd>{supportedExtensions.image.join(", ")}</dd>
                   <dt>HTML</dt>
                   <dd>{supportedExtensions.html.join(", ")}</dd>
-                  <dt>Time Series</dt>
+                  <dt>时间序列</dt>
                   <dd>{supportedExtensions.timeSeries.join(", ")}</dd>
-                  <dt>Common Formats</dt>
+                  <dt>常见格式</dt>
                   <dd>{supportedExtensions.common.join(", ")}</dd>
                 </dl>
                 <b>
-                  * – Support depends on the browser
-                  <br />* – Direct media uploads have{" "}
-                  <a href="https://labelstud.io/guide/tasks.html#Import-data-from-the-Label-Studio-UI">limitations</a>{" "}
-                  and we strongly recommend using{" "}
+                  * –  支持情况取决于浏览器
+                  <br />* – 直接上传媒体文件存在{" "}
+                  <a href="https://labelstud.io/guide/tasks.html#Import-data-from-the-Label-Studio-UI">限制</a>{" "}
+                  ，我们强烈建议使用{" "}
                   <a href="https://labelstud.io/guide/storage.html" target="_blank" rel="noreferrer">
-                    Cloud Storage
+                   云存储
                   </a>{" "}
                   instead
                 </b>

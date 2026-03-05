@@ -1,9 +1,9 @@
-Computer Vision
-Natural Language Processing
-Audio/Speech Processing
-Conversational AI
-Ranking & Scoring
-Structured Data Parsing
-Time Series Analysis
-Videos
-Generative AI
+计算机视觉
+自然语言处理
+音频/语音处理
+对话式人工智能
+排名与评分
+结构化数据解析
+时间序列分析
+视频
+生成式人工智能

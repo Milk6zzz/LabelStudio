@@ -1,6 +1,6 @@
-title: "Human Preference collection for RLHF"
+title: "人类偏好集合的RLHF"
 type: community
-group: Generative AI
+group: 生成式人工智能
 order: 2
 image: /static/templates/generative-pairwise-human-preference.png
 details:  Gathering comparison data to establish human preferences for model-generated responses. This stage involves ranking multiple responses based on quality, which are then used to train a reward model. The reward model captures human preferences and helps in reinforcement learning to optimize the LLM's performance.

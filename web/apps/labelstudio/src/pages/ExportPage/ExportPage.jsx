@@ -153,7 +153,7 @@ export const ExportPage = () => {
 
         history.replace(`${path}${search !== "?" ? search : ""}`);
       }}
-      title="Export data"
+      title="导出数据"
       style={{ width: 720 }}
       closeOnClickOutside={false}
       allowClose={!downloading}
@@ -184,9 +184,9 @@ export const ExportPage = () => {
             <Elem name="recent">{/* {exportHistory} */}</Elem>
             <Elem name="actions">
               <Space>
-                {downloadingMessage && "Files are being prepared. It might take some time."}
+                {downloadingMessage && "文件正在准备中。可能需要一些时间！"}
                 <Elem tag={Button} name="finish" look="primary" onClick={proceedExport} waiting={downloading}>
-                  Export
+                  导出
                 </Elem>
               </Space>
             </Elem>
@@ -200,7 +200,7 @@ export const ExportPage = () => {
 const FormatInfo = ({ availableFormats, selected, onClick }) => {
   return (
     <Block name="formats">
-      <Elem name="info">You can export dataset in one of the following formats:</Elem>
+      <Elem name="info">您可以将数据集以下面的格式导出：</Elem>
       <Elem name="list">
         {availableFormats.map((format) => (
           <Elem
@@ -229,21 +229,22 @@ const FormatInfo = ({ availableFormats, selected, onClick }) => {
         ))}
       </Elem>
       <Elem name="feedback">
-        Can't find an export format?
+        找不到导出格式？
         <br />
-        Please let us know in{" "}
+        请在{" "}
         <a className="no-go" href="https://slack.labelstud.io/?source=product-export" target="_blank" rel="noreferrer">
           Slack
         </a>{" "}
-        or submit an issue to the{" "}
+        告知我们，或向{" "}
         <a
           className="no-go"
           href="https://github.com/HumanSignal/label-studio-converter/issues"
           target="_blank"
           rel="noreferrer"
         >
-          Repository
-        </a>
+          仓库
+        </a>{" "}
+         提交问题
       </Elem>
     </Block>
   );

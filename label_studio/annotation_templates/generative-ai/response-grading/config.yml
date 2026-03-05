@@ -1,6 +1,6 @@
-title: LLM Response Grading
+title: "LLM 响应评分"
 type: community
-group: Generative AI
+group: 生成式人工智能
 order: 6
 image: /static/templates/response-grading.png
 details:  Assign a grade to LLM responses based on how well it meets your internal guidelines.
