@@ -83,6 +83,12 @@ const Model = types
      * @property {object[]} value.ranges Array of ranges, each range is an object with `start` and `end` properties. One range per region.
      * @property {string[]} [value.timelinelabels] Regions are created by `TimelineLabels`, and the corresponding label is listed here.
      */
+    
+    onSelectInOutliner() {
+      // skip video to the first frame of this region
+      // @todo hidden/disabled timespans?
+      self.object.setFrame(self.ranges[0].start);
+    },
 
     /**
      * @return {TimelineRegionResult}
