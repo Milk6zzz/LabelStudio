@@ -159,7 +159,6 @@ django-storages = "1.12.3"
 django-annoying = "0.10.6"
 django-debug-toolbar = "3.2.1"
 django-environ = "0.10.0"
-python-dotenv = "^1.0.0"
 django-filter = "2.4.0"
 django-model-utils = "4.1.1"
 django-rq = "2.5.1"
@@ -204,9 +203,7 @@ django-migration-linter = "^5.1.0"
 setuptools = ">=75.4.0"
 
 # Humansignal repo dependencies
-label-studio-sdk = "1.0.8"
-django-axes = "^8.0.0"
-
+label-studio-sdk = {url = "https://github.com/HumanSignal/label-studio-sdk/archive/e207b82924a1f9a1c0affb7e1fd7d4c9b0f5506b.zip"}
 [tool.poetry.group.test.dependencies]
 pytest = "7.2.2"
 pytest-cov = "2.12.1"
