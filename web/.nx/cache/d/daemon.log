@@ -1,6 +1,0 @@
-[NX Daemon Server] - 2026-03-08T03:45:17.399Z - Started listening on: \\.\pipe\nx\C:\Users\21459\AppData\Local\Temp\e6834c8ae0ab2fd9961c\d.sock
-[NX Daemon Server] - 2026-03-08T03:45:17.404Z - [WATCHER]: Subscribed to changes within: D:\label-studio-enhanced-merge-v18\web (native)
-[NX Daemon Server] - 2026-03-08T03:45:17.407Z - Established a connection. Number of open connections: 1
-[NX Daemon Server] - 2026-03-08T03:45:17.408Z - Closed a connection. Number of open connections: 0
-[NX Daemon Server] - 2026-03-08T03:45:17.408Z - Established a connection. Number of open connections: 1
-[NX Daemon Server] - 2026-03-08T03:45:17.410Z - [REQUEST]: Client Request for Project Graph Received

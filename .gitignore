@@ -80,3 +80,26 @@ docker-compose.override.yml
 
 # Local Netlify folder
 .netlify
+
+# 忽略 Nx 缓存
+.nx/
+web/.nx/
+
+# 忽略构建产物
+dist/
+web/dist/
+
+# Nx & Web Build
+web/.nx/
+web/dist/
+.nx/
+dist/
+
+# Python cache
+**/__pycache__/
+*.pyc
+# Ignore cache and builds
+web/.nx/
+web/dist/
+**/__pycache__/
+*.pyc

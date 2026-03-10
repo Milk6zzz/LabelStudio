@@ -114,7 +114,7 @@ const Labels = {
       },
     },
     filter: {
-      title: "Add filter for long list of labels",
+      title: "为长列表标签添加过滤器",
       type: Boolean,
       control: true,
       param: ($obj, value) => {

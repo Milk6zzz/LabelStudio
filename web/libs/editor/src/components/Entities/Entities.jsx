@@ -37,17 +37,17 @@ export default observer(({ regionStore, annotation }) => {
             }}
           >
             <RadioGroup.Button value="regions">
-              Regions{count ? <Elem name="counter">&nbsp;{count}</Elem> : null}
-            </RadioGroup.Button>
-            <RadioGroup.Button value="labels">Labels</RadioGroup.Button>
+                区域{count ? <Elem name="counter">&nbsp;{count}</Elem> : null}
+              </RadioGroup.Button>
+              <RadioGroup.Button value="labels">标签</RadioGroup.Button>
           </RadioGroup>
 
           {annotation.isReadOnly() && (
-            <Tooltip title="Delete All Regions">
+            <Tooltip title="删除所有区域">
               <Button
                 look="danger"
                 type="text"
-                aria-label="Delete All Regions"
+                aria-label="删除所有区域"
                 icon={<LsTrash />}
                 style={{
                   height: 36,
@@ -56,8 +56,8 @@ export default observer(({ regionStore, annotation }) => {
                 }}
                 onClick={() => {
                   confirm({
-                    title: "Removing all regions",
-                    body: "Do you want to delete all annotated regions?",
+                    title: "删除所有区域",
+                    body: "您确定要删除所有已标注的区域吗？",
                     buttonLook: "destructive",
                     onOk: () => annotation.deleteAllRegions(),
                   });
@@ -103,10 +103,10 @@ export default observer(({ regionStore, annotation }) => {
 
       <Oneof value={view}>
         <Elem name="regions" case="regions">
-          {count ? <RegionTree regionStore={regionStore} /> : <Elem name="empty">No Regions created yet</Elem>}
+          {count ? <RegionTree regionStore={regionStore} /> : <Elem name="empty">尚未创建区域</Elem>}
         </Elem>
         <Elem name="labels" case="labels">
-          {count ? <LabelList regionStore={regionStore} /> : <Elem name="empty">No Labeled Regions created yet</Elem>}
+          {count ? <LabelList regionStore={regionStore} /> : <Elem name="empty">尚未创建带标签的区域</Elem>}
         </Elem>
       </Oneof>
     </Block>
