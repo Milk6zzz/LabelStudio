@@ -48,15 +48,15 @@ export const ViewControls: FC<ViewControlsProps> = observer(
       switch (value) {
         case "manual":
           return {
-            label: "Group Manually",
-            selectedLabel: isFF(FF_DEV_3873) ? "Manual" : "Manual Grouping",
+            label: "手动分组",
+            selectedLabel: isFF(FF_DEV_3873) ? "手动" : "手动分组",
             icon: <IconList />,
             tooltip: "Manually Grouped",
           };
         case "label":
           return {
-            label: "Group by Label",
-            selectedLabel: isFF(FF_DEV_3873) ? (isFF(FF_LSDV_4992) ? "By Label" : "Label") : "Grouped by Label",
+            label: "按标签分组",
+            selectedLabel: isFF(FF_DEV_3873) ? (isFF(FF_LSDV_4992) ? "按标签" : "标签") : "按标签分组",
             icon: <IconTagAlt />,
             tooltip: "Grouped by Label",
           };
@@ -75,13 +75,13 @@ export const ViewControls: FC<ViewControlsProps> = observer(
         case "date":
           return {
             label: "Order by Time",
-            selectedLabel: "By Time",
+            selectedLabel: "按时间",
             icon: <IconDetails />,
           };
         case "score":
           return {
             label: "Order by Score",
-            selectedLabel: "By Score",
+            selectedLabel: "按分数",
             icon: <IconSpeed />,
           };
       }

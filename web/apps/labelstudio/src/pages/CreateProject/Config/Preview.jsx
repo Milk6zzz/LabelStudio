@@ -140,7 +140,7 @@ export const Preview = ({ config, data, error, loading, project }) => {
 
   return (
     <div className={configClass.elem("preview")}>
-      <h3>UI Preview</h3>
+      <h3>界面预览</h3>
       {error && (
         <div className={configClass.elem("preview-error")}>
           <h2>

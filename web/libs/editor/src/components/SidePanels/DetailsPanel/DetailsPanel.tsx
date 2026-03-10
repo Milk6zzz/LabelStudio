@@ -74,7 +74,7 @@ const RelationsTab: FC<any> = inject("store")(
         <Block name="relations">
           <Elem name="section-tab">
             <Elem name="view-control">
-              <Elem name="section-head">Relations ({relationStore.size})</Elem>
+              <Elem name="section-head">关系 ({relationStore.size})</Elem>
               <RelationsControls relationStore={relationStore} />
             </Elem>
             <Elem name="section-content">
@@ -120,7 +120,7 @@ const InfoTab: FC<any> = inject("store")(
       <>
         <Block name="info">
           <Elem name="section-tab">
-            <Elem name="section-head">Selection Details</Elem>
+            <Elem name="section-head">选区详情</Elem>
             <RegionsPanel regions={selection} />
           </Elem>
         </Block>
@@ -141,8 +141,7 @@ const GeneralPanel: FC<any> = inject("store")(
           <DraftPanel item={currentEntity} />
         ) : (
           <Elem name="section">
-            <Elem name="section-head">
-              Annotation History
+            <Elem name="section-head">标注历史
               <span>#{currentEntity.pk ?? currentEntity.id}</span>
             </Elem>
             <Elem name="section-content">

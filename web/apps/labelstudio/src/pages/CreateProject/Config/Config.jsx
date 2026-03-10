@@ -278,10 +278,10 @@ const ConfigureColumn = ({ template, obj, columns }) => {
 
   return (
     <p>
-      Use {obj.tagName.toLowerCase()}
-      {template.objects > 1 && ` for ${obj.getAttribute("name")}`}
-      {" from "}
-      {columns?.length > 0 && columns[0] !== DEFAULT_COLUMN && "field "}
+      使用 {obj.tagName.toLowerCase()}
+      {template.objects > 1 && ` 用于 ${obj.getAttribute("name")}`}
+      {" 来自 "}
+      {columns?.length > 0 && columns[0] !== DEFAULT_COLUMN && "字段 "}
       <select onChange={selectValue} value={isManual ? "-" : value}>
         {columns?.map((column) => (
           <option key={column} value={column}>
