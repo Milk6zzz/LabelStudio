@@ -89,5 +89,5 @@ export const LabelingSettings = () => {
   );
 };
 
-LabelingSettings.title = "Labeling Interface";
+LabelingSettings.title = "标注工作台配置";
 LabelingSettings.path = "/labeling";

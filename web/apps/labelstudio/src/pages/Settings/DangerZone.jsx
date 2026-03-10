@@ -132,5 +132,5 @@ export const DangerZone = () => {
   );
 };
 
-DangerZone.title = "Danger Zone";
+DangerZone.title = "危险区域";
 DangerZone.path = "/danger-zone";

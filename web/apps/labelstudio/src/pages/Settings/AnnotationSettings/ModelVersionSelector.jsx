@@ -39,7 +39,7 @@ export const ModelVersionSelector = ({
         const label = `${item.title} (${item.readable_state})`;
 
         return {
-          group: "Models",
+          group: "模型",
           value: item.title,
           label,
         };
@@ -50,10 +50,10 @@ export const ModelVersionSelector = ({
 
     if (modelVersions?.static?.length > 0) {
       const staticModels = modelVersions.static.map((item) => {
-        const label = `${item.model_version} (${item.count} predictions)`;
+        const label = `${item.model_version} (${item.count} 条预测)`;
 
         return {
-          group: "Predictions",
+          group: "预测",
           value: item.model_version,
           label,
         };
@@ -63,7 +63,7 @@ export const ModelVersionSelector = ({
     }
 
     if (!modelVersions?.static?.length && !modelVersions?.live?.length) {
-      setPlaceholder("No model or predictions available");
+      setPlaceholder("暂无可用模型或预测数据");
     }
 
     setLoading(false);
@@ -73,7 +73,7 @@ export const ModelVersionSelector = ({
 
   return (
     <div>
-      <label>Select which predictions or which model you want to use:</label>
+      <label>请选择您想使用的预测结果或模型：</label>
       <div style={{ display: "flex", alignItems: "center", width: 400 }}>
         <div style={{ flex: 1, paddingRight: 16 }}>
           <Select
@@ -82,7 +82,7 @@ export const ModelVersionSelector = ({
             value={version}
             onChange={(e) => setVersion(e.target.value)}
             options={[...models, ...versions]}
-            placeholder={loading ? "Loading ..." : placeholder ? placeholder : "Please select model or predictions"}
+            placeholder={loading ? "加载中 ..." : placeholder ? placeholder : "请选择模型或预测"}
             {...props}
           />
         </div>

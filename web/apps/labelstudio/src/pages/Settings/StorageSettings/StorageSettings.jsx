@@ -35,5 +35,5 @@ export const StorageSettings = () => {
   ) : null;
 };
 
-StorageSettings.title = "Cloud Storage";
+StorageSettings.title = "数据源/云存储";
 StorageSettings.path = "/storage";

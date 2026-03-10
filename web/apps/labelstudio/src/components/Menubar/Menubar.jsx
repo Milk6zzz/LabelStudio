@@ -221,7 +221,7 @@ export const Menubar = ({ enabled, defaultOpened, defaultPinned, children, onSid
                   onClick={sidebarPin}
                   active={sidebarPinned}
                 >
-                  {sidebarPinned ? "Unpin menu" : "Pin menu"}
+                  {sidebarPinned ? "取消固定菜单" : "固定菜单"}
                 </Menu.Item>
               </Menu>
             </Dropdown>
