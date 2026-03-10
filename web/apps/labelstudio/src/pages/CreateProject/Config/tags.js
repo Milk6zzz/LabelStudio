@@ -68,8 +68,8 @@ const Labels = {
   type: "Labels",
   settings: {
     placeLabelsLeft: {
-      title: "Display labels:",
-      type: ["bottom", "left", "right", "top"],
+      title: "显示标签：",
+      type: ["底部", "左侧", "右侧", "顶部"],
       control: true,
       when: ($tag) => $tag.$object.tagName !== "Video",
       param: ($control, value) => {
@@ -81,8 +81,8 @@ const Labels = {
           $container = $labels.parentNode;
         }
         const $obj = $control.$object;
-        const inline = ["top", "bottom"].includes(value);
-        const reversed = ["top", "left"].includes(value);
+        const inline = ["顶部", "底部"].includes(value);
+        const reversed = ["顶部", "左侧"].includes(value);
         const direction = (inline ? "column" : "row") + (reversed ? "-reverse" : "");
         const alreadyApplied = $container.getAttribute("style")?.includes("flex");
 
@@ -107,10 +107,10 @@ const Labels = {
         if (!direction) {
           const position = $control.compareDocumentPosition($control.$object);
 
-          return position & Node.DOCUMENT_POSITION_FOLLOWING ? "top" : "bottom";
+          return position & Node.DOCUMENT_POSITION_FOLLOWING ? "顶部" : "底部";
         }
-        if (direction[1] === "column") return direction[2] ? "top" : "bottom";
-        return direction[2] ? "left" : "right";
+        if (direction[1] === "column") return direction[2] ? "顶部" : "底部";
+        return direction[2] ? "左侧" : "右侧";
       },
     },
     filter: {

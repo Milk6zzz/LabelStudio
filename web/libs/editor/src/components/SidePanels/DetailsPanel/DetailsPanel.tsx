@@ -100,7 +100,7 @@ const HistoryTab: FC<any> = inject("store")(
           ) : (
             <Elem name="section-tab">
               <Elem name="section-head">
-                Annotation History
+                标注历史
                 <span>#{currentEntity.pk ?? currentEntity.id}</span>
               </Elem>
               <Elem name="section-content">
@@ -151,16 +151,16 @@ const GeneralPanel: FC<any> = inject("store")(
         )}
         <Elem name="section">
           <Elem name="view-control">
-            <Elem name="section-head">Relations ({relationStore.size})</Elem>
-            <RelationsControls relationStore={relationStore} />
-          </Elem>
+              <Elem name="section-head">关系 ({relationStore.size})</Elem>
+              <RelationsControls relationStore={relationStore} />
+            </Elem>
           <Elem name="section-content">
             <RelationsComponent relationStore={relationStore} />
           </Elem>
         </Elem>
         {store.hasInterface("annotations:comments") && store.commentStore.isCommentable && (
           <Elem name="section">
-            <Elem name="section-head">Comments</Elem>
+            <Elem name="section-head">评论</Elem>
             <Elem name="section-content">
               <CommentsComponent
                 annotationStore={store.annotationStore}

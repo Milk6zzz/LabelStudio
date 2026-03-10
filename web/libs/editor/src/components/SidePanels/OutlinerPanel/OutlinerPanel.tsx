@@ -142,7 +142,7 @@ const OutlinerTreeComponent: FC<OutlinerTreeComponentProps> = observer(({ region
           />
         </>
       ) : (
-        <Elem name="empty">Regions not added</Elem>
+        <Elem name="empty">未添加区域</Elem>
       )}
     </>
   );
