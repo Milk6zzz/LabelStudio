@@ -102,19 +102,19 @@ export const MachineLearningSettings = () => {
         {loaded && backends.length === 0 && (
           <EmptyState
             icon={<IconModels />}
-            title="Let’s connect your first model"
-            description="Connect a machine learning model to generate predictions. These predictions can be compared side by side, used for efficient pre‒labeling and, to aid in active learning, directing users to the most impactful labeling tasks."
+            title="开始连接您的首个模型"
+            description="连接机器学习模型以自动生成预测结果。这些预测结果可以进行并排对比，用于实现高效的预标注，并在主动学习的辅助下，引导标注员优先标注最具价值的任务。。"
             action={
               <Button primary onClick={() => showMLFormModal()}>
-                Connect Model
+                连接模型
               </Button>
             }
             footer={
               <div>
-                Need help?
+                需要帮助？
                 <br />
                 <a href="https://labelstud.io/guide/ml" target="_blank" rel="noreferrer">
-                  Learn more about connecting models in our docs
+                  在文档中可以了解更多关于连接模型的信息
                 </a>
               </div>
             }

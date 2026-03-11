@@ -11,6 +11,19 @@ import { Space } from "../../components/Space/Space";
 import { useProject } from "../../providers/ProjectProvider";
 import { WebhookDeleteModal } from "./WebhookDeleteModal";
 
+const WEBHOOK_ACTIONS_I18N = {
+  "Project updated": "项目已更新",
+  "Task created": "任务已创建",
+  "Task deleted": "任务已删除",
+  "Annotation created": "标注已创建",
+  "Annotations created": "多项标注已创建",
+  "Annotation updated": "标注已更新",
+  "Annotation deleted": "标注已删除",
+  "Label link created": "标签链接已创建",
+  "Label link updated": "标签链接已更新",
+  "Label link deleted": "标签链接已删除",
+};
+
 const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectActive }) => {
   // if webhook === null - create mod
   // else update
@@ -93,9 +106,9 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
               onSelectActive(null);
             }}
           >
-            Webhooks
+            Webhook
           </Elem>{" "}
-          / {webhook === null ? "New Webhook" : "Edit Webhook"}
+          / {webhook === null ? "新建Webhook" : "编辑Webhook"}
         </>
       </Elem>
       <Elem name="content">
@@ -123,11 +136,11 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
             }}
           >
             <Form.Row columnCount={1}>
-              <Label text="Payload URL" large />
+              <Label text="有效载荷 URL" large />
               <Space className={rootClass.elem("url-space")}>
                 <Input name="url" className={rootClass.elem("url-input")} placeholder="URL" />
                 <Space align="end" className={rootClass.elem("activator")}>
-                  <span className={rootClass.elem("black-text")}>Is Active</span>
+                  <span className={rootClass.elem("black-text")}>激活状态</span>
                   <Toggle
                     skip
                     checked={isActive}
@@ -142,7 +155,7 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
               <div className={rootClass.elem("headers")}>
                 <div className={rootClass.elem("headers-content")}>
                   <Space spread className={rootClass.elem("headers-control")}>
-                    <Label text="Headers" large />
+                    <Label text="请求头 (Headers)" large />
                     <Button
                       type="button"
                       onClick={onAddHeaderClick}
@@ -183,7 +196,7 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
             </Form.Row>
             <Block name="webhook-payload">
               <Elem name="title">
-                <Label text="Payload" large />
+                <Label text="有效载荷 (Payload)" large />
               </Elem>
               <Elem name="content">
                 <Elem name="content-row">
@@ -193,14 +206,14 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
                     onChange={(e) => {
                       setSendPayload(e.target.checked);
                     }}
-                    label="Send payload"
+                    label="发送有效载荷 (Payload)"
                   />
                 </Elem>
                 <Elem name="content-row">
                   <Toggle
                     skip
                     checked={sendForAllActions}
-                    label="Send for all actions"
+                    label="发送所有操作"
                     onChange={(e) => {
                       setSendForAllActions(e.target.checked);
                     }}
@@ -210,7 +223,7 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
                   {!sendForAllActions ? (
                     <Elem name="content-row-actions">
                       <Elem tag="h4" name="title" mod={{ black: true }}>
-                        Send Payload for
+                        发送有效载荷的触发条件：
                       </Elem>
                       <Elem name="actions">
                         {Object.entries(webhooksInfo).map(([key, value]) => {
@@ -221,7 +234,7 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
                                   skip
                                   name={key}
                                   type="checkbox"
-                                  label={value.name}
+                                  label={WEBHOOK_ACTIONS_I18N[value.name] || value.name}
                                   onChange={onActionChange}
                                   checked={actions.has(key)}
                                 />
@@ -251,14 +264,14 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
                     })
                   }
                 >
-                  Delete Webhook
+                  删除Webhook
                 </Button>
               )}
               <div className={rootClass.elem("status")}>
                 <Form.Indicator />
               </div>
               <Button type="button" className={rootClass.elem("cancel-button")} onClick={onBack}>
-                Cancel
+                取消
               </Button>
               <Button primary className={rootClass.elem("save-button")}>
                 {webhook === null ? "Add Webhook" : "Save"}

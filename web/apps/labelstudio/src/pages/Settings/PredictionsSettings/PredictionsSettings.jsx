@@ -44,14 +44,14 @@ export const PredictionsSettings = () => {
 
         {loaded && versions.length > 0 && (
           <Elem name="title-block">
-            <Elem name="title">Predictions List</Elem>
+            <Elem name="title">预测列表</Elem>
             <Description style={{ marginTop: "1em" }}>
               List of predictions available in the project. Each card is associated with a separate model version. To
               learn about how to import predictions,{" "}
               <a href="https://labelstud.io/guide/predictions.html" target="_blank" rel="noreferrer">
                 see&nbsp;the&nbsp;documentation
               </a>
-              .
+              。
             </Description>
           </Elem>
         )}
@@ -59,14 +59,14 @@ export const PredictionsSettings = () => {
         {loaded && versions.length === 0 && (
           <EmptyState
             icon={<IconPredictions />}
-            title="No predictions yet uploaded"
-            description="Predictions could be used to prelabel the data, or validate the model. You can upload and select predictions from multiple model versions. You can also connect live models in the Model tab."
+            title="尚未上传任何预标注结果"
+            description="预测结果可用于数据的预标注，或用于验证模型准确性。您可以上传并选择来自不同模型版本的预测数据，您也可以在“模型”选项卡中连接实时运行的模型。"
             footer={
               <div>
-                Need help?
+                需要帮助？
                 <br />
                 <a href="https://labelstud.io/guide/predictions" target="_blank" rel="noreferrer">
-                  Learn more on how to upload predictions in our docs
+                  点击查阅我们的文档，了解如何上传预测结果
                 </a>
               </div>
             }

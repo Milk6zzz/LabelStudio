@@ -74,7 +74,7 @@ export const confirm = ({ okText, onOk, cancelText, onCancel, buttonLook, ...pro
           size="compact"
           autoFocus
         >
-          {cancelText ?? "Cancel"}
+          {cancelText ?? "取消"}
         </Button>
 
         <Button
@@ -85,7 +85,7 @@ export const confirm = ({ okText, onOk, cancelText, onCancel, buttonLook, ...pro
           size="compact"
           look={buttonLook ?? "primary"}
         >
-          {okText ?? "OK"}
+          {okText ?? "确认"}
         </Button>
       </Space>
     ),

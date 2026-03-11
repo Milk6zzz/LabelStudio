@@ -302,12 +302,11 @@ const ConfigureColumns = ({ columns, template }) => {
     <div className={configClass.elem("object")}>
       <h4>配置数据</h4>
       {template.objects.length > 1 && columns?.length > 0 && columns.length < template.objects.length && (
-        <p className={configClass.elem("object-error")}>This template requires more data then you have for now</p>
+        <p className={configClass.elem("object-error")}>当前模板需要的数据字段多于您已上传的数据字段</p>
       )}
       {columns?.length === 0 && (
         <p className={configClass.elem("object-error")}>
-          To select which field(s) to label you need to upload the data. Alternatively, you can provide it using Code
-          mode.
+          若要选择标注字段，您需要先上传数据。或者，您也可以通过“代码模式”手动指定。。
         </p>
       )}
       {template.objects.map((obj) => (

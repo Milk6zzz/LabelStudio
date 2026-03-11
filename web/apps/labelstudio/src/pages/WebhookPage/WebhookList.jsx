@@ -66,7 +66,7 @@ const WebhookList = ({ onSelectActive, onAddWebhook, webhooks, fetchWebhooks }) 
                     look="danger"
                     icon={<IconCross />}
                   >
-                    Delete
+                    删除
                   </Button>
                 </Elem>
               </Elem>
