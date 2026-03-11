@@ -153,5 +153,5 @@ export const PeoplePage = () => {
   );
 };
 
-PeoplePage.title = "People";
+PeoplePage.title = "人员";
 PeoplePage.path = "/";

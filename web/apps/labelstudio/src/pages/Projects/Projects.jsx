@@ -144,7 +144,7 @@ export const ProjectsPage = () => {
   );
 };
 
-ProjectsPage.title = "Projects";
+ProjectsPage.title = "项目";
 ProjectsPage.path = "/projects";
 ProjectsPage.exact = true;
 ProjectsPage.routes = ({ store }) => [
@@ -169,7 +169,7 @@ ProjectsPage.context = ({ openModal, showButton }) => {
   if (!showButton || isAnnotator) return null;
   return (
     <Button onClick={openModal} look="primary" size="compact">
-      Create
+      创建
     </Button>
   );
 };

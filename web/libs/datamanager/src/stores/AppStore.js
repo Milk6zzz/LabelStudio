@@ -275,12 +275,12 @@ export const AppStore = types
 
       if (isFF(FF_DEV_2887) && self.LSF?.lsf?.annotationStore?.selected?.commentStore?.hasUnsaved) {
         Modal.confirm({
-          title: "You have unsaved changes",
-          body: "There are comments which are not persisted. Please submit the annotation. Continuing will discard these comments.",
+          title: "未保存的更改",
+          body: "存在未保存的注释，请提交注释。继续操作将丢失这些注释。",
           onOk() {
             nextAction();
           },
-          okText: "Discard and continue",
+          okText: "放弃并继续",
         });
         return;
       }
@@ -320,12 +320,12 @@ export const AppStore = types
 
       if (isFF(FF_DEV_2887) && self.LSF?.lsf?.annotationStore?.selected?.commentStore?.hasUnsaved) {
         Modal.confirm({
-          title: "You have unsaved changes",
-          body: "There are comments which are not persisted. Please submit the annotation. Continuing will discard these comments.",
+          title: "未保存的更改",
+          body: "存在未保存的注释，请提交注释。继续操作将丢失这些注释。",
           onOk() {
             nextAction();
           },
-          okText: "Discard and continue",
+          okText: "放弃并继续",
         });
         return;
       }
@@ -336,12 +336,12 @@ export const AppStore = types
     confirmLabelingConfigured() {
       if (!self.labelingIsConfigured) {
         Modal.confirm({
-          title: "You're almost there!",
-          body: "Before you can annotate the data, set up labeling configuration",
+          title: "就快完成了！",
+          body: "在您可以标注数据之前，请先设置标注配置",
           onOk() {
             self.SDK.invoke("settingsClicked");
           },
-          okText: "Go to setup",
+          okText: "去设置",
         });
         return false;
       }

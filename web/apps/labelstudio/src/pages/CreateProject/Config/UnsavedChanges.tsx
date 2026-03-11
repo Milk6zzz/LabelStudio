@@ -8,7 +8,7 @@ type SaveAndLeaveButtonProps = {
   onSave: () => void;
   text?: string;
 };
-const SaveAndLeaveButton = ({ onSave, text = "Save and Leave" }: SaveAndLeaveButtonProps) => {
+const SaveAndLeaveButton = ({ onSave, text = "保存并离开" }: SaveAndLeaveButtonProps) => {
   const [saving, setSaving] = useState(false);
   const saveHandler = useCallback(async () => {
     setSaving(true);
@@ -16,6 +16,7 @@ const SaveAndLeaveButton = ({ onSave, text = "Save and Leave" }: SaveAndLeaveBut
     setSaving(false);
   }, [onSave]);
   return (
+    // @ts-ignore
     <Button onClick={saveHandler} size="compact" look="primary" waiting={saving}>
       {text}
     </Button>
@@ -40,8 +41,8 @@ export const unsavedChangesModal = ({
   cancelText,
   discardText,
   okText,
-  title = "You have unsaved changes.",
-  body = "Would you like to save them before leaving?",
+  title = "您有未保存的更改。",
+  body = "您想在离开前保存它们吗？",
   ...props
 }: UnsavedChangesModalProps) => {
   let modalInstance: any = undefined;
@@ -55,7 +56,9 @@ export const unsavedChangesModal = ({
     body: () => <>{body}</>,
     allowClose: true,
     footer: (
+      // @ts-ignore
       <Space align="end">
+        {/* @ts-ignore */}
         <Button
           onClick={() => {
             onCancel?.();
@@ -64,10 +67,11 @@ export const unsavedChangesModal = ({
           size="compact"
           autoFocus
         >
-          {cancelText ?? "Cancel"}
+          {cancelText ?? "取消"}
         </Button>
 
         {onDiscard && (
+          // @ts-ignore
           <Button
             onClick={() => {
               onDiscard?.();
@@ -76,7 +80,7 @@ export const unsavedChangesModal = ({
             size="compact"
             look="danger"
           >
-            {discardText ?? "Discard and leave"}
+            {discardText ?? "丢弃并离开"}
           </Button>
         )}
 

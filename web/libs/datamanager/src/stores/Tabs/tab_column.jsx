@@ -62,6 +62,24 @@ const typeNameMap = {
 
 export const ViewColumnTypeName = (type) => typeNameMap[type] || "String";
 
+const COLUMN_TITLE_MAP = {
+  "ID": "ID",
+  "Inner ID": "内部 ID",
+  "Completed": "已完成",
+  "Annotations": "标注数",
+  "Cancelled": "已取消",
+  "Predictions": "预测数",
+  "Annotated by": "标注人",
+  "Annotation results": "标注结果",
+  "Annotation IDs": "标注 ID",
+  "Tasks": "任务",
+  "Created at": "创建时间",
+  "Updated at": "更新时间",
+  "Lead time": "消耗时间",
+};
+
+export const translateTitle = (title) => COLUMN_TITLE_MAP[title] ?? title;
+
 export const TabColumn = types
   .model("ViewColumn", {
     id: StringOrNumberID,
@@ -77,6 +95,10 @@ export const TabColumn = types
     help: types.maybeNull(types.string),
   })
   .views((self) => ({
+    get translatedTitle() {
+      return translateTitle(self.title);
+    },
+
     get hidden() {
       if (self.children) {
         return all(self.children, (c) => c.hidden);
@@ -147,6 +169,7 @@ export const TabColumn = types
         result.push({
           ...self,
           id: self.key,
+          title: self.translatedTitle,
           accessor: self.accessor,
           hidden: self.hidden,
           original: self,

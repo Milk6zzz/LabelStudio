@@ -66,12 +66,12 @@ export const Filters = injector(({ views, currentView, filters }) => {
             />
           ))
         ) : (
-          <Elem name="empty">No filters applied</Elem>
+          <Elem name="empty">未应用任何筛选器</Elem>
         )}
       </Elem>
       <Elem name="actions">
         <Button type="primary" size="small" onClick={() => currentView.createFilter()} icon={<FaPlus />}>
-          Add {filters.length ? "Another Filter" : "Filter"}
+          添加{filters.length ? "另一个筛选器" : "筛选器"}
         </Button>
 
         {!sidebarEnabled ? (
