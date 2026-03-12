@@ -59,9 +59,9 @@ export const StorageSet = ({ title, target, rootClass, buttonLabel }) => {
 
   const showStorageFormModal = useCallback(
     (storage) => {
-      const action = storage ? "Edit" : "Add";
-      const actionTarget = target === "export" ? "Target" : "Source";
-      const title = `${action} ${actionTarget} Storage`;
+      const action = storage ? "编辑" : "添加";
+      const actionTarget = target === "export" ? "目标" : "源";
+      const title = `${action}${actionTarget}存储`;
 
       const modalRef = modal({
         title,
@@ -82,9 +82,9 @@ export const StorageSet = ({ title, target, rootClass, buttonLabel }) => {
         ),
         footer: (
           <>
-            Save completed annotations to Amazon S3, Google Cloud, Microsoft Azure, or Redis.
+            将完成的标注保存到 Amazon S3、Google Cloud、Microsoft Azure 或 Redis。
             <br />
-            <a href="https://labelstud.io/guide/storage.html">See more in the documentation</a>.
+            <a href="https://labelstud.io/guide/storage.html">在文档中查看更多</a>。
           </>
         ),
       });
@@ -102,8 +102,8 @@ export const StorageSet = ({ title, target, rootClass, buttonLabel }) => {
   const onDeleteStorage = useCallback(
     async (storage) => {
       confirm({
-        title: "Deleting storage",
-        body: "This action cannot be undone. Are you sure?",
+        title: "删除存储",
+        body: "此操作无法撤销。您确定吗？",
         buttonLook: "destructive",
         onOk: async () => {
           const response = await api.callApi("deleteStorage", {

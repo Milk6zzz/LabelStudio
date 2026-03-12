@@ -2,10 +2,10 @@
 title_bucket_prefix: &title_bucket_prefix
   - type: text
     name: title
-    label: Storage Title
+    label: 存储标题
   - type: text
     name: path
-    label: Absolute local path
+    label: 本地绝对路径
     required: true
 
 ImportStorage:
@@ -17,7 +17,7 @@ ImportStorage:
     fields:
       - type: text
         name: regex_filter
-        label: File Filter Regex
+        label: 文件过滤正则表达式
         placeholder: '.*csv or .*(jpe?g|png|tiff) or .\w+-\d+.text'
         validators:
           - regexp
@@ -29,8 +29,8 @@ ImportStorage:
         fields:
           - type: toggle
             name: use_blob_urls
-            label: Treat every bucket object as a source file
-            description: If unchecked, treat every bucket object as a JSON-formatted task. Optional
+            label: 将每个存储桶对象视为源文件
+            description: 若不勾选，则将存储桶中的每个对象视为 JSON 格式的任务。(可选)
 
 ExportStorage:
   - columnCount: 3

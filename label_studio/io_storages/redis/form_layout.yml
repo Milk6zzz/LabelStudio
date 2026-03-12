@@ -1,28 +1,28 @@
 redis_title: &redis_title
   - type: text
     name: title
-    label: Storage Title
+    label: 存储标题
 
 # 2x2 grid
 redis_params: &redis_params
   - type: text
     name: db
-    label: Database Number (db)
+    label: 数据库编号 (db)
     placeholder: 1
   - type: text
     name: path
-    label: Path
+    label: 路径
   - type: password
     name: password
-    label: Password
+    label: 密码
     autoComplete: "new-password"
   - type: text
     name: host
-    label: Host
+    label: 主机
     placeholder: localhost
   - type: text
     name: port
-    label: Port
+    label: 端口
 
 ImportStorage:
   # Title
@@ -36,7 +36,7 @@ ImportStorage:
     fields:
       - type: text
         name: regex_filter
-        label: File Filter Regex
+        label: 文件过滤正则表达式
         placeholder: '.*csv or .*(jpe?g|png|tiff) or .\w+-\d+.text'
         validators:
           - regexp
@@ -46,8 +46,8 @@ ImportStorage:
     fields:
       - type: toggle
         name: use_blob_urls
-        label: Treat every bucket object as a source file
-        description: If unchecked, treat every bucket object as a JSON-formatted task. Optional
+        label: 将每个存储桶对象视为源文件
+        description: 若不勾选，则将存储桶中的每个对象视为 JSON 格式的任务。(可选)
 
 ExportStorage:
   - columnCount: 2

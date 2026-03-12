@@ -62,11 +62,11 @@ export const StorageCard = ({ rootClass, target, storage, onEditStorage, onDelet
       <div className={rootClass.elem("sync")}>
         <div>
           <Button waiting={syncing} onClick={startSync} disabled={notSyncedYet}>
-            Sync Storage
+            同步存储
           </Button>
           {notSyncedYet && (
             <div className={rootClass.elem("sync-count")}>
-              Syncing may take some time, please refresh the page to see the current status.
+              同步可能需要一些时间，请刷新页面以查看当前状态。
             </div>
           )}
         </div>

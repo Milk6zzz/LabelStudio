@@ -116,7 +116,7 @@ def validate_label_config(config_string: Union[str, None]) -> None:
         # check https://python-jsonschema.readthedocs.io/en/latest/errors/#jsonschema.exceptions.ValidationError.context
         # we pick the first failed schema and show only its error message
         error_message = exc.context[0].message if len(exc.context) else exc.message
-        error_message = 'Validation failed on {}: {}'.format(
+        error_message = '验证失败：{}：{}'.format(
             '/'.join(map(str, exc.path)), error_message.replace('@', '')
         )
         raise LabelStudioValidationErrorSentryIgnored(error_message)
