@@ -14,21 +14,21 @@ import { confirm } from "../../../components/Modal/Modal";
 // 角色映射显示
 const ROLE_DISPLAY = {
   'owner': 'Owner',
-  'admin': 'Administrator',
-  'annotator': 'Annotator'
+  'admin': '管理员',
+  'annotator': '标注员'
 };
 
 // 角色权限说明
 const ROLE_DESCRIPTIONS = {
   'owner': '拥有最高权限，可以管理所有用户和角色',
-  'admin': '可以管理Annotator用户，但不能管理Owner或其他Admin',
+  'admin': '可以管理标注员用户，但不能管理 Owner 或其他管理员',
   'annotator': '仅能访问项目和进行标注工作，无管理权限'
 };
 
 // 可分配的角色选项
 const ASSIGNABLE_ROLES = {
-  'admin': 'Administrator',
-  'annotator': 'Annotator'
+  'admin': '管理员',
+  'annotator': '标注员'
 };
 
 export const PeopleList = ({ onSelect, selectedUser, defaultSelected }) => {

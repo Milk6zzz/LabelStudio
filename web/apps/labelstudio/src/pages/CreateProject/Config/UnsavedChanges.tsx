@@ -16,6 +16,7 @@ const SaveAndLeaveButton = ({ onSave, text = "保存并离开" }: SaveAndLeaveBu
     setSaving(false);
   }, [onSave]);
   return (
+    // @ts-ignore
     <Button onClick={saveHandler} size="compact" look="primary" waiting={saving}>
       {text}
     </Button>
@@ -41,7 +42,11 @@ export const unsavedChangesModal = ({
   discardText,
   okText,
   title = "您有未保存的更改。",
+<<<<<<< HEAD
   body = "离开前是否需要保存？",
+=======
+  body = "您想在离开前保存它们吗？",
+>>>>>>> bc8822e1c147e74e985b97f026e8ef3bd375b17f
   ...props
 }: UnsavedChangesModalProps) => {
   let modalInstance: any = undefined;
@@ -55,7 +60,9 @@ export const unsavedChangesModal = ({
     body: () => <>{body}</>,
     allowClose: true,
     footer: (
+      // @ts-ignore
       <Space align="end">
+        {/* @ts-ignore */}
         <Button
           onClick={() => {
             onCancel?.();
@@ -68,6 +75,7 @@ export const unsavedChangesModal = ({
         </Button>
 
         {onDiscard && (
+          // @ts-ignore
           <Button
             onClick={() => {
               onDiscard?.();
@@ -76,7 +84,11 @@ export const unsavedChangesModal = ({
             size="compact"
             look="danger"
           >
+<<<<<<< HEAD
             {discardText ?? "放弃并离开"}
+=======
+            {discardText ?? "丢弃并离开"}
+>>>>>>> bc8822e1c147e74e985b97f026e8ef3bd375b17f
           </Button>
         )}
 

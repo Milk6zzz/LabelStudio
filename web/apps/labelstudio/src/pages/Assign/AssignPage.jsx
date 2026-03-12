@@ -1230,7 +1230,7 @@ const AssignPageComponent = () => {
 
 // 将组件转换为页面对象，匹配项目的路由模式
 export const AssignPage = {
-  title: "Assign",
+  title: "分配",
   path: "/assign",
   exact: true,
   component: AssignPageComponent,

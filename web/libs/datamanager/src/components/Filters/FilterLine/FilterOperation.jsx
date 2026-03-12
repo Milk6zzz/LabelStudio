@@ -63,7 +63,7 @@ export const FilterOperation = observer(({ filter, field, operator, value }) => 
     <>
       <Elem block="filter-line" name="column" mix="operation">
         <FilterDropdown
-          placeholder="Condition"
+          placeholder="条件"
           value={filter.operator}
           disabled={types.length === 1}
           items={availableOperators ? operators.filter((op) => availableOperators.includes(op.value)) : operators}

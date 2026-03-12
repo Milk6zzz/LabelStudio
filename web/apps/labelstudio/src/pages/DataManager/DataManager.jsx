@@ -228,9 +228,9 @@ export const DataManagerPage = ({ ...props }) => {
 
   return crashed ? (
     <Block name="crash">
-      <Elem name="info">Project was deleted or not yet created</Elem>
+      <Elem name="info">项目已被删除或尚未创建</Elem>
 
-      <Button to="/projects">Back to projects</Button>
+      <Button to="/projects">返回项目列表</Button>
     </Block>
   ) : (
     <Block ref={root} name="datamanager" />
@@ -249,7 +249,7 @@ DataManagerPage.context = ({ dmRef }) => {
   const [mode, setMode] = useState(dmRef?.mode ?? "explorer");
 
   const links = {
-    ...(isAnnotator ? {} : { "/settings": "Settings" }),
+    ...(isAnnotator ? {} : { "/settings": "设置" }),
   };
 
   const updateCrumbs = (currentMode) => {
@@ -269,7 +269,7 @@ DataManagerPage.context = ({ dmRef }) => {
       }
       addCrumb({
         key: "dm-crumb",
-        title: "Labeling",
+        title: "进行标注",
       });
     }
   };
@@ -280,7 +280,7 @@ DataManagerPage.context = ({ dmRef }) => {
 
     if (isLabelStream && show_instruction && expert_instruction) {
       modal({
-        title: "Labeling Instructions",
+        title: "标注说明",
         body: <div dangerouslySetInnerHTML={{ __html: expert_instruction }} />,
         style: { width: 680 },
       });
@@ -310,12 +310,12 @@ DataManagerPage.context = ({ dmRef }) => {
           size="compact"
           onClick={() => {
             modal({
-              title: "Instructions",
+              title: "说明",
               body: () => <div dangerouslySetInnerHTML={{ __html: project.expert_instruction }} />,
             });
           }}
         >
-          Instructions
+          说明
         </Button>
       )}
 
