@@ -42,11 +42,7 @@ export const unsavedChangesModal = ({
   discardText,
   okText,
   title = "您有未保存的更改。",
-<<<<<<< HEAD
   body = "离开前是否需要保存？",
-=======
-  body = "您想在离开前保存它们吗？",
->>>>>>> bc8822e1c147e74e985b97f026e8ef3bd375b17f
   ...props
 }: UnsavedChangesModalProps) => {
   let modalInstance: any = undefined;
@@ -84,11 +80,10 @@ export const unsavedChangesModal = ({
             size="compact"
             look="danger"
           >
-<<<<<<< HEAD
+
             {discardText ?? "放弃并离开"}
-=======
-            {discardText ?? "丢弃并离开"}
->>>>>>> bc8822e1c147e74e985b97f026e8ef3bd375b17f
+    
+
           </Button>
         )}
 
