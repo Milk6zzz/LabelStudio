@@ -81,14 +81,14 @@ export const Controls = controlsInjector(
 
     const RejectButton = useMemo(() => {
       return (
-        <ButtonTooltip key="reject" title="Reject annotation: [ Ctrl+Space ]">
+        <ButtonTooltip key="reject" title="拒绝标注: [ Ctrl+Space ]">
           <Button
             aria-label="reject-annotation"
             disabled={disabled}
             look="danger"
             onClick={async (e) => {
               if (store.hasInterface("comments:reject") ?? true) {
-                buttonHandler(e, () => store.rejectAnnotation({}), "Please enter a comment before rejecting");
+                buttonHandler(e, () => store.rejectAnnotation({}), "拒绝前请输入评论");
               } else {
                 console.log("rejecting");
                 await store.commentStore.commentFormSubmit();
@@ -96,7 +96,7 @@ export const Controls = controlsInjector(
               }
             }}
           >
-            Reject
+            拒绝
           </Button>
         </ButtonTooltip>
       );
@@ -106,7 +106,7 @@ export const Controls = controlsInjector(
       buttons.push(RejectButton);
 
       buttons.push(
-        <ButtonTooltip key="accept" title="Accept annotation: [ Ctrl+Enter ]">
+        <ButtonTooltip key="accept" title="接受标注: [ Ctrl+Enter ]">
           <Button
             aria-label="accept-annotation"
             disabled={disabled}
@@ -123,11 +123,11 @@ export const Controls = controlsInjector(
     } else if (annotation.skipped) {
       buttons.push(
         <Elem name="skipped-info" key="skipped">
-          <IconBan color="#d00" /> Was skipped
+          <IconBan color="#d00" /> 已跳过
         </Elem>,
       );
       buttons.push(
-        <ButtonTooltip key="cancel-skip" title="Cancel skip: []">
+        <ButtonTooltip key="cancel-skip" title="取消跳过: []">
           <Button
             aria-label="cancel-skip"
             disabled={disabled}
@@ -137,35 +137,35 @@ export const Controls = controlsInjector(
               store.unskipTask();
             }}
           >
-            Cancel skip
+            取消跳过
           </Button>
         </ButtonTooltip>,
       );
     } else {
       if (store.hasInterface("skip")) {
         buttons.push(
-          <ButtonTooltip key="skip" title="Cancel (skip) task: [ Ctrl+Space ]">
+          <ButtonTooltip key="skip" title="取消（跳过）任务: [ Ctrl+Space ]">
             <Button
               aria-label="skip-task"
               disabled={disabled}
               look="danger"
               onClick={async (e) => {
                 if (store.hasInterface("comments:skip") ?? true) {
-                  buttonHandler(e, () => store.skipTask({}), "Please enter a comment before skipping");
+                  buttonHandler(e, () => store.skipTask({}), "跳过前请输入评论");
                 } else {
                   await store.commentStore.commentFormSubmit();
                   store.skipTask({});
                 }
               }}
             >
-              Skip
+              跳过
             </Button>
           </ButtonTooltip>,
         );
       }
 
       if ((userGenerate && !sentUserGenerate) || (store.explore && !userGenerate && store.hasInterface("submit"))) {
-        const title = submitDisabled ? "Empty annotations denied in this project" : "Save results: [ Ctrl+Enter ]";
+        const title = submitDisabled ? "本项目禁止提交空标注" : "保存结果: [ Ctrl+Enter ]";
         // span is to display tooltip for disabled button
 
         buttons.push(
@@ -180,7 +180,7 @@ export const Controls = controlsInjector(
                   store.submitAnnotation();
                 }}
               >
-                Submit
+                提交
               </Button>
             </Elem>
           </ButtonTooltip>,
@@ -190,7 +190,7 @@ export const Controls = controlsInjector(
       if ((userGenerate && sentUserGenerate) || (!userGenerate && store.hasInterface("update"))) {
         const isUpdate = sentUserGenerate || versions.result;
         const button = (
-          <ButtonTooltip key="update" title="Update this task: [ Alt+Enter ]">
+          <ButtonTooltip key="update" title="更新此任务: [ Alt+Enter ]">
             <Button
               aria-label="submit"
               disabled={disabled || submitDisabled}
@@ -200,7 +200,7 @@ export const Controls = controlsInjector(
                 store.updateAnnotation();
               }}
             >
-              {isUpdate ? "Update" : "Submit"}
+              {isUpdate ? "更新" : "提交"}
             </Button>
           </ButtonTooltip>
         );

@@ -3,13 +3,13 @@ import type { SettingsProperties } from "./types";
 
 export default {
   videoDrawOutside: {
-    description: "Allow drawing outside of video boundaries",
+    description: "允许在视频边界外绘制",
     defaultValue: false,
     type: "boolean",
     ff: FF_DEV_3350,
   },
   videoHopSize: {
-    description: "Video hop size",
+    description: "视频跳转步长（跳进帧数）",
     defaultValue: 10,
     type: "number",
   },

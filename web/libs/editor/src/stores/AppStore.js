@@ -29,7 +29,7 @@ import {
 import { CommentStore } from "./Comment/CommentStore";
 import { CustomButton } from "./CustomButton";
 
-const hotkeys = Hotkey("AppStore", "Global Hotkeys");
+const hotkeys = Hotkey("AppStore", "全局快捷键");
 
 export default types
   .model("AppStore", {

@@ -27,7 +27,7 @@ import RelationStore from "../RelationStore";
 import { UserExtended } from "../UserStore";
 import { LinkingModes } from "./LinkingModes";
 
-const hotkeys = Hotkey("Annotations", "Annotations");
+const hotkeys = Hotkey("Annotations", "标注");
 
 /**
  * Omit value fields from the object.

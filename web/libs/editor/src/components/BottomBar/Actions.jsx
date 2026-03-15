@@ -32,7 +32,7 @@ export const Actions = ({ store }) => {
           />
         </Tooltip>
       )}
-      <Tooltip placement="topLeft" title="Settings">
+      <Tooltip placement="topLeft" title="设置">
         <Button
           icon={<LsSettingsAlt />}
           type="text"

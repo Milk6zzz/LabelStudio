@@ -173,14 +173,14 @@ export const Controls = controlsInjector<{ annotation: MSTAnnotation }>(
     } else if (annotation.skipped) {
       buttons.push(
         <Elem name="skipped-info" key="skipped">
-          <IconBan color="#d00" /> Was skipped
+          <IconBan color="#d00" /> 已跳过
         </Elem>,
       );
       buttons.push(<UnskipButton disabled={disabled} store={store} />);
     } else {
       if (store.hasInterface("skip")) {
         const onSkipWithComment = (e: React.MouseEvent, action: () => any) => {
-          handleActionWithComments(e, action, "Please enter a comment before skipping");
+          handleActionWithComments(e, action, "跳过前请输入评论");
         };
 
         buttons.push(<SkipButton disabled={disabled} store={store} onSkipWithComment={onSkipWithComment} />);
@@ -216,13 +216,13 @@ export const Controls = controlsInjector<{ annotation: MSTAnnotation }>(
               onClickMethod();
             }}
           >
-            {`${isUpdate ? "Update" : "Submit"} and exit`}
+            {`${isUpdate ? "更新" : "提交"}并退出`}
           </Button>
         );
       };
 
       if (userGenerate || (store.explore && !userGenerate && store.hasInterface("submit"))) {
-        const title = submitDisabled ? "Empty annotations denied in this project" : "Save results: [ Ctrl+Enter ]";
+        const title = submitDisabled ? "本项目禁止提交空标注" : "保存结果: [ Ctrl+Enter ]";
 
         buttons.push(
           <ButtonTooltip key="submit" title={title}>
@@ -254,7 +254,7 @@ export const Controls = controlsInjector<{ annotation: MSTAnnotation }>(
                   ) : undefined
                 }
               >
-                Submit
+                提交
               </Button>
             </Elem>
           </ButtonTooltip>,
@@ -267,7 +267,7 @@ export const Controls = controlsInjector<{ annotation: MSTAnnotation }>(
         const noChanges = isFF(FF_REVIEWER_FLOW) && !history.canUndo && !annotation.draftId;
         const isUpdateDisabled = isDisabled || noChanges;
         const button = (
-          <ButtonTooltip key="update" title={noChanges ? "No changes were made" : "Update this task: [ Ctrl+Enter ]"}>
+          <ButtonTooltip key="update" title={noChanges ? "未进行任何更改" : "更新此任务: [ Ctrl+Enter ]"}>
             <Button
               aria-label="submit"
               name="submit"
@@ -295,7 +295,7 @@ export const Controls = controlsInjector<{ annotation: MSTAnnotation }>(
                 ) : undefined
               }
             >
-              {isUpdate ? "Update" : "Submit"}
+              {isUpdate ? "更新" : "提交"}
             </Button>
           </ButtonTooltip>
         );

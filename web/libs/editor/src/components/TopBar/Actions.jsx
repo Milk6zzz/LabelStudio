@@ -21,7 +21,7 @@ export const Actions = ({ store }) => {
   return (
     <Elem name="section">
       {store.hasInterface("annotations:view-all") && (
-        <Tooltip title="View all annotations">
+        <Tooltip title="查看所有标注">
           <Button
             icon={<IconViewAll />}
             type="text"
@@ -42,7 +42,7 @@ export const Actions = ({ store }) => {
       {!isPrediction && !isViewAll && store.hasInterface("edit-history") && <EditingHistory entity={entity} />}
 
       {!isViewAll && store.hasInterface("annotations:delete") && (
-        <Tooltip title="Delete annotation">
+        <Tooltip title="删除标注">
           <Button
             icon={<LsTrash />}
             look="danger"
@@ -50,10 +50,10 @@ export const Actions = ({ store }) => {
             aria-label="Delete"
             onClick={() => {
               confirm({
-                title: "Delete annotation",
-                body: "This action cannot be undone",
+                title: "删除标注",
+                body: "此操作无法撤销",
                 buttonLook: "destructive",
-                okText: "Proceed",
+                okText: "继续",
                 onOk: () => entity.list.deleteAnnotation(entity),
               });
             }}

@@ -2,28 +2,28 @@
   "audio:back": {
     "key": "ctrl+b",
     "mac": "command+b",
-    "description": "Back for one second"
+    "description": "后退一秒"
   },
   "audio:playpause": {
     "key": "ctrl+p",
     "mac": "command+p",
-    "description": "Play/pause"
+    "description": "播放/暂停"
   },
   "ts:grow-left": {
     "key": "left",
-    "description": "Increase region to the left"
+    "description": "向左扩大区域"
   },
   "ts:grow-right": {
     "key": "right",
-    "description": "Increase region to the right"
+    "description": "向右扩大区域"
   },
   "ts:shrink-left": {
     "key": "alt+left",
-    "description": "Decrease region on the left"
+    "description": "在左侧缩小区域"
   },
   "ts:shrink-right": {
     "key": "alt+right",
-    "description": "Decrease region on the right"
+    "description": "在右侧缩小区域"
   },
   "ts:grow-left-largre": {
     "key": "shift+left"
@@ -40,149 +40,149 @@
   "annotation:submit": {
     "key": "ctrl+enter",
     "mac": "command+enter",
-    "description": "Submit annotation"
+    "description": "提交标注"
   },
   "annotation:skip": {
     "key": "ctrl+space",
     "mac": "alt+enter",
-    "description": "Skip task"
+    "description": "跳过任务"
   },
   "annotation:undo": {
     "key": "ctrl+z",
     "mac": "command+z",
-    "description": "Undo"
+    "description": "撤销"
   },
   "annotation:redo": {
     "key": "ctrl+shift+z",
     "mac": "command+shift+z",
-    "description": "Redo"
+    "description": "重做"
   },
   "polygon:undo": {
     "key": "ctrl+z",
     "mac": "command+z",
-    "description": "Undo"
+    "description": "撤销"
   },
   "polygon:redo": {
     "key": "ctrl+shift+z",
     "mac": "command+shift+z",
-    "description": "Redo"
+    "description": "重做"
   },
   "region:delete-all": {
     "key": "ctrl+backspace",
     "mac": "command+backspace",
-    "description": "Delete all regions"
+    "description": "删除所有区域"
   },
   "region:focus": {
     "key": "enter",
-    "description": "Focus first focusable region"
+    "description": "聚焦第一个可聚焦区域"
   },
   "region:relation": {
     "key": "alt+r",
-    "description": "Create relation between regions"
+    "description": "在区域之间创建关系"
   },
   "region:visibility": {
     "key": "alt+h",
-    "description": "Toggle selected region visibility"
+    "description": "切换所选区域的可见性"
   },
   "region:visibility-all": {
     "key": "ctrl+h",
     "mac": "ctrl+h",
-    "description": "Toggle all regions visibility"
+    "description": "切换所有区域的可见性"
   },
   "region:lock": {
     "key": "alt+l",
-    "description": "Lock selected region"
+    "description": "锁定所选区域"
   },
   "region:meta": {
     "key": "alt+m",
-    "description": "Edit selected region meta"
+    "description": "编辑所选区域的元数据"
   },
   "region:unselect": {
     "key": "u",
-    "description": "Unselect region"
+    "description": "取消选择区域"
   },
   "region:exit": {
     "key": "escape",
-    "description": "Exit relation mode, unselect region"
+    "description": "退出关系模式，取消选择区域"
   },
   "region:delete": {
     "key": "backspace",
-    "description": "Delete selected region"
+    "description": "删除所选区域"
   },
   "region:cycle": {
     "key": "alt+.",
-    "description": "Cycle through regions"
+    "description": "循环遍历区域"
   },
   "region:duplicate": {
     "key": "ctrl+d",
     "mac": "command+d",
-    "description": "Duplicate selected region"
+    "description": "复制所选区域"
   },
   "segment:delete": {
     "key": "delete",
-    "description": "Delete selected region"
+    "description": "删除所选区域"
   },
   "media:playpause": {
     "key": "ctrl+alt+space",
     "mac": "control+space",
-    "description": "Play/pause"
+    "description": "播放/暂停"
   },
   "media:step-backward": {
     "key": "alt+left",
-    "description": "Go one step back"
+    "description": "向后退一步"
   },
   "media:step-forward": {
     "key": "alt+right",
-    "description": "Go one step forward"
+    "description": "向前进一步"
   },
   "video:keyframe-backward": {
     "key": "ctrl+alt+left",
-    "description": "Go to previous keyframe"
+    "description": "转到上一个关键帧"
   },
   "video:keyframe-forward": {
     "key": "ctrl+alt+right",
-    "description": "Go to next keyframe"
+    "description": "转到下一个关键帧"
   },
   "video:backward": {
     "key": "alt+left",
-    "description": "Go back"
+    "description": "后退"
   },
   "video:rewind": {
     "key": "shift+ctrl+alt+left",
-    "description": "Go to first frame"
+    "description": "转到第一帧"
   },
   "video:forward": {
     "key": "shift+alt+right",
-    "description": "Go forward"
+    "description": "前进"
   },
   "video:fastforward": {
     "key": "shift+ctrl+alt+right",
-    "description": "Go to last frame"
+    "description": "转到最后一帧"
   },
   "video:hop-backward": {
     "key": "shift+alt+left",
-    "description": "Hop Backward"
+    "description": "向后跳转"
   },
   "video:hop-forward": {
     "key": "shift+alt+right",
-    "description": "Hop Forward"
+    "description": "向前跳转"
   },
   "repeater:next-page": {
     "key": "alt+right",
-    "description": "Next Page"
+    "description": "下一页"
   },
   "repeater:previous-page": {
     "key": "alt+left",
-    "description": "Previous Page"
+    "description": "上一页"
   },
   "image:prev": {
     "key": "ctrl+left",
     "mac": "command+left",
-    "description": "Previous Image"
+    "description": "上一张图像"
   },
   "image:next": {
     "key": "ctrl+right",
     "mac": "command+right",
-    "description": "Next Image"
+    "description": "下一张图像"
   }
 }

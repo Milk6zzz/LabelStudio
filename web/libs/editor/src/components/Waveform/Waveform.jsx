@@ -145,7 +145,7 @@ export default class Waveform extends React.Component {
   constructor(props) {
     super(props);
 
-    this.hotkeys = Hotkey("Audio", "Audio Segmentation");
+    this.hotkeys = Hotkey("Audio", "音频分割");
 
     this.state = {
       src: this.props.src,
