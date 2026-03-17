@@ -42,46 +42,46 @@ export const Controls = controlsInjector(
 
     if (isReview) {
       buttons.push(
-        <ButtonTooltip key="reject" name="annotation:skip" title="Reject annotation">
+        <ButtonTooltip key="reject" name="annotation:skip" title="拒绝标注">
           <Button disabled={disabled} look="danger" onClick={store.rejectAnnotation}>
-            Reject
+            拒绝
           </Button>
         </ButtonTooltip>,
       );
 
       buttons.push(
-        <ButtonTooltip key="accept" name="annotation:submit" title="Accept annotation">
+        <ButtonTooltip key="accept" name="annotation:submit" title="接受标注">
           <Button disabled={disabled} look="primary" onClick={store.acceptAnnotation}>
-            {history.canUndo ? "Fix + Accept" : "Accept"}
+            {history.canUndo ? "修正并接受" : "接受"}
           </Button>
         </ButtonTooltip>,
       );
     } else if (annotation.skipped) {
       buttons.push(
         <Elem name="skipped-info" key="skipped">
-          <IconBan color="#d00" /> Annotation skipped
+          <IconBan color="#d00" /> 已跳过标注
         </Elem>,
       );
     } else {
       if (store.hasInterface("skip")) {
         buttons.push(
-          <ButtonTooltip key="skip" name="annotation:skip" title="Cancel (skip) task">
+          <ButtonTooltip key="skip" name="annotation:skip" title="取消（跳过）任务">
             <Button disabled={disabled} look="danger" onClick={store.skipTask}>
-              Skip
+              跳过
             </Button>
           </ButtonTooltip>,
         );
       }
 
       if ((userGenerate && !sentUserGenerate) || (store.explore && !userGenerate && store.hasInterface("submit"))) {
-        const title = submitDisabled ? "Empty annotations denied in this project" : "Save results";
+        const title = submitDisabled ? "此项目不允许空标注" : "保存结果";
         // span is to display tooltip for disabled button
 
         buttons.push(
           <ButtonTooltip key="submit" name="annotation:submit" title={title}>
             <Elem name="tooltip-wrapper">
               <Button disabled={disabled || submitDisabled} look="primary" onClick={store.submitAnnotation}>
-                Submit
+                提交
               </Button>
             </Elem>
           </ButtonTooltip>,
@@ -90,9 +90,9 @@ export const Controls = controlsInjector(
 
       if ((userGenerate && sentUserGenerate) || (!userGenerate && store.hasInterface("update"))) {
         buttons.push(
-          <ButtonTooltip key="update" name="annotation:submit" title="Update this task">
+          <ButtonTooltip key="update" name="annotation:submit" title="更新此任务">
             <Button disabled={disabled || submitDisabled} look="primary" onClick={store.updateAnnotation}>
-              {sentUserGenerate || versions.result ? "Update" : "Submit"}
+              {sentUserGenerate || versions.result ? "更新" : "提交"}
             </Button>
           </ButtonTooltip>,
         );

@@ -27,7 +27,7 @@ const { Paragraph, Text } = Typography;
 const renderLabels = (element) => {
   return element.selectedLabels?.length ? (
     <Text key={element.pid} className={styles.labels}>
-      Labels:&nbsp;
+      标签:&nbsp;
       {element.selectedLabels.map((label) => {
         const bgColor = label.background || "#000000";
 
@@ -46,7 +46,7 @@ const renderResult = (result) => {
     return renderLabels(result);
   }
   if (result.type === "rating") {
-    return <Paragraph>Rating: {result.mainValue}</Paragraph>;
+    return <Paragraph>评分: {result.mainValue}</Paragraph>;
   }
   if (
     result.type === "textarea" &&
@@ -54,7 +54,7 @@ const renderResult = (result) => {
   ) {
     return (
       <Paragraph className={styles.row}>
-        <Text>Text: </Text>
+        <Text>文本: </Text>
         <Text mark className={styles.long}>
           {result.mainValue.join("\n")}
         </Text>
@@ -62,7 +62,7 @@ const renderResult = (result) => {
     );
   }
   if (result.type === "choices") {
-    return <Paragraph>Choices: {result.mainValue.join(", ")}</Paragraph>;
+    return <Paragraph>选项: {result.mainValue.join(", ")}</Paragraph>;
   }
 
   return null;
@@ -82,7 +82,7 @@ export default observer(({ store, annotation }) => {
     entityButtons.push(
       <Hotkey.Tooltip key="relations" placement="topLeft" name="region:relation">
         <Button
-          aria-label="Create Relation"
+          aria-label="创建关系"
           className={styles.button}
           onClick={() => {
             annotation.startLinkingMode(CREATE_RELATION_MODE, node);
@@ -97,7 +97,7 @@ export default observer(({ store, annotation }) => {
     );
 
     entityButtons.push(
-      <Tooltip key="meta" placement="topLeft" title="Add Meta Information">
+      <Tooltip key="meta" placement="topLeft" title="添加元信息">
         <Button
           className={styles.button}
           onClick={() => {
@@ -138,23 +138,23 @@ export default observer(({ store, annotation }) => {
               <Node node={node} /> (ID: {node.id})
             </>
           ) : (
-            `${selectionSize} Region${selectionSize > 1 ? "s are" : " is"} selected`
+            `${selectionSize} 个区域已选中`
           )}
         </Elem>
-        {!hasEditableNodes && <Badge count={"readonly"} style={{ backgroundColor: "#ccc" }} />}
+        {!hasEditableNodes && <Badge count={"只读"} style={{ backgroundColor: "#ccc" }} />}
       </Elem>
       <div className={`${styles.statesblk} ${entityStatesClassName}`}>
         {node?.score && (
           <Fragment>
             <Text>
-              Score: <Text underline>{node.score}</Text>
+              分数: <Text underline>{node.score}</Text>
             </Text>
           </Fragment>
         )}
 
         {node?.meta?.text && (
           <Text>
-            Meta: <Text code>{node.meta.text}</Text>
+            元信息: <Text code>{node.meta.text}</Text>
             &nbsp;
             <DeleteOutlined
               type="delete"
@@ -172,7 +172,7 @@ export default observer(({ store, annotation }) => {
       {node?.isDrawing && (
         <Elem name="warning">
           <IconWarning />
-          <Elem name="warning-text">Incomplete {node.type.replace("region", "")}</Elem>
+          <Elem name="warning-text">未完成的 {node.type.replace("region", "")}</Elem>
         </Elem>
       )}
 
@@ -229,11 +229,11 @@ export default observer(({ store, annotation }) => {
               node.setMetaText(value);
             }}
             style={{ marginBottom: "0.5em" }}
-            placeholder="Meta Information"
+            placeholder="元信息"
           />
 
           <Button type="primary" htmlType="submit" style={{ marginRight: "0.5em" }}>
-            Add
+            添加
           </Button>
 
           <Button
@@ -246,7 +246,7 @@ export default observer(({ store, annotation }) => {
               return false;
             }}
           >
-            Cancel
+            取消
           </Button>
         </Form>
       )}

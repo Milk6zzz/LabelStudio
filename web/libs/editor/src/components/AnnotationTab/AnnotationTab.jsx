@@ -29,7 +29,7 @@ export const AnnotationTab = observer(({ store }) => {
       {selectionSize ? (
         <Entity store={store} annotation={annotation} />
       ) : hasSegmentation ? (
-        <p style={{ marginTop: 12, marginBottom: 0, paddingInline: 15 }}>No Region selected</p>
+        <p style={{ marginTop: 12, marginBottom: 0, paddingInline: 15 }}>未选择区域</p>
       ) : null}
 
       {hasSegmentation && <Entities store={store} annotation={annotation} regionStore={annotation.regionStore} />}
@@ -39,7 +39,7 @@ export const AnnotationTab = observer(({ store }) => {
       {store.hasInterface("annotations:comments") && store.commentStore.isCommentable && (
         <Block name="comments-section">
           <Elem name="header">
-            <Elem name="title">Comments</Elem>
+            <Elem name="title">评论</Elem>
           </Elem>
 
           <Elem name="content">

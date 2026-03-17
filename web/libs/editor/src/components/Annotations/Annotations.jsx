@@ -45,7 +45,7 @@ export const DraftPanel = observer(({ item }) => {
 
 const Annotation = observer(({ item, store }) => {
   const removeHoney = () => (
-    <Tooltip placement="topLeft" title="Unset this result as a ground truth">
+    <Tooltip placement="topLeft" title="取消将此结果设置为标准答案">
       <Button
         size="small"
         type="primary"
@@ -60,7 +60,7 @@ const Annotation = observer(({ item, store }) => {
   );
 
   const setHoney = () => {
-    const title = item.ground_truth ? "Unset this result as a ground truth" : "Set this result as a ground truth";
+    const title = item.ground_truth ? "取消将此结果设置为标准答案" : "将此结果设置为标准答案";
 
     return (
       <Tooltip placement="topLeft" title={title}>
@@ -113,7 +113,7 @@ const Annotation = observer(({ item, store }) => {
    * Title of card
    */
   if (item.userGenerate && !item.sentUserGenerate) {
-    annotationID = <span className={styles.title}>Unsaved Annotation</span>;
+    annotationID = <span className={styles.title}>未保存的标注</span>;
   } else {
     if (item.pk) {
       annotationID = <span className={styles.title}>ID {item.pk}</span>;
@@ -148,14 +148,14 @@ const Annotation = observer(({ item, store }) => {
         {store.hasInterface("ground-truth") && (item.ground_truth ? removeHoney() : setHoney())}
         &nbsp;
         {store.hasInterface("annotations:delete") && (
-          <Tooltip placement="topLeft" title="Delete selected annotation">
+          <Tooltip placement="topLeft" title="删除选定的标注">
             <Popconfirm
               placement="bottomLeft"
-              title={"Please confirm you want to delete this annotation"}
+              title={"请确认您要删除此标注"}
               onConfirm={confirm}
-              okText="Delete"
+              okText="删除"
               okType="danger"
-              cancelText="Cancel"
+              cancelText="取消"
             >
               <Button size="small" danger style={{ background: "transparent" }}>
                 <DeleteOutlined />
@@ -183,14 +183,14 @@ const Annotation = observer(({ item, store }) => {
             {badge}
             {annotationID}
           </div>
-          {item.pk ? "Created" : "Started"}
-          <i>{item.createdAgo ? ` ${item.createdAgo} ago` : ` ${Utils.UDate.prettyDate(item.createdDate)}`}</i>
-          {item.createdBy && item.pk ? ` by ${item.createdBy}` : null}
+          {item.pk ? "已创建" : "已开始"}
+          <i>{item.createdAgo ? ` ${item.createdAgo}前` : ` ${Utils.UDate.prettyDate(item.createdDate)}`}</i>
+          {item.createdBy && item.pk ? ` 由 ${item.createdBy}` : null}
           <DraftPanel item={item} />
         </div>
         {/* platform uses was_cancelled so check both */}
         {store.hasInterface("skip") && (item.skipped || item.was_cancelled) && (
-          <Tooltip placement="topLeft" title="Skipped annotation">
+          <Tooltip placement="topLeft" title="已跳过的标注">
             <StopOutlined className={styles.skipped} />
           </Tooltip>
         )}
@@ -212,12 +212,12 @@ class Annotations extends Component {
     const title = (
       <div className={`${styles.title} ${styles.titlespace}`}>
         <div style={{ display: "flex", alignItems: "center" }}>
-          <h3>Annotations</h3>
+          <h3>标注</h3>
         </div>
 
         <div style={{ marginRight: "1px" }}>
           {store.hasInterface("annotations:add-new") && (
-            <Tooltip placement="topLeft" title="Create a new annotation">
+            <Tooltip placement="topLeft" title="创建新标注">
               <Button
                 size="small"
                 onClick={(ev) => {
@@ -233,7 +233,7 @@ class Annotations extends Component {
             </Tooltip>
           )}
           &nbsp;
-          <Tooltip placement="topLeft" title="View all annotations">
+          <Tooltip placement="topLeft" title="查看所有标注">
             <Button
               size="small"
               type={store.annotationStore.viewingAll ? "primary" : ""}
@@ -253,7 +253,7 @@ class Annotations extends Component {
 
     return (
       <Card title={title} size="small" bodyStyle={{ padding: "0", paddingTop: "1px" }}>
-        <List>{store.annotationStore.annotations ? content : <p>No annotations submitted yet</p>}</List>
+        <List>{store.annotationStore.annotations ? content : <p>尚未提交任何标注</p>}</List>
       </Card>
     );
   }

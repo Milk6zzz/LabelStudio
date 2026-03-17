@@ -40,7 +40,7 @@ export const ResultItem: FC<{ result: any }> = observer(({ result }) => {
     if (type === "rating") {
       return (
         <Elem name="result">
-          <Text>Rating: </Text>
+          <Text>评分: </Text>
           <Elem name="value">
             <RatingResult mainValue={mainValue} />
           </Elem>
@@ -50,7 +50,7 @@ export const ResultItem: FC<{ result: any }> = observer(({ result }) => {
     if (type === "textarea") {
       return (
         <Elem name="result">
-          <Text>Text: </Text>
+          <Text>文本: </Text>
           <Elem name="value">
             <TextResult mainValue={mainValue} />
           </Elem>
@@ -60,7 +60,7 @@ export const ResultItem: FC<{ result: any }> = observer(({ result }) => {
     if (type === "choices") {
       return (
         <Elem name="result">
-          <Text>Choices: </Text>
+          <Text>选项: </Text>
           <Elem name="value">
             <ChoicesResult mainValue={mainValue} />
           </Elem>
@@ -70,7 +70,7 @@ export const ResultItem: FC<{ result: any }> = observer(({ result }) => {
     if (type === "taxonomy") {
       return (
         <Elem name="result">
-          <Text>Taxonomy: </Text>
+          <Text>分类法: </Text>
           <Elem name="value">
             <ChoicesResult mainValue={mainValue.map((v: string[]) => v.join("/"))} />
           </Elem>
@@ -134,7 +134,7 @@ export const RegionDetailsMeta: FC<RegionDetailsMetaProps> = observer(
         {editMode ? (
           <textarea
             ref={(el) => (input.current = el)}
-            placeholder="Meta"
+            placeholder="元信息"
             className={bem.elem("meta-text").toClassName()}
             value={region.meta.text}
             onChange={(e) => saveMeta(e.target.value)}

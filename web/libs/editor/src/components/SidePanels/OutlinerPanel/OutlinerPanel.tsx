@@ -121,7 +121,7 @@ const OutlinerTreeComponent: FC<OutlinerTreeComponentProps> = observer(({ region
       {allRegionsHidden ? (
         <Block name="filters-info">
           <IconInfo width={21} height={20} />
-          <Elem name="filters-title">All regions hidden</Elem>
+          <Elem name="filters-title">所有区域已隐藏</Elem>
           <Elem name="filters-description">Adjust or remove the filters to view</Elem>
         </Block>
       ) : regions?.regions?.length > 0 ? (
@@ -133,9 +133,9 @@ const OutlinerTreeComponent: FC<OutlinerTreeComponentProps> = observer(({ region
                 <Block name="filters-info">
                   <IconInfo width={21} height={20} />
                   <Elem name="filters-title">
-                    There {hiddenRegions === 1 ? "is" : "are"} {hiddenRegions} hidden region{hiddenRegions > 1 && "s"}
+                    有 {hiddenRegions} 个隐藏区域
                   </Elem>
-                  <Elem name="filters-description">Adjust or remove filters to view</Elem>
+                  <Elem name="filters-description">调整或移除过滤器以查看</Elem>
                 </Block>
               )
             }
