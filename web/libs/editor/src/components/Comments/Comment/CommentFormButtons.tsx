@@ -15,7 +15,7 @@ export const CommentFormButtons = ({
   <Block name="comment-form-buttons">
     <Elem name="buttons">
       {onLinkTo && !region && (
-        <Tooltip title="Link to..." mouseEnterDelay={TOOLTIP_DELAY}>
+        <Tooltip title="链接到..." mouseEnterDelay={TOOLTIP_DELAY}>
           <Elem name="action" tag="button" mod={{ highlight: linking }} onClick={onLinkTo}>
             <IconCommentLinkTo />
           </Elem>

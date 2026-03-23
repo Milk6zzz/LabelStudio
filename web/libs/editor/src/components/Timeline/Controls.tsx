@@ -294,12 +294,12 @@ export const Controls: FC<TimelineControlsProps> = memo(
           </Elem>
           <Elem name="group" tag={Space} collapsed>
             {!disableFrames && allowViewCollapse && (
-              <ControlButton tooltip="Toggle Timeline" onClick={() => onToggleCollapsed?.(!collapsed)}>
+              <ControlButton tooltip="切换时间轴" onClick={() => onToggleCollapsed?.(!collapsed)}>
                 {collapsed ? <IconExpand /> : <IconCollapse />}
               </ControlButton>
             )}
             {allowFullscreen && (
-              <ControlButton tooltip="Fullscreen" onClick={() => onFullScreenToggle?.(false)}>
+              <ControlButton tooltip="全屏" onClick={() => onFullScreenToggle?.(false)}>
                 {fullscreen ? <IconFullscreenExit /> : <IconFullscreen />}
               </ControlButton>
             )}

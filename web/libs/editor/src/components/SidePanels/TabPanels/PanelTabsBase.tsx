@@ -71,7 +71,7 @@ export const PanelTabsBase: FC<BaseProps> = ({
   const isParentOfCollapsedPanel = attachedKeys && attachedKeys[0] === key;
   const isChildOfGroup = attachedKeys && attachedKeys.includes(key) && attachedKeys[0] !== key;
   const collapsedHeader = !(collapsed && !isParentOfCollapsedPanel);
-  const tooltipText = visible && !collapsed ? "Collapse" : "Expand";
+  const tooltipText = visible && !collapsed ? "折叠" : "展开";
 
   handlers.current = {
     onResize,
@@ -315,7 +315,7 @@ export const PanelTabsBase: FC<BaseProps> = ({
                     name="toggle"
                     mod={{ detached, collapsed, alignment }}
                     onClick={handleGroupPanelToggle}
-                    data-tooltip={`${tooltipText} Group`}
+                    data-tooltip={`${tooltipText}组`}
                   >
                     {Side.left === alignment ? <IconArrowLeftSmall /> : <IconArrowRightSmall />}
                   </Elem>

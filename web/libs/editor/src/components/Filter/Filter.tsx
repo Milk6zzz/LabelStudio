@@ -93,9 +93,9 @@ export const Filter: FC<FilterInterface> = ({ availableFilters, filterData, onCh
   const renderFilter = useMemo(() => {
     return (
       <Block name={"filter"}>
-        {filterList.length > 0 ? renderFilterList : <Elem name="empty">No filters applied</Elem>}
+        {filterList.length > 0 ? renderFilterList : <Elem name="empty">未应用过滤器</Elem>}
         <Button look="alt" size="small" type={"text"} onClick={addNewFilterListItem}>
-          Add {filterList.length ? "Another Filter" : "Filter"}
+          添加 {filterList.length ? "另一个过滤器" : "过滤器"}
         </Button>
       </Block>
     );
@@ -119,7 +119,7 @@ export const Filter: FC<FilterInterface> = ({ availableFilters, filterData, onCh
             lineHeight: isFF(FF_DEV_3873) && "24px",
           }}
         >
-          Filter
+          过滤
         </Elem>
         {filterList.length > 0 && (
           <Elem name={"filter-length"} data-testid={"filter-length"}>

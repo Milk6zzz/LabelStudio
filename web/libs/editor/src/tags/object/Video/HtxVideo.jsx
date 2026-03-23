@@ -449,7 +449,7 @@ const HtxVideoView = ({ item, store }) => {
 
   const regions = item.regs.map((reg) => {
     const color = reg.style?.fillcolor ?? reg.tag?.fillcolor ?? defaultStyle.fillcolor;
-    const label = reg.labels.join(", ") || "Empty";
+    const label = reg.labels.join(", ") || "空";
     const timeline = reg.type.includes("timeline");
     const sequence = reg.sequence;
 
@@ -565,10 +565,10 @@ const HtxVideoView = ({ item, store }) => {
                       inline={isFullScreen}
                       content={
                         <Menu size="auto" closeDropdownOnItemClick={false}>
-                          <Menu.Item onClick={zoomIn}>Zoom In</Menu.Item>
-                          <Menu.Item onClick={zoomOut}>Zoom Out</Menu.Item>
-                          <Menu.Item onClick={zoomToFit}>Zoom To Fit</Menu.Item>
-                          <Menu.Item onClick={zoomReset}>Zoom 100%</Menu.Item>
+                          <Menu.Item onClick={zoomIn}>放大</Menu.Item>
+                          <Menu.Item onClick={zoomOut}>缩小</Menu.Item>
+                          <Menu.Item onClick={zoomToFit}>适应屏幕</Menu.Item>
+                          <Menu.Item onClick={zoomReset}>缩放100%</Menu.Item>
                         </Menu>
                       }
                     >

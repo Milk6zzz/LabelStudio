@@ -133,7 +133,7 @@ export const Annotations = observer(({ store, annotationStore, commentStore }) =
       <Block name="annotations-list" ref={dropdownRef}>
         <Elem name="selected">
           <Annotation
-            aria-label="Annotations List Toggle"
+            aria-label="标注列表切换"
             entity={annotationStore.selected}
             onClick={(e) => {
               e.stopPropagation();
@@ -175,12 +175,12 @@ const CreateAnnotation = observer(({ annotationStore, onClick }) => {
   }, [annotationStore, onClick]);
 
   return (
-    <Elem name="create" aria-label="Create Annotation" onClick={onCreateAnnotation}>
+    <Elem name="create" aria-label="创建标注" onClick={onCreateAnnotation}>
       <Space size="small">
         <Elem name="userpic" tag={Userpic} mod={{ prediction: true }}>
           <IconPlusCircle />
         </Elem>
-        Create Annotation
+        创建标注
       </Space>
     </Elem>
   );

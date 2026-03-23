@@ -252,7 +252,7 @@ class App extends Component {
             <InstructionsModal
               visible={store.showingDescription}
               onCancel={() => store.toggleDescription()}
-              title={store.hasInterface("review") ? "Review Instructions" : "Labeling Instructions"}
+              title={store.hasInterface("review") ? "审核说明" : "标注说明"}
             >
               {store.description}
             </InstructionsModal>

@@ -29,7 +29,7 @@ const OBJECTS = {
     type: "Text",
     settings: {
       granularity: {
-        title: "Select text by words",
+        title: "按单词选择文本",
         type: Boolean,
         param: ($obj, value) =>
           value ? $obj.setAttribute("granularity", "word") : $obj.removeAttribute("granularity"),

@@ -493,7 +493,7 @@ export default class Waveform extends React.Component {
             <Col flex={8} style={{ textAlign: "right", marginTop: "6px" }}>
               <div style={{ display: "flex" }}>
                 <div style={{ marginTop: "6px", marginRight: "5px" }}>
-                  <Tooltip placement="topLeft" title="Horizontal zoom out">
+                  <Tooltip placement="topLeft" title="水平缩小">
                     <ZoomOutOutlined onClick={this.onZoomMinus} className={globalStyles.link} />
                   </Tooltip>
                 </div>
@@ -509,7 +509,7 @@ export default class Waveform extends React.Component {
                   />
                 </div>
                 <div style={{ marginTop: "6px", marginLeft: "5px" }}>
-                  <Tooltip placement="topLeft" title="Horizontal zoom in">
+                  <Tooltip placement="topLeft" title="水平放大">
                     <ZoomInOutlined onClick={this.onZoomPlus} className={globalStyles.link} />
                   </Tooltip>
                 </div>
@@ -518,7 +518,7 @@ export default class Waveform extends React.Component {
             <Col flex={4} style={{ textAlign: "right", marginTop: "6px" }}>
               <div style={{ display: "flex" }}>
                 <div style={{ marginTop: "6px", marginRight: "5px" }}>
-                  <Tooltip placement="topLeft" title="Vertical zoom out">
+                  <Tooltip placement="topLeft" title="垂直缩小">
                     <ZoomOutOutlined onClick={this.onZoomYMinus} className={globalStyles.link} />
                   </Tooltip>
                 </div>
@@ -534,7 +534,7 @@ export default class Waveform extends React.Component {
                   />
                 </div>
                 <div style={{ marginTop: "6px", marginLeft: "5px" }}>
-                  <Tooltip placement="topLeft" title="Vertical zoom in">
+                  <Tooltip placement="topLeft" title="垂直放大">
                     <ZoomInOutlined onClick={this.onZoomYPlus} className={globalStyles.link} />
                   </Tooltip>
                 </div>
@@ -563,14 +563,14 @@ export default class Waveform extends React.Component {
             <Col flex={1} style={{ marginTop: "6px" }}>
               {this.props.speed && (
                 <Select
-                  placeholder="Speed"
+                  placeholder="速度"
                   style={{ width: "100%" }}
                   defaultValue={this.state.speed}
                   onChange={this.onChangeSpeed}
                 >
                   {speeds.map((speed) => (
                     <Select.Option value={+speed} key={speed}>
-                      Speed {speed}
+                      速度 {speed}
                     </Select.Option>
                   ))}
                 </Select>

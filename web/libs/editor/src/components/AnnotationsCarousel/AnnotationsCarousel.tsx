@@ -91,7 +91,7 @@ export const AnnotationsCarousel = observer(({ store, annotationStore }: Annotat
             name="nav"
             disabled={isLeftDisabled}
             mod={{ left: true, disabled: isLeftDisabled }}
-            aria-label="Carousel left"
+            aria-label="轮播向左"
             onClick={(e: MouseEvent) => !isLeftDisabled && updatePosition(e, true)}
           >
             <Elem name="arrow" mod={{ left: true }} tag={LsChevron} />
@@ -101,7 +101,7 @@ export const AnnotationsCarousel = observer(({ store, annotationStore }: Annotat
             name="nav"
             disabled={isRightDisabled}
             mod={{ right: true, disabled: isRightDisabled }}
-            aria-label="Carousel right"
+            aria-label="轮播向右"
             onClick={(e: MouseEvent) => !isRightDisabled && updatePosition(e, false)}
           >
             <Elem name="arrow" mod={{ right: true }} tag={LsChevron} />

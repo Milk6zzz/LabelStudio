@@ -56,7 +56,7 @@ const OutlinerPanelComponent: FC<OutlinerPanelProps> = ({ regions, ...props }) =
   regions.setGrouping(group);
 
   return (
-    <PanelBase {...props} name="outliner" mix={OutlinerFFClasses} title="Outliner">
+    <PanelBase {...props} name="outliner" mix={OutlinerFFClasses} title="大纲">
       <ViewControls
         ordering={regions.sort}
         regions={regions}
@@ -122,7 +122,7 @@ const OutlinerTreeComponent: FC<OutlinerTreeComponentProps> = observer(({ region
         <Block name="filters-info">
           <IconInfo width={21} height={20} />
           <Elem name="filters-title">所有区域已隐藏</Elem>
-          <Elem name="filters-description">Adjust or remove the filters to view</Elem>
+          <Elem name="filters-description">调整或移除过滤器以查看</Elem>
         </Block>
       ) : regions?.regions?.length > 0 ? (
         <>

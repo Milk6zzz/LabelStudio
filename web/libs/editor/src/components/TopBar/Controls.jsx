@@ -116,7 +116,7 @@ export const Controls = controlsInjector(
               store.acceptAnnotation();
             }}
           >
-            {history.canUndo ? "Fix + Accept" : "Accept"}
+            {history.canUndo ? "修复 + 接受" : "接受"}
           </Button>
         </ButtonTooltip>,
       );

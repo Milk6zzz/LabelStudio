@@ -5,7 +5,7 @@ image: /static/templates/video-timeline-segmentation.png
 details: <h1>Select and classify video segments</h1>
 config: |
   <View>
-    <Header value="Video timeline segmentation via Audio sync trick"/>
+    <Header value="通过音频同步技巧进行视频时间线分割"/>
     <Video name="video" value="$video_url" sync="audio"/>
     <Labels name="tricks" toName="audio" choice="multiple">
       <Label value="Kickflip" background="#1BB500"/>
