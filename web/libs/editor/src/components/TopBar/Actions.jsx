@@ -25,7 +25,7 @@ export const Actions = ({ store }) => {
           <Button
             icon={<IconViewAll />}
             type="text"
-            aria-label="View All"
+            aria-label="查看全部"
             onClick={() => onToggleVisibility()}
             primary={isViewAll}
             style={{
@@ -47,7 +47,7 @@ export const Actions = ({ store }) => {
             icon={<LsTrash />}
             look="danger"
             type="text"
-            aria-label="Delete"
+            aria-label="删除"
             onClick={() => {
               confirm({
                 title: "删除标注",
@@ -67,13 +67,13 @@ export const Actions = ({ store }) => {
       )}
 
       {!isViewAll && store.hasInterface("annotations:add-new") && saved && (
-        <Tooltip title={`Create copy of current ${entity.type}`}>
+        <Tooltip title={`创建当前 ${entity.type} 的副本`}>
           <Button
             icon={<IconCopy style={{ width: 36, height: 36 }} />}
             size="small"
             look="ghost"
             type="text"
-            aria-label="Copy Annotation"
+            aria-label="复制标注"
             onClick={(ev) => {
               ev.preventDefault();
 
@@ -97,7 +97,7 @@ export const Actions = ({ store }) => {
       <Button
         icon={<LsSettings />}
         type="text"
-        aria-label="Settings"
+        aria-label="设置"
         onClick={() => store.toggleSettings()}
         style={{
           height: 36,
@@ -111,7 +111,7 @@ export const Actions = ({ store }) => {
           icon={<IconInfo style={{ width: 16, height: 16 }} />}
           primary={store.showingDescription}
           type="text"
-          aria-label="Instructions"
+          aria-label="说明"
           onClick={() => store.toggleDescription()}
           style={{
             height: 36,

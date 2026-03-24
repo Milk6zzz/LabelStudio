@@ -96,7 +96,7 @@ export const FlyoutMenu = ({ items, icon }) => {
         setClicked(!isClicked);
       }}
     >
-      <Elem name="icon" className={`${isClicked ? "isClicked" : ""}`} title="Zoom presets (click to see options)">
+      <Elem name="icon" className={`${isClicked ? "isClicked" : ""}`} title="缩放预设（点击查看选项）">
         {icon}
       </Elem>
       <Block name="tooltips" tag="div">

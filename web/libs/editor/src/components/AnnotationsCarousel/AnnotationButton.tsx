@@ -47,10 +47,10 @@ const renderCommentIcon = (ent: any) => {
 
 const renderCommentTooltip = (ent: any) => {
   if (ent.unresolved_comment_count > 0) {
-    return "Unresolved Comments";
+    return "未解决的评论";
   }
   if (ent.comment_count > 0) {
-    return "All Comments Resolved";
+    return "所有评论已解决";
   }
 
   return "";
@@ -117,16 +117,16 @@ export const AnnotationButton = observer(
       const deleteAnnotation = useCallback(() => {
         clickHandler();
         confirm({
-          title: "Delete annotation?",
+          title: "删除标注？",
           body: (
             <>
-              This will <strong>delete all existing regions</strong>. Are you sure you want to delete them?
+              这将<strong>删除所有现有区域</strong>。确定要删除吗？
               <br />
-              This action cannot be undone.
+              此操作无法撤销。
             </>
           ),
           buttonLook: "destructive",
-          okText: "Delete",
+          okText: "删除",
           onOk: () => {
             entity.list.deleteAnnotation(entity);
           },
@@ -143,15 +143,15 @@ export const AnnotationButton = observer(
             <Elem name="option" mod={{ groundTruth: true }} onClick={setGroundTruth}>
               {isGroundTruth ? (
                 <>
-                  <LsStar color="#FFC53D" width={iconSize} height={iconSize} /> {"Unset "}
+                  <LsStar color="#FFC53D" width={iconSize} height={iconSize} /> {"取消"}
                 </>
               ) : (
                 <>
                   <LsStarOutline width={iconSize} height={iconSize} />
-                  {"Set "}
+                  {"设置"}
                 </>
               )}
-              as Ground Truth
+              为标准答案
             </Elem>
           )}
           {showDuplicateAnnotation && (
@@ -159,7 +159,7 @@ export const AnnotationButton = observer(
               <Elem name="icon">
                 <IconDuplicate width={20} height={24} />
               </Elem>
-              Duplicate Annotation
+              复制标注
             </Elem>
           )}
           {capabilities.enableAnnotationDelete && !isPrediction && (
@@ -169,7 +169,7 @@ export const AnnotationButton = observer(
                 <Elem name="icon">
                   <IconTrashRect width={14} height={18} />
                 </Elem>{" "}
-                Delete Annotation
+                删除标注
               </Elem>
             </>
           )}
@@ -230,21 +230,21 @@ export const AnnotationButton = observer(
           {!isPrediction && (
             <Elem name="icons">
               {entity.draftId > 0 && (
-                <Tooltip title={"Draft"}>
+                <Tooltip title={"草稿"}>
                   <Elem name="icon" mod={{ draft: true }}>
                     <IconDraftCreated2 color="#617ADA" />
                   </Elem>
                 </Tooltip>
               )}
               {entity.skipped && (
-                <Tooltip title={"Skipped"}>
+                <Tooltip title={"已跳过"}>
                   <Elem name="icon" mod={{ skipped: true }}>
                     <IconAnnotationSkipped2 color="#DD0000" />
                   </Elem>
                 </Tooltip>
               )}
               {isGroundTruth && (
-                <Tooltip title={"Ground-truth"}>
+                <Tooltip title={"标准答案"}>
                   <Elem name="icon" mod={{ groundTruth: true }}>
                     <IconAnnotationGroundTruth />
                   </Elem>

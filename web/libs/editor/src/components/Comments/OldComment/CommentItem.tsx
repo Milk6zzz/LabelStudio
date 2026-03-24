@@ -153,7 +153,7 @@ export const CommentItem: FC<any> = observer(
                             }
                           }}
                         >
-                          {isEditMode ? "Cancel edit" : "Edit"}
+                          {isEditMode ? "取消编辑" : "编辑"}
                         </Menu.Item>
                         {!isConfirmDelete && (
                           <Menu.Item
@@ -161,7 +161,7 @@ export const CommentItem: FC<any> = observer(
                               setConfirmMode(true);
                             }}
                           >
-                            Delete
+                            删除
                           </Menu.Item>
                         )}
                       </>

@@ -154,7 +154,7 @@ export class HtxTextBox extends React.Component {
       <Paragraph {...props} className={`${className} ant-typography-edit-content ${styles.editing}`}>
         {rows > 1 ? <textarea {...inputProps} /> : <input {...inputProps} />}
         {!onlyEdit && (
-          <Tooltip title="Save: [shift+enter]">
+          <Tooltip title="保存: [shift+enter]">
             <EnterOutlined className={`ant-typography-edit-content-confirm ${styles.enter}`} onClick={this.save} />
           </Tooltip>
         )}
@@ -186,11 +186,11 @@ export class HtxTextBox extends React.Component {
           <Button
             type="text"
             className={styles.button}
-            tooltip="Edit"
+            tooltip="编辑"
             tooltipTheme="Dark"
             style={{ padding: 0 }}
             icon={<IconEdit />}
-            aria-label="Edit Region"
+            aria-label="编辑区域"
             onClick={this.startEditing}
           />
         )}
@@ -199,11 +199,11 @@ export class HtxTextBox extends React.Component {
             type="text"
             look="danger"
             className={styles.button}
-            tooltip="Delete"
+            tooltip="删除"
             tooltipTheme="Dark"
             style={{ padding: 0 }}
             icon={<IconTrashAlt />}
-            aria-label="Delete Region"
+            aria-label="删除区域"
             onClick={onDelete}
           />
         )}

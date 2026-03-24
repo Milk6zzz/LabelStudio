@@ -16,7 +16,7 @@ export const HistoryActions = observer(({ annotation }) => {
           tag={Button}
           name="action"
           type="text"
-          aria-label="Undo"
+          aria-label="撤销"
           disabled={!history?.canUndo}
           onClick={() => annotation.undo()}
           icon={<LsUndo />}
@@ -27,19 +27,19 @@ export const HistoryActions = observer(({ annotation }) => {
           tag={Button}
           name="action"
           type="text"
-          aria-label="Redo"
+          aria-label="重做"
           disabled={!history?.canRedo}
           onClick={() => annotation.redo()}
           icon={<LsRedo />}
         />
       </Hotkey.Tooltip>
-      <Tooltip title="Reset">
+      <Tooltip title="重置">
         <Elem
           tag={Button}
           name="action"
           look="danger"
           type="text"
-          aria-label="Reset"
+          aria-label="重置"
           disabled={!history?.canUndo}
           onClick={() => history?.reset()}
           icon={<LsRemove />}

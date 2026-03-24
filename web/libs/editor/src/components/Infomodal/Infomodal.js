@@ -21,7 +21,7 @@ const wrapper = (_type, value, title) => {
       break;
     default:
       custom.type = Modal.info;
-      custom.title = "Info";
+      custom.title = "信息";
   }
 
   return custom.type({

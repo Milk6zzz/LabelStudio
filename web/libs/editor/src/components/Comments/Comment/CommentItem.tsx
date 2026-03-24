@@ -148,7 +148,7 @@ export const CommentItem: FC<CommentItemProps> = observer(
         return (
           <Elem name="date">
             <Tooltip placement="topRight" title={new Date(time).toLocaleString()}>
-              {`${isEdited ? "updated" : ""} ${humanDateDiff(time)}`}
+              {`${isEdited ? "已更新" : ""} ${humanDateDiff(time)}`}
             </Tooltip>
           </Elem>
         );
@@ -203,13 +203,13 @@ export const CommentItem: FC<CommentItemProps> = observer(
               </>
             ) : isConfirmDelete ? (
               <Elem name="confirmForm">
-                <Elem name="question">Are you sure?</Elem>
+                <Elem name="question">确定要删除吗？</Elem>
                 <Elem name="controls">
                   <Button onClick={() => deleteComment()} size="compact" look="danger" autoFocus>
-                    Yes
+                    是
                   </Button>
                   <Button onClick={() => setConfirmMode(false)} size="compact">
-                    No
+                    否
                   </Button>
                 </Elem>
               </Elem>
@@ -243,7 +243,7 @@ export const CommentItem: FC<CommentItemProps> = observer(
               <Dropdown.Trigger
                 content={
                   <Menu size="auto">
-                    <Menu.Item onClick={toggleResolve}>{resolved ? "Unresolve" : "Resolve"}</Menu.Item>
+                    <Menu.Item onClick={toggleResolve}>{resolved ? "取消解决" : "解决"}</Menu.Item>
                     {isCreator && (
                       <>
                         <Menu.Item
@@ -256,16 +256,16 @@ export const CommentItem: FC<CommentItemProps> = observer(
                             }
                           }}
                         >
-                          {isEditMode ? "Cancel edit" : "Edit"}
+                          {isEditMode ? "取消编辑" : "编辑"}
                         </Menu.Item>
-                        <Menu.Item onClick={toggleLink}>{regionRef?.region ? "Unlink" : "Link to..."}</Menu.Item>
+                        <Menu.Item onClick={toggleLink}>{regionRef?.region ? "取消关联" : "关联到..."}</Menu.Item>
                         {!isConfirmDelete && (
                           <Menu.Item
                             onClick={() => {
                               setConfirmMode(true);
                             }}
                           >
-                            Delete
+                            删除
                           </Menu.Item>
                         )}
                       </>

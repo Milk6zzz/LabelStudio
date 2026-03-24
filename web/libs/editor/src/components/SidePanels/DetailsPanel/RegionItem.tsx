@@ -66,7 +66,7 @@ export const RegionItem: FC<RegionItemProps> = observer(
         {region.isDrawing && (
           <Elem name="warning">
             <IconWarning />
-            <Elem name="warning-text">Incomplete {region.type?.replace("region", "") ?? "region"}</Elem>
+            <Elem name="warning-text">未完成的 {region.type?.replace("region", "") ?? "region"}</Elem>
           </Elem>
         )}
         {withActions && (
@@ -111,7 +111,7 @@ const RegionAction: FC<any> = observer(({ region, annotation, editMode, onEditMo
         }
       }}
       hotkey="region:relation"
-      aria-label="Create Relation"
+      aria-label="创建关系"
     />,
   );
 
@@ -122,7 +122,7 @@ const RegionAction: FC<any> = observer(({ region, annotation, editMode, onEditMo
       primary={editMode}
       onClick={() => onEditModeChange(!editMode)}
       hotkey="region:meta"
-      aria-label="Edit region's meta"
+      aria-label="编辑区域的元信息"
     />,
   );
 

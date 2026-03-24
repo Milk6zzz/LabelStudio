@@ -52,7 +52,7 @@ type AcceptButtonProps = {
 export const AcceptButton = memo(
   observer(({ disabled, history, store }: AcceptButtonProps) => {
     return (
-      <ButtonTooltip key="accept" title="Accept annotation: [ Ctrl+Enter ]">
+      <ButtonTooltip key="accept" title="接受标注: [ Ctrl+Enter ]">
         <Button
           aria-label="accept-annotation"
           disabled={disabled}
@@ -65,7 +65,7 @@ export const AcceptButton = memo(
             store.acceptAnnotation();
           }}
         >
-          {history.canUndo ? "Fix + Accept" : "Accept"}
+          {history.canUndo ? "修复 + 接受" : "接受"}
         </Button>
       </ButtonTooltip>
     );
@@ -75,10 +75,10 @@ export const AcceptButton = memo(
 export const RejectButtonDefinition = {
   id: "reject",
   name: "reject",
-  title: "Reject",
+  title: "拒绝",
   look: undefined,
   ariaLabel: "reject-annotation",
-  tooltip: "Reject annotation: [ Ctrl+Space ]",
+  tooltip: "拒绝标注: [ Ctrl+Space ]",
   // @todo we need this for types compatibility, but better to fix CustomButtonType
   disabled: false,
 };
@@ -96,7 +96,7 @@ type SkipButtonProps = {
 export const SkipButton = memo(
   observer(({ disabled, store, onSkipWithComment }: SkipButtonProps) => {
     return (
-      <ButtonTooltip key="skip" title="Cancel (skip) task: [ Ctrl+Space ]">
+      <ButtonTooltip key="skip" title="取消（跳过）任务: [ Ctrl+Space ]">
         <Button
           aria-label="skip-task"
           disabled={disabled}
@@ -113,7 +113,7 @@ export const SkipButton = memo(
             }
           }}
         >
-          Skip
+          跳过
         </Button>
       </ButtonTooltip>
     );
@@ -123,7 +123,7 @@ export const SkipButton = memo(
 export const UnskipButton = memo(
   observer(({ disabled, store }: { disabled: boolean; store: MSTStore }) => {
     return (
-      <ButtonTooltip key="cancel-skip" title="Cancel skip: []">
+      <ButtonTooltip key="cancel-skip" title="取消跳过: []">
         <Button
           aria-label="cancel-skip"
           disabled={disabled}
@@ -136,7 +136,7 @@ export const UnskipButton = memo(
             store.unskipTask();
           }}
         >
-          Cancel skip
+          取消跳过
         </Button>
       </ButtonTooltip>
     );

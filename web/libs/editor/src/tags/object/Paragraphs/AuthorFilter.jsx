@@ -31,7 +31,7 @@ const renderMultipleSelected = (selected) => {
 };
 
 export const AuthorFilter = observer(({ item, onChange }) => {
-  const placeholder = useMemo(() => <span className={styles.authorFilter__placeholder}>Show all authors</span>, []);
+  const placeholder = useMemo(() => <span className={styles.authorFilter__placeholder}>显示所有作者</span>, []);
   const value = item.filterByAuthor;
   const options = useMemo(
     () => item._value.reduce((all, v) => (all.includes(v[item.namekey]) ? all : [...all, v[item.namekey]]), []).sort(),
@@ -72,12 +72,12 @@ export const AuthorFilter = observer(({ item, onChange }) => {
             autoComplete="off"
             className={styles.authorFilter__search__input}
             name="search_author"
-            placeholder="Search"
+            placeholder="搜索"
             onInput={(e) => item.setAuthorSearch(e.target.value)}
           />
         </div>
         <Select.Option value={null} key="showAllAuthors" exclude>
-          <span className={styles.authorFilter__showall}>Show all authors</span>
+          <span className={styles.authorFilter__showall}>显示所有作者</span>
         </Select.Option>
         {filteredOptions.map((name) => (
           <Select.Option value={name} key={name}>

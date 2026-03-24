@@ -18,11 +18,11 @@ export const Actions = ({ store }) => {
       {!isPrediction && !isViewAll && store.hasInterface("edit-history") && <EditingHistory entity={entity} />}
 
       {store.description && store.hasInterface("instruction") && (
-        <Tooltip placement="topLeft" title="Show instructions">
+        <Tooltip placement="topLeft" title="查看说明">
           <Button
             icon={<IconInfoOutline style={{ width: 20, height: 20 }} />}
             type="text"
-            aria-label="Instructions"
+            aria-label="说明"
             onClick={() => store.toggleDescription()}
             style={{
               height: 36,
@@ -36,7 +36,7 @@ export const Actions = ({ store }) => {
         <Button
           icon={<LsSettingsAlt />}
           type="text"
-          aria-label="Settings"
+          aria-label="设置"
           onClick={() => store.toggleSettings()}
           style={{
             height: 36,

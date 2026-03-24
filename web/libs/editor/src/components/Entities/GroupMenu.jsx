@@ -12,7 +12,7 @@ export const GroupMenu = ({ regionStore }) => {
           }}
           style={{ width: "135px", display: "flex", justifyContent: "space-between" }}
         >
-          <div>Regions</div>
+          <div>区域</div>
         </div>
       </Menu.Item>
       <Menu.Item key="labels">

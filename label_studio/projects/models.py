@@ -584,7 +584,7 @@ class Project(ProjectMixin, models.Model):
             if len(diff_str) > 0:
                 diff_str = '\n'.join(diff_str)
                 raise LabelStudioValidationErrorSentryIgnored(
-                    f'Created annotations are incompatible with provided labeling schema, we found:\n{diff_str}'
+                    f'创建的标注与提供的标签架构不兼容，发现如下问题：\n{diff_str}'
                 )
 
         # validate labels consistency

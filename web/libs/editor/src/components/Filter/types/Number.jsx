@@ -25,9 +25,9 @@ const RangeInput = observer((props) => {
 
   return (
     <>
-      <NumberInput placeholder="Min" value={min} onChange={onChangeMin} schema={props.schema} style={{ flex: 1 }} />
-      <span style={{ padding: "0 10px" }}>and</span>
-      <NumberInput placeholder="Max" value={max} onChange={onChangeMax} schema={props.schema} style={{ flex: 1 }} />
+      <NumberInput placeholder="最小值" value={min} onChange={onChangeMin} schema={props.schema} style={{ flex: 1 }} />
+      <span style={{ padding: "0 10px" }}>和</span>
+      <NumberInput placeholder="最大值" value={max} onChange={onChangeMax} schema={props.schema} style={{ flex: 1 }} />
     </>
   );
 });

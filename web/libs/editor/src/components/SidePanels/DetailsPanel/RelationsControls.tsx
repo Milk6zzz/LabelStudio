@@ -38,9 +38,9 @@ const ToggleRelationsVisibilityButton = observer<FC<ToggleRelationsVisibilityBut
       disabled={isDisabled}
       onClick={toggleRelationsVisibility}
       mod={{ hidden: isAllHidden }}
-      aria-label={isAllHidden ? "Show all" : "Hide all"}
+      aria-label={isAllHidden ? "显示全部" : "隐藏全部"}
       icon={isAllHidden ? <IconOutlinerEyeClosed /> : <IconOutlinerEyeOpened />}
-      tooltip={isAllHidden ? "Show all" : "Hide all"}
+      tooltip={isAllHidden ? "显示全部" : "隐藏全部"}
       tooltipTheme="dark"
     />
   );
@@ -70,9 +70,9 @@ const ToggleRelationsOrderButton = observer<FC<ToggleRelationsOrderButtonProps>>
       onClick={toggleRelationsOrder}
       disabled={isDisabled}
       mod={{ order: relationStore.order }}
-      aria-label={isAsc ? "Order by oldest" : "Order by newest"}
+      aria-label={isAsc ? "按最旧排序" : "按最新排序"}
       icon={isAsc ? <IconSortUpNew /> : <IconSortDownNew />}
-      tooltip={isAsc ? "Order by oldest" : "Order by newest"}
+      tooltip={isAsc ? "按最旧排序" : "按最新排序"}
       tooltipTheme="dark"
     />
   );

@@ -20,11 +20,11 @@ const RelationMeta = observer(({ rl }) => {
 
   return (
     <div style={{ marginTop: "10px" }}>
-      <h4 className={styles.header}>LABELS</h4>
+      <h4 className={styles.header}>标签</h4>
       <Select
         mode={r.choice === "multiple" ? "multiple" : ""}
         style={{ width: "100%" }}
-        placeholder="Please select"
+        placeholder="请选择"
         defaultValue={selected}
         onChange={(val) => {
           const values = wrapArray(val);
@@ -141,7 +141,7 @@ const RelationsComponent = ({ store }) => {
     <Block name="relations">
       {/* override LS styles' height */}
       <Elem name="header">
-        <Elem name="title">Relations ({relations.length})</Elem>
+        <Elem name="title">关系 ({relations.length})</Elem>
         {hasRelations && (
           <Button
             size="small"
@@ -164,7 +164,7 @@ const RelationsComponent = ({ store }) => {
             renderItem={(item) => <ListItem item={item} />}
           />
         ) : (
-          <p>No Relations added yet</p>
+          <p>暂未添加关系</p>
         )}
       </Elem>
     </Block>
