@@ -26,7 +26,7 @@ const positioner = (source, target) => {
   };
 };
 
-export const alignElements = (elem, target, align = "bottom-left", padding = 0) => {
+export const alignElements = (elem, target, align = "bottom-left", padding = 0, openUpwardForShortViewport = true) => {
   let offsetLeft = 0;
   let offsetTop = 0;
 
@@ -62,10 +62,10 @@ export const alignElements = (elem, target, align = "bottom-left", padding = 0) 
       break;
   }
 
-  if (offsetTop < window.scrollX) {
+  if (offsetTop < window.pageYOffset) {
     offsetTop = pos.bottom + padding;
     resultAlign[0] = "bottom";
-  } else if (offsetTop + pos.target.height > window.scrollX + window.innerHeight) {
+  } else if (openUpwardForShortViewport && offsetTop + pos.target.height > window.pageYOffset + window.innerHeight) {
     offsetTop = pos.top - padding;
     resultAlign[0] = "top";
   }

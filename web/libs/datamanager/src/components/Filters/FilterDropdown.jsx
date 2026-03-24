@@ -49,6 +49,8 @@ export const FilterDropdown = observer(
     optionRender,
     dropdownClassName,
     outputFormat,
+    searchable = true,
+    searchPlaceholder = "搜索...",
   }) => {
     return (
       <Select
@@ -73,6 +75,8 @@ export const FilterDropdown = observer(
         listItemHeight={20}
         listHeight={600}
         dropdownClassName={dropdownClassName}
+        searchable={searchable}
+        searchPlaceholder={searchPlaceholder}
       >
         {items.map(renderOptions(optionRender))}
       </Select>

@@ -64,7 +64,7 @@ export type ElementAlignment =
   | "bottom-left"
   | "bottom-right";
 
-export const alignElements = (elem: HTMLElement, target: HTMLElement, align: ElementAlignment, padding = 0) => {
+export const alignElements = (elem: HTMLElement, target: HTMLElement, align: ElementAlignment, padding = 0, openUpwardForShortViewport = true) => {
   let offsetLeft = 0;
   let offsetTop = 0;
 
@@ -100,10 +100,10 @@ export const alignElements = (elem: HTMLElement, target: HTMLElement, align: Ele
       break;
   }
 
-  if (offsetTop < window.scrollX) {
+  if (offsetTop < window.pageYOffset) {
     offsetTop = pos.bottom + padding;
     resultAlign[0] = "bottom";
-  } else if (offsetTop + pos.target.height > window.scrollX + window.innerHeight) {
+  } else if (openUpwardForShortViewport && offsetTop + pos.target.height > window.pageYOffset + window.innerHeight) {
     offsetTop = pos.top - padding;
     resultAlign[0] = "top";
   }

@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type ReactChild,
+  type ChangeEvent,
   type ReactFragment,
   type ReactNode,
   type ReactPortal,
@@ -35,6 +36,8 @@ interface SelectProps {
   variant?: "base" | "rounded";
   surface?: "base" | "emphasis";
   multiple?: boolean;
+  searchable?: boolean;
+  searchPlaceholder?: string;
   renderMultipleSelected?: (value: string[]) => ReactNode;
   tabIndex?: number;
   onChange?: (newValue?: string | string[]) => void;
@@ -89,6 +92,8 @@ export const Select: SelectComponent<SelectProps> = ({
   children,
   style,
   multiple,
+  searchable,
+  searchPlaceholder = "Search...",
   renderMultipleSelected,
   onChange,
   variant,
@@ -99,13 +104,62 @@ export const Select: SelectComponent<SelectProps> = ({
 }) => {
   const dropdown = useRef<any>();
   const rootRef = useRef();
+  const searchRef = useRef<HTMLInputElement>(null);
   const [currentValue, setCurrentValue] = useState(multiple ? ([] as string[]).concat(value ?? []).flat(10) : value);
   const [focused, setFocused] = useState<string | null>();
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const options = Children.toArray(children).filter((child: any) => {
+  const allOptions = Children.toArray(children).filter((child: any) => {
     // toArray is returning incorrect types which don't have type.displayName or props, but the actual child does.
-    return child.type.displayName === "Select.Option" && !child.props.exclude;
+    return (child.type.displayName === "Select.Option" || child.type.displayName === "Select.OptGroup") && !child.props.exclude;
   });
+
+  // Helper function to check if an option matches the search query
+  const optionMatchesSearch = (child: any, query: string) => {
+    if (!query) return true;
+    
+    const childType = child.type?.displayName;
+    
+    // For OptGroup, check if the group label matches or if any child options match
+    if (childType === "Select.OptGroup") {
+      const groupLabel = String(child.props.label ?? "").toLowerCase();
+      if (groupLabel.includes(query.toLowerCase())) return true;
+      
+      // Check child options
+      const childOptions = Children.toArray(child.props.children);
+      return childOptions.some((opt: any) => optionMatchesSearch(opt, query));
+    }
+    
+    // For regular Option
+    if (childType === "Select.Option") {
+      // Try multiple sources for the label
+      const children = child.props.children;
+      const value = child.props.value;
+      
+      // Check children (could be string or React element)
+      if (typeof children === "string" && children.toLowerCase().includes(query.toLowerCase())) {
+        return true;
+      }
+      
+      // Check value prop
+      if (value && String(value).toLowerCase().includes(query.toLowerCase())) {
+        return true;
+      }
+      
+      // Check title prop
+      if (child.props.title && String(child.props.title).toLowerCase().includes(query.toLowerCase())) {
+        return true;
+      }
+      
+      return false;
+    }
+    
+    return false;
+  };
+
+  const options = searchable && searchQuery
+    ? allOptions.filter((child: any) => optionMatchesSearch(child, searchQuery))
+    : allOptions;
 
   const setValue = (newValue?: string | string[]) => {
     let updatedValue: string | string[] | undefined = newValue;
@@ -215,9 +269,34 @@ export const Select: SelectComponent<SelectProps> = ({
         <Dropdown.Trigger
           ref={dropdown}
           className={cn("select", { elem: "dropdown", mod: { variant } }).toClassName()}
-          content={<Elem name="list">{children}</Elem>}
+          content={
+            <>
+              {searchable && (
+                <Elem name="search">
+                  <input
+                    ref={searchRef}
+                    className={cn("select", { elem: "search-input" }).toClassName()}
+                    placeholder={searchPlaceholder}
+                    value={searchQuery}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
+                    onClick={(e: MouseEvent<HTMLInputElement>) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    autoFocus
+                  />
+                </Elem>
+              )}
+              <Elem name="list">
+                {searchable
+                  ? options.map((child: any) => cloneElement(child))
+                  : children}
+              </Elem>
+            </>
+          }
           onToggle={(visible: boolean) => {
-            if (!visible) setFocused(null);
+            if (!visible) {
+              setFocused(null);
+              setSearchQuery("");
+            }
           }}
         >
           <Elem name="selected" data-testid={dataTestid}>

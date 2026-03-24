@@ -34,7 +34,7 @@ export const Dropdown = React.forwardRef(({ animated = true, visible = false, ..
     );
 
     setOffset({ left, top });
-  }, [triggerRef]);
+  }, [triggerRef, align, openUpwardForShortViewport]);
 
   const dropdownIndex = React.useMemo(() => {
     return lastIndex++;

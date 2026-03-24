@@ -67,10 +67,10 @@ export const alignElements = (elem, target, align, padding = 0, openUpwardForSho
       break;
   }
 
-  if (offsetTop < window.scrollY) {
+  if (offsetTop < window.pageYOffset) {
     offsetTop = pos.bottom + padding;
     resultAlign[0] = "bottom";
-  } else if (openUpwardForShortViewport && offsetTop + pos.target.height > window.scrollY + window.innerHeight) {
+  } else if (openUpwardForShortViewport && offsetTop + pos.target.height > window.pageYOffset + window.innerHeight) {
     offsetTop = pos.top - padding;
     resultAlign[0] = "top";
   }

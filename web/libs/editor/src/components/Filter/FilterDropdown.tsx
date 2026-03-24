@@ -10,6 +10,8 @@ interface FilterDropdownInterface {
   optionRender?: any;
   dataTestid?: string;
   style?: any;
+  searchable?: boolean;
+  searchPlaceholder?: string;
 }
 
 const renderOptions = (item: any, index: number) => {
@@ -31,6 +33,8 @@ export const FilterDropdown: FC<FilterDropdownInterface> = ({
   dataTestid,
   value,
   onChange,
+  searchable = true,
+  searchPlaceholder = "搜索...",
 }) => {
   return (
     <Select
@@ -46,6 +50,8 @@ export const FilterDropdown: FC<FilterDropdownInterface> = ({
       }}
       onChange={(value) => onChange(value)}
       size="small"
+      searchable={searchable}
+      searchPlaceholder={searchPlaceholder}
     >
       {items.map(renderOptions)}
     </Select>

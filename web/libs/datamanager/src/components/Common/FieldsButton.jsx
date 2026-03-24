@@ -1,11 +1,12 @@
 import { inject, observer } from "mobx-react";
-import React from "react";
+import React, { useState, useMemo } from "react";
 import { Button } from "./Button/Button";
 import { Checkbox } from "@humansignal/ui";
 import { Dropdown } from "./Dropdown/Dropdown";
 import { Menu } from "./Menu/Menu";
 import { Tooltip } from "./Tooltip/Tooltip";
 import { Elem } from "../../utils/bem";
+import Input from "./Input/Input";
 
 const injector = inject(({ store }) => {
   return {
@@ -13,7 +14,25 @@ const injector = inject(({ store }) => {
   };
 });
 
-const FieldsMenu = observer(({ columns, WrapperComponent, onClick, onReset, selected, resetTitle }) => {
+const FieldsMenu = observer(({ columns, WrapperComponent, onClick, onReset, selected, resetTitle, searchable, searchPlaceholder }) => {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredColumns = useMemo(() => {
+    if (!searchable || !searchQuery) return columns;
+    
+    return columns.filter((col) => {
+      // Check if column title matches
+      if (col.title && col.title.toLowerCase().includes(searchQuery.toLowerCase())) {
+        return true;
+      }
+      // Check if column key matches
+      if (col.key && col.key.toLowerCase().includes(searchQuery.toLowerCase())) {
+        return true;
+      }
+      return false;
+    });
+  }, [columns, searchable, searchQuery]);
+
   const MenuItem = (col, onClick) => {
     return (
       <Menu.Item key={col.key} name={col.key} onClick={onClick}>
@@ -27,32 +46,46 @@ const FieldsMenu = observer(({ columns, WrapperComponent, onClick, onReset, sele
   };
 
   return (
-    <Menu size="small" selectedKeys={selected ? [selected] : ["none"]} closeDropdownOnItemClick={false}>
-      {onReset &&
-        MenuItem(
-          {
-            key: "none",
-            title: resetTitle ?? "默认",
-            wrap: false,
-          },
-          onReset,
-        )}
+    <>
+      {searchable && (
+        <div style={{ padding: "8px" }}>
+          <Input
+            placeholder={searchPlaceholder || "搜索..."}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+            autoFocus
+          />
+        </div>
+      )}
+      <Menu size="small" selectedKeys={selected ? [selected] : ["none"]} closeDropdownOnItemClick={false}>
+        {onReset &&
+          MenuItem(
+            {
+              key: "none",
+              title: resetTitle ?? "默认",
+              wrap: false,
+            },
+            onReset,
+          )}
 
-      {columns.map((col) => {
-        if (col.children) {
-          return (
-            <Menu.Group key={col.key} title={col.title}>
-              {col.children.map((col) => MenuItem(col, () => onClick?.(col)))}
-            </Menu.Group>
-          );
-        }
-        if (!col.parent) {
-          return MenuItem(col, () => onClick?.(col));
-        }
+        {filteredColumns.map((col) => {
+          if (col.children) {
+            return (
+              <Menu.Group key={col.key} title={col.title}>
+                {col.children.map((col) => MenuItem(col, () => onClick?.(col)))}
+              </Menu.Group>
+            );
+          }
+          if (!col.parent) {
+            return MenuItem(col, () => onClick?.(col));
+          }
 
-        return null;
-      })}
-    </Menu>
+          return null;
+        })}
+      </Menu>
+    </>
   );
 });
 
@@ -74,6 +107,8 @@ export const FieldsButton = injector(
     tooltip,
     tooltipTheme = "dark",
     openUpwardForShortViewport = true,
+    searchable = true,
+    searchPlaceholder = "搜索...",
   }) => {
     const content = [];
 
@@ -97,6 +132,8 @@ export const FieldsButton = injector(
             onReset={onReset}
             selected={selected}
             resetTitle={resetTitle}
+            searchable={searchable}
+            searchPlaceholder={searchPlaceholder}
           />
         }
         style={{
