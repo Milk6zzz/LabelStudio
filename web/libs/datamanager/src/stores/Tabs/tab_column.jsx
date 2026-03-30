@@ -47,17 +47,17 @@ const typeShortMap = {
 export const ViewColumnTypeShort = (type) => typeShortMap[type] || "str";
 
 const typeNameMap = {
-  String: "String",
-  Number: "Number",
+  String: "字符串",
+  Number: "数值",
   Boolean: "Boolean",
-  Datetime: "Date Time",
-  Image: "Image",
-  Audio: "Audio",
-  AudioPlus: "Audio",
-  Video: "Video",
-  Text: "Text",
-  HyperText: "Hyper Text",
-  TimeSeries: "Time Series",
+  Datetime: "日期时间",
+  Image: "图片",
+  Audio: "音频",
+  AudioPlus: "高级音频",
+  Video: "视频",
+  Text: "文本",
+  HyperText: "超文本",
+  TimeSeries: "时间序列",
 };
 
 export const ViewColumnTypeName = (type) => typeNameMap[type] || "String";
@@ -68,6 +68,7 @@ const COLUMN_TITLE_MAP = {
   "Completed": "已完成",
   "Annotations": "标注数",
   "Cancelled": "已取消",
+  "Canceled": "已取消",
   "Predictions": "预测数",
   "Annotated by": "标注人",
   "Annotation results": "标注结果",
@@ -76,6 +77,17 @@ const COLUMN_TITLE_MAP = {
   "Created at": "创建时间",
   "Updated at": "更新时间",
   "Lead time": "消耗时间",
+  "Lead Time": "消耗时间",
+  "Updated by": "更新人",
+  "Prediction score": "预测得分",
+  "Prediction results": "预标注结果",
+  "Prediction model versions": "预测模型版本",
+  "Prediction model version": "预测模型版本",
+  "Upload filename": "上传文件名",
+  "Storage filename": "存储文件名",
+  "Drafts": "草稿",
+  "data": "数据",
+  "video": "视频",
 };
 
 export const translateTitle = (title) => COLUMN_TITLE_MAP[title] ?? title;

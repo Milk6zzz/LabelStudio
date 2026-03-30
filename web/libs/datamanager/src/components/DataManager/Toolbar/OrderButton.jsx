@@ -21,7 +21,7 @@ export const OrderButton = injector(({ size, ordering, view, ...rest }) => {
         <FieldsButton
           size={size}
           style={{ minWidth: 67, textAlign: "left", marginRight: -1 }}
-          title={ordering ? ordering.column?.title : "未设置"}
+          title={ordering ? ordering.column?.translatedTitle ?? ordering.column?.title : "未设置"}
           onClick={(col) => view.setOrdering(col.id)}
           onReset={() => view.setOrdering(null)}
           resetTitle="默认"

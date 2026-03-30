@@ -91,7 +91,7 @@ export const DataView = injector(
             color="blue"
             style={{ fontWeight: "500", fontSize: 14, cursor: "pointer", width: 45, padding: 0 }}
           >
-            {original?.readableType ?? parent.title}
+            {original?.readableType ?? parent.translatedTitle ?? parent.title}
           </Tag>,
         );
       }
@@ -224,10 +224,10 @@ export const DataView = injector(
       const column = col.original;
 
       if (column.icon) {
-        return <Tooltip title={column.help ?? col.title}>{column.icon}</Tooltip>;
+        return <Tooltip title={column.help ?? (column.translatedTitle ?? col.title)}>{column.icon}</Tooltip>;
       }
 
-      return column.title;
+      return column.translatedTitle ?? column.title;
     };
 
     const commonDecoration = useCallback(

@@ -22,15 +22,18 @@ export const Filters = injector(({ views, currentView, filters }) => {
     () =>
       currentView.availableFilters.reduce((res, filter) => {
         const target = filter.field.target;
-        const groupTitle = target
-          .split("_")
-          .map((s) =>
-            s
-              .split("")
-              .map((c, i) => (i === 0 ? c.toUpperCase() : c))
-              .join(""),
-          )
-          .join(" ");
+        const TARGET_TITLE_MAP = { tasks: "任务", annotations: "标注" };
+        const groupTitle =
+          TARGET_TITLE_MAP[target] ||
+          target
+            .split("_")
+            .map((s) =>
+              s
+                .split("")
+                .map((c, i) => (i === 0 ? c.toUpperCase() : c))
+                .join(""),
+            )
+            .join(" ");
 
         const group = res[target] ?? {
           id: target,
@@ -40,7 +43,7 @@ export const Filters = injector(({ views, currentView, filters }) => {
 
         group.options.push({
           value: filter.id,
-          title: filter.field.title,
+          title: filter.field.translatedTitle ?? filter.field.title,
           original: filter,
         });
 
@@ -75,11 +78,11 @@ export const Filters = injector(({ views, currentView, filters }) => {
         </Button>
 
         {!sidebarEnabled ? (
-          <Tooltip title="Pin to sidebar">
+          <Tooltip title="固定到侧边栏">
             <Button
               type="link"
               size="small"
-              about="Pin to sidebar"
+              about="固定到侧边栏"
               onClick={() => views.expandFilters()}
               style={{ display: "inline-flex", alignItems: "center" }}
               icon={<Icon icon={FaCaretSquareRight} size={18} />}

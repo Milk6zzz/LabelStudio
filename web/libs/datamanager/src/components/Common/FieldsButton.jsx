@@ -37,9 +37,9 @@ const FieldsMenu = observer(({ columns, WrapperComponent, onClick, onReset, sele
     return (
       <Menu.Item key={col.key} name={col.key} onClick={onClick}>
         {WrapperComponent && col.wra !== false ? (
-          <WrapperComponent column={col}>{col.title}</WrapperComponent>
+          <WrapperComponent column={col}>{col.translatedTitle ?? col.title}</WrapperComponent>
         ) : (
-          col.title
+          col.translatedTitle ?? col.title
         )}
       </Menu.Item>
     );
@@ -73,7 +73,7 @@ const FieldsMenu = observer(({ columns, WrapperComponent, onClick, onReset, sele
         {filteredColumns.map((col) => {
           if (col.children) {
             return (
-              <Menu.Group key={col.key} title={col.title}>
+              <Menu.Group key={col.key} title={col.translatedTitle ?? col.title}>
                 {col.children.map((col) => MenuItem(col, () => onClick?.(col)))}
               </Menu.Group>
             );

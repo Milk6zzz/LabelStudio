@@ -52,10 +52,10 @@ export const FilterLine = observer(({ filter, availableFilters, index, view, sid
             onChange={(value) => filter.setFilterDelayed(value)}
             optionRender={({ item: { original: filter } }) => (
               <Elem name="selector">
-                {filter.field.title}
+                {filter.field.translatedTitle ?? filter.field.title}
                 {filter.field.parent && (
                   <Tag size="small" className="filters-data-tag" color="#1d91e4" style={{ marginLeft: 7 }}>
-                    {filter.field.parent.title}
+                    {filter.field.parent.translatedTitle ?? filter.field.parent.title}
                   </Tag>
                 )}
               </Elem>
