@@ -36,13 +36,61 @@ const findSelectedChild = (children, value) => {
   }, null);
 };
 
-export const Select = ({ value, defaultValue, size, children, onChange, style, multiple, tabIndex = 0 }) => {
+export const Select = ({ value, defaultValue, size, children, onChange, style, multiple, searchable, searchPlaceholder = "Search...", tabIndex = 0 }) => {
   const dropdown = useRef();
   const rootRef = useRef();
   const [currentValue, setCurrentValue] = useState(multiple ? [].concat(value ?? []).flat(10) : value);
   const [focused, setFocused] = useState();
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const options = Children.toArray(children);
+  const allOptions = Children.toArray(children);
+
+  // Helper function to check if an option matches the search query
+  const optionMatchesSearch = (child, query) => {
+    if (!query) return true;
+    
+    const childType = child.type?.displayName;
+    
+    // For OptGroup, check if the group label matches or if any child options match
+    if (childType === "Select.OptGroup") {
+      const groupLabel = String(child.props.label ?? "").toLowerCase();
+      if (groupLabel.includes(query.toLowerCase())) return true;
+      
+      // Check child options
+      const childOptions = Children.toArray(child.props.children);
+      return childOptions.some(opt => optionMatchesSearch(opt, query));
+    }
+    
+    // For regular Option
+    if (childType === "Select.Option") {
+      // Try multiple sources for the label
+      const children = child.props.children;
+      const value = child.props.value;
+      
+      // Check children (could be string or React element)
+      if (typeof children === "string" && children.toLowerCase().includes(query.toLowerCase())) {
+        return true;
+      }
+      
+      // Check value prop
+      if (value && String(value).toLowerCase().includes(query.toLowerCase())) {
+        return true;
+      }
+      
+      // Check title prop
+      if (child.props.title && String(child.props.title).toLowerCase().includes(query.toLowerCase())) {
+        return true;
+      }
+      
+      return false;
+    }
+    
+    return false;
+  };
+
+  const options = searchable && searchQuery
+    ? allOptions.filter((child) => optionMatchesSearch(child, searchQuery))
+    : allOptions;
 
   const setValue = (newValue) => {
     let updatedValue = newValue;
@@ -138,10 +186,33 @@ export const Select = ({ value, defaultValue, size, children, onChange, style, m
       <Block ref={rootRef} name="select-dm" mod={{ size }} style={style} tabIndex={tabIndex} onKeyDown={handleKeyboard}>
         <Dropdown.Trigger
           ref={dropdown}
-          style={{ maxHeight: 280, overflow: "auto" }}
-          content={<Elem name="list">{children}</Elem>}
+          content={
+            <>
+              {searchable && (
+                <Elem name="search">
+                  <input
+                    className="select-dm__search-input"
+                    placeholder={searchPlaceholder}
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    autoFocus
+                  />
+                </Elem>
+              )}
+              <Elem name="list" style={{ maxHeight: 280, overflow: "auto" }}>
+                {searchable
+                  ? options.map((child) => cloneElement(child))
+                  : children}
+              </Elem>
+            </>
+          }
           onToggle={(visible) => {
-            if (!visible) setFocused(null);
+            if (!visible) {
+              setFocused(null);
+              setSearchQuery("");
+            }
           }}
         >
           <Elem name="selected">

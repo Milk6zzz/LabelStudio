@@ -73,7 +73,7 @@ const ProjectName = ({ name, setName, onSaveName, onSubmit, error, description, 
               target="_blank"
               rel="noreferrer"
             >
-              Learn more
+              了解更多
             </a>
           </Caption>
           {/* <HeidiTips collection="projectCreation" /> */}

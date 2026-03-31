@@ -77,13 +77,13 @@ export const panelState = {
       panelViews: [
         {
           name: "info",
-          title: "Info",
+          title: "信息",
           component: { isMobxInjector: true, wrappedComponent: { compare: null } },
           active: true,
         },
         {
           name: "history",
-          title: "History",
+          title: "历史",
           component: { isMobxInjector: true, wrappedComponent: { compare: null } },
           active: false,
         },
@@ -103,10 +103,10 @@ export const panelState = {
       alignment: "right",
       maxHeight: 500,
       panelViews: [
-        { name: "regions", title: "Regions", component: { compare: null }, active: false },
+        { name: "regions", title: "区域", component: { compare: null }, active: false },
         {
           name: "relations",
-          title: "Relations",
+          title: "关系",
           component: { isMobxInjector: true, wrappedComponent: { compare: null } },
           active: true,
         },

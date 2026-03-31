@@ -138,7 +138,7 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
             <Form.Row columnCount={1}>
               <Label text="有效载荷 URL" large />
               <Space className={rootClass.elem("url-space")}>
-                <Input name="url" className={rootClass.elem("url-input")} placeholder="URL" />
+                <Input name="url" className={rootClass.elem("url-input")} placeholder="URL 地址" />
                 <Space align="end" className={rootClass.elem("activator")}>
                   <span className={rootClass.elem("black-text")}>激活状态</span>
                   <Toggle
@@ -274,7 +274,7 @@ const WebhookDetail = ({ webhook, webhooksInfo, fetchWebhooks, onBack, onSelectA
                 取消
               </Button>
               <Button primary className={rootClass.elem("save-button")}>
-                {webhook === null ? "Add Webhook" : "Save"}
+                {webhook === null ? "新增 Webhook" : "保存"}
               </Button>
             </Elem>
           </Form>

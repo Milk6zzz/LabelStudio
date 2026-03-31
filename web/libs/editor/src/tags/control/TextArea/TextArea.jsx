@@ -185,11 +185,11 @@ const Model = types
       },
 
       requiredModal() {
-        InfoModal.warning(self.requiredmessage || `Input for the textarea "${self.name}" is required.`);
+        InfoModal.warning(self.requiredmessage || `文本区域 "${self.name}" 为必填项。`);
       },
 
       uniqueModal() {
-        InfoModal.warning("There is already an entry with that text. Please enter unique text.");
+        InfoModal.warning("“该内容已存在，请输入不重复的文本。");
       },
 
       setResult(value) {
@@ -428,7 +428,7 @@ const HtxTextArea = observer(({ item }) => {
             {showAddButton && (
               <Form.Item>
                 <Button style={{ marginTop: "10px" }} type="primary" htmlType="submit">
-                  Add
+                  添加
                 </Button>
               </Form.Item>
             )}

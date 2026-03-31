@@ -26,10 +26,16 @@ export const Dropdown = forwardRef(({ animated = true, visible = false, ...props
   const calculatePosition = useCallback(() => {
     const dropdownEl = dropdown.current;
     const parent = triggerRef?.current ?? dropdownEl.parentNode;
-    const { left, top } = alignElements(parent, dropdownEl, `bottom-${props.align ?? "left"}`);
+    const { left, top } = alignElements(
+      parent,
+      dropdownEl,
+      `bottom-${props.align ?? "left"}`,
+      0,
+      props.openUpwardForShortViewport ?? true,
+    );
 
     setOffset({ left, top });
-  }, [triggerRef]);
+  }, [triggerRef, props.openUpwardForShortViewport]);
 
   const dropdownIndex = useMemo(() => {
     return lastIndex++;

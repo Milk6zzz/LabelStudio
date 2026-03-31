@@ -39,7 +39,7 @@ export const MachineLearningSettings = () => {
   const startTrainingModal = useCallback(
     (backend) => {
       const modalProps = {
-        title: "Start Model Training",
+        title: "开始模型训练",
         style: { width: 760 },
         closeOnClickOutside: true,
         body: <StartModelTraining backend={backend} />,
@@ -53,7 +53,7 @@ export const MachineLearningSettings = () => {
   const showRequestModal = useCallback(
     (backend) => {
       const modalProps = {
-        title: "Test Request",
+        title: "测试请求",
         style: { width: 760 },
         closeOnClickOutside: true,
         body: <TestRequest backend={backend} />,
@@ -68,7 +68,7 @@ export const MachineLearningSettings = () => {
     (backend) => {
       const action = backend ? "updateMLBackend" : "addMLBackend";
       const modalProps = {
-        title: `${backend ? "Edit" : "Connect"} Model`,
+        title: `${backend ? "编辑" : "连接"} 模型`,
         style: { width: 760 },
         closeOnClickOutside: false,
         body: (
@@ -131,18 +131,18 @@ export const MachineLearningSettings = () => {
         {backends.length > 0 && (
           <>
             <Description>
-              A connected model has been detected! If you wish to fetch predictions from this model, please follow these
-              steps:
+              已检测到已连接的模型！若要从该模型获取预测结果，请按以下步骤操作：
               <br />
               <br />
-              1. Navigate to the <i>Data Manager</i>.<br />
-              2. Select the desired tasks.
+              1. 进入 <i>数据管理器</i>。<br />
+              2. 选择需要的任务。
               <br />
-              3. Click on <i>Retrieve predictions</i> from the <i>Actions</i> menu.
+              3. 在 <i>操作</i> 菜单中点击 <i>获取预测</i>。
             </Description>
             <Description>
-              If you want to use the model predictions for prelabeling, please configure this in the{" "}
-              <NavLink to="annotation">Annotation settings</NavLink>.
+              如果希望将模型预测用于预标注，请在
+              <NavLink to="annotation">标注设置</NavLink>
+              中进行配置。
             </Description>
           </>
         )}
@@ -155,12 +155,12 @@ export const MachineLearningSettings = () => {
         >
           {backends.length > 0 && (
             <Form.Row columnCount={1}>
-              <Label text="Configuration" large />
+              <Label text="配置" large />
 
               <div>
                 <Toggle
-                  label="Start model training on annotation submission"
-                  description="This option will send a request to /train with information about annotations. You can use this to enable an Active Learning loop. You can also manually start training through model menu in its card."
+                  label="在提交标注后启动模型训练"
+                  description="该选项会向 /train 发送包含标注信息的请求。你可以利用它启用主动学习循环，也可在模型卡片的菜单中手动开始训练。"
                   name="start_training_on_annotation_update"
                 />
               </div>
@@ -170,10 +170,10 @@ export const MachineLearningSettings = () => {
           {backends.length > 0 && (
             <Form.Actions>
               <Form.Indicator>
-                <span case="success">Saved!</span>
+                <span case="success">已保存！</span>
               </Form.Indicator>
               <Button type="submit" look="primary" style={{ width: 120 }}>
-                Save
+                保存
               </Button>
             </Form.Actions>
           )}

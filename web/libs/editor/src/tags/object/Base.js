@@ -86,7 +86,7 @@ const ObjectBase = types
         if (exceeded.length) {
           const label = exceeded[0];
 
-          InfoModal.warning(`You can't use ${label.value} more than ${label.maxUsages} time(s)`);
+          InfoModal.warning(`标签 ${label.value} 最多可使用 ${label.maxUsages} 次`);
         }
         self.annotation.unselectAll();
       }

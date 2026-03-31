@@ -89,7 +89,7 @@ const HtxTextAreaResultLine = forwardRef(
         {canDelete && !collapsed && !readOnly && (
           <Elem
             name="action"
-            aria-label="Delete Region"
+            aria-label="删除区域"
             tag={Button}
             icon={<IconTrash />}
             size="small"

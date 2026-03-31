@@ -7,7 +7,7 @@ export type RegionLabelProps = {
 export const RegionLabel = observer(({ item }: RegionLabelProps) => {
   const { type } = item ?? {};
   if (!type) {
-    return "No Label";
+    return "无标签";
   }
   if (type.includes("label")) {
     return item.value;
@@ -25,7 +25,7 @@ export const RegionLabel = observer(({ item }: RegionLabelProps) => {
           return [
             index ? ", " : null,
             <Elem key={label.id} style={{ color }}>
-              {label.value || "No label"}
+              {label.value || "无标签"}
             </Elem>,
           ];
         })}

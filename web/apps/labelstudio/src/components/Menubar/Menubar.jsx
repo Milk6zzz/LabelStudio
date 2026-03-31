@@ -157,7 +157,7 @@ export const Menubar = ({ enabled, defaultOpened, defaultPinned, children, onSid
                   <>
                     <Menu.Divider />
                     <Menu.Item className={cn("newsletter-menu-item")} href="/user/account" data-external>
-                      <span>Please check new notification settings in the Account & Settings page</span>
+                      <span>请前往“账户与设置”页面检查新的通知设置</span>
                       <span className={cn("newsletter-menu-badge")} />
                     </Menu.Item>
                   </>

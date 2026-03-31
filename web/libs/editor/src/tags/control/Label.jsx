@@ -153,7 +153,7 @@ const Model = types
         !self.selected &&
         !self.canBeUsed(affectedRegions.filter((region) => region.results).length)
       ) {
-        InfoModal.warning(`You can't use ${self.value} more than ${self.maxUsages} time(s)`);
+        InfoModal.warning(`标签 ${self.value} 最多可使用 ${self.maxUsages} 次`);
         return;
       }
 

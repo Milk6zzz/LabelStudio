@@ -73,7 +73,7 @@ const savePanel = (name: PanelType, panelData: PanelBBox) => {
 
 const panelView: Record<PanelType, PanelView> = {
   outliner: {
-    title: "Outliner",
+    title: "标注列表",
     component: OutlinerPanel as FC<PanelProps>,
     icon: IconHamburger,
   },

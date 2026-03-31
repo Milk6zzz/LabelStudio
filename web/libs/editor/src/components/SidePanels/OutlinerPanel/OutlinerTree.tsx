@@ -419,7 +419,7 @@ const RootTitle: FC<any> = observer(
             {item?.text && <Elem name="text">{item.text.replace(/\\n/g, "\n")}</Elem>}
             {item?.isDrawing && (
               <Elem tag="span" name="incomplete">
-                <Tooltip title={`Incomplete ${item.type?.replace("region", "") ?? "region"}`}>
+                <Tooltip title={`未完成的 ${item.type?.replace("region", "") ?? "区域"}`}>
                   <IconWarning />
                 </Tooltip>
               </Elem>
@@ -502,7 +502,7 @@ const RegionControls: FC<RegionControlsProps> = observer(
     return (
       <Elem name="controls" mod={{ withControls: hasControls, newUI: isFF(FF_DEV_3873) }}>
         {isFF(FF_DEV_3873) ? (
-          <Tooltip title={"Confidence Score"}>
+          <Tooltip title={"置信分数"}>
             <Elem name="control-wrapper">
               <Elem name="control" mod={{ type: "predict" }}>
                 {item?.origin === "prediction" && <LsSparks style={{ width: 18, height: 18 }} />}

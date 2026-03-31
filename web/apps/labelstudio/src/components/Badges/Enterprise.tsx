@@ -10,7 +10,7 @@ export const EnterpriseBadge: FC<{
     <Block name="enterprise-badge" mod={{ filled }}>
       <Elem name="label">
         <Elem name="icon" tag={IconSpark} />
-        Enterprise
+        企业版
       </Elem>
     </Block>
   );

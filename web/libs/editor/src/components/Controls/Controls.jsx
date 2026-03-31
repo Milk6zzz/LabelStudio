@@ -34,7 +34,7 @@ export default inject("store")(
     const updateButtonClassName = cn("update-btn").toClassName();
 
     if (store.task) {
-      taskInformation = <h4 className={`${styles.task} ${taskInfoClassName}`}>Task ID: {store.task.id}</h4>;
+      taskInformation = <h4 className={`${styles.task} ${taskInfoClassName}`}>任务 ID：{store.task.id}</h4>;
     }
 
     /**
@@ -59,7 +59,7 @@ export default inject("store")(
 
       if (store.hasInterface("skip")) {
         skipButton = (
-          <Tooltip title="Cancel (skip) task: [ Ctrl+Space ]" mouseEnterDelay={TOOLTIP_DELAY}>
+          <Tooltip title="取消（跳过）任务：[ Ctrl+Space ]" mouseEnterDelay={TOOLTIP_DELAY}>
             <Button
               disabled={disabled}
               look="danger"
@@ -74,7 +74,7 @@ export default inject("store")(
 
       if ((userGenerate && !sentUserGenerate) || (store.explore && !userGenerate && store.hasInterface("submit"))) {
         submitButton = (
-          <Tooltip title="Save results: [ Ctrl+Enter ]" mouseEnterDelay={TOOLTIP_DELAY}>
+          <Tooltip title="保存结果：[ Ctrl+Enter ]" mouseEnterDelay={TOOLTIP_DELAY}>
             <Button
               disabled={disabled}
               look="primary"
@@ -90,7 +90,7 @@ export default inject("store")(
 
       if ((userGenerate && sentUserGenerate) || (!userGenerate && store.hasInterface("update"))) {
         updateButton = (
-          <Tooltip title="Update this task: [ Alt+Enter ]" mouseEnterDelay={TOOLTIP_DELAY}>
+          <Tooltip title="更新此任务：[ Alt+Enter ]" mouseEnterDelay={TOOLTIP_DELAY}>
             <Button
               disabled={disabled}
               look="primary"

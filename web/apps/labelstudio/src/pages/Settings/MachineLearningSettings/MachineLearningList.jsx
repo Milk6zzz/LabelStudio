@@ -47,8 +47,8 @@ const BackendCard = ({ backend, onStartTrain, onEdit, onDelete, onTestRequest })
   const confirmDelete = useCallback(
     (backend) => {
       confirm({
-        title: "Delete ML Backend",
-        body: "This action cannot be undone. Are you sure?",
+        title: "删除 ML 后端",
+        body: "此操作无法撤销，是否确认？",
         buttonLook: "destructive",
         onOk() {
           onDelete?.(backend);
@@ -73,12 +73,12 @@ const BackendCard = ({ backend, onStartTrain, onEdit, onDelete, onTestRequest })
             align="right"
             content={
               <Menu size="medium" contextual>
-                <Menu.Item onClick={() => onEdit(backend)}>Edit</Menu.Item>
-                <Menu.Item onClick={() => onTestRequest(backend)}>Send Test Request</Menu.Item>
-                <Menu.Item onClick={() => onStartTrain(backend)}>Start Training</Menu.Item>
+              <Menu.Item onClick={() => onEdit(backend)}>编辑</Menu.Item>
+              <Menu.Item onClick={() => onTestRequest(backend)}>发送测试请求</Menu.Item>
+              <Menu.Item onClick={() => onStartTrain(backend)}>开始训练</Menu.Item>
                 <Menu.Divider />
                 <Menu.Item onClick={() => confirmDelete(backend)} isDangerous>
-                  Delete
+                删除
                 </Menu.Item>
               </Menu>
             }
@@ -92,7 +92,7 @@ const BackendCard = ({ backend, onStartTrain, onEdit, onDelete, onTestRequest })
         <div className={rootClass.elem("group")}>{truncate(backend.url, 20, 10, "...")}</div>
         <div className={rootClass.elem("group")}>
           <Tooltip title={format(parseISO(backend.created_at), "yyyy-MM-dd HH:mm:ss")}>
-            <span>Created&nbsp;{formatDistanceToNow(parseISO(backend.created_at), { addSuffix: true })}</span>
+            <span>创建于&nbsp;{formatDistanceToNow(parseISO(backend.created_at), { addSuffix: true })}</span>
           </Tooltip>
         </div>
       </div>
@@ -107,11 +107,11 @@ const BackendState = ({ backend }) => {
     <div className={cn("ml").elem("status")}>
       <span className={cn("ml").elem("indicator").mod({ state })} />
       <Oneof value={state} className={cn("ml").elem("status-label")}>
-        <span case="DI">Disconnected</span>
-        <span case="CO">Connected</span>
-        <span case="ER">Error</span>
-        <span case="TR">Training</span>
-        <span case="PR">Predicting</span>
+        <span case="DI">已断开</span>
+        <span case="CO">已连接</span>
+        <span case="ER">错误</span>
+        <span case="TR">训练中</span>
+        <span case="PR">预测中</span>
       </Oneof>
     </div>
   );

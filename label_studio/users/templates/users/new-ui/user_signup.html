@@ -3,14 +3,14 @@
 
 {% block user_content %}
   <div class="form-wrapper">
-    <h2>Sign Up</h2>
+    <h2>注册</h2>
     <form id="signup-form" class="signup-form"
         action="{% url 'user-signup' %}?{% if next %}&next={{ next }}{% endif %}{% if token %}&token={{ token }}{% endif %}"
         method="post"
     >
     {% csrf_token %}
       <div class="form-row">
-        <label for="email">Email Address</label>
+        <label for="email">邮箱地址</label>
         <div class="email-row">
           <input type="email" class="lsf-input-ls signup-input email-input" name="email" id="email" value="{{ user_form.data.email }}">
           <button type="button" id="send-code-btn" class="lsf-button-ls send-code-btn">发送验证码</button>
@@ -25,12 +25,12 @@
         <p id="email-code-error" class="error-message" hidden></p>
       </div>
       <div class="form-row">
-        <label for="email_code">Verification Code</label>
+        <label for="email_code">验证码</label>
         <input type="text" class="lsf-input-ls signup-input" name="email_code" id="email_code" placeholder="请输入6位验证码" maxlength="6">
         <p id="code-error" class="error-message" hidden></p>
       </div>
       <div class="form-row">
-        <label for="password">Password</label>
+        <label for="password">密码</label>
         <input type="password" class="lsf-input-ls signup-input" name="password" id="password">
         {% if user_form.errors.password %}
           <ul class="field_errors">
@@ -49,7 +49,7 @@
           </p>
         {% endfor %}
       {% endif %}
-      <p><button type="submit" aria-label="Create Account" class="lsf-button-ls lsf-button-ls_look_primary submit-btn">Create Account</button></p>
+      <p><button type="submit" aria-label="Create Account" class="lsf-button-ls lsf-button-ls_look_primary submit-btn">创建账号</button></p>
     </form>
 
     <script>
@@ -248,7 +248,7 @@
     </script>
   </div>
   <div class="text-wrapper">
-    <p class="">Already have an account?</p>
-    <a href="{{ settings.HOSTNAME }}/user/login">Log in</a>
+    <p class="">已有账号？</p>
+    <a href="{{ settings.HOSTNAME }}/user/login">去登录</a>
   </div>
 {% endblock %}

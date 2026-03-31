@@ -54,9 +54,9 @@ export const VersionNotifier = ({ showNewVersion, showCurrentVersion }) => {
         </Elem>
         <Elem name="content">
           <Elem name="title" data-date={updateTime}>
-            {latestVersion} Available
+            {latestVersion} 可用
           </Elem>
-          <Elem name="description">Current version: {version}</Elem>
+          <Elem name="description">当前版本：{version}</Elem>
         </Elem>
       </a>
     </Block>

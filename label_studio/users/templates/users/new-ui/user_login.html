@@ -2,15 +2,15 @@
 
 {% block user_content %}
   <div class="form-wrapper">
-    <h2>Log in</h2>
+    <h2>登录</h2>
     <form id="login-form" action="{% url 'user-login' %}{% if next %}?next={{ next }}{% endif %}" method="post">
       {% csrf_token %}
       <div class="input-wrapper">
-        <label>Email Address</label>
+        <label>邮箱地址</label>
         <input type="text" class="lsf-input-ls" name="email" id="email" value="{{ form.data.email }}">
       </div>
       <div class="input-wrapper">
-        <label>Password</label>
+        <label>密码</label>
         <input type="password" class="lsf-input-ls" name="password" id="password">
       </div>
       {% if form.non_field_errors %}
@@ -22,15 +22,15 @@
       {% endif %}
       <div class="form-group">
         <input type="checkbox" id="persist_session" name="persist_session" class="lsf-checkbox-ls" checked="checked" style="width: auto;" />
-        <label for="persist_session">Keep me logged in this browser</label>
+        <label for="persist_session">在本浏览器中保持登录状态</label>
       </div>
-      <button type="submit" aria-label="Log In" class="lsf-button-ls lsf-button-ls_look_primary">Log in</button>
+      <button type="submit" aria-label="Log In" class="lsf-button-ls lsf-button-ls_look_primary">登录</button>
     </form>
   </div>
   {% if not settings.DISABLE_SIGNUP_WITHOUT_LINK %}
   <div class="text-wrapper">
-    <p class="">Don't have an account?</p>
-    <a href="{{ settings.HOSTNAME }}/user/signup">Sign up</a>
+    <p class="">还没有账号？</p>
+    <a href="{{ settings.HOSTNAME }}/user/signup">去注册</a>
   </div>
   {% endif %}
 {% endblock %}

@@ -106,7 +106,7 @@ export const LabelButton = injector(({ store, canLabel, size, target, selectedCo
             style={primaryStyle}
             onClick={onLabelAll}
           >
-            Label {selectedCount ? selectedCount : "All"} Task{!selectedCount || selectedCount > 1 ? "s" : ""}
+            {selectedCount ? `标注 ${selectedCount} 个任务` : '标注全部任务'}
           </Button>
           <Button
             ref={triggerRef}
@@ -120,7 +120,7 @@ export const LabelButton = injector(({ store, canLabel, size, target, selectedCo
           </Button>
         </div>
         <Button size={size} style={secondStyle} mod={{ size: size ?? "medium", disabled }} onClick={onLabelVisible}>
-          Label Tasks As Displayed
+          标注当前显示的任务
         </Button>
       </div>
     </Interface>

@@ -287,7 +287,7 @@ const Model = types
     },
 
     requiredModal() {
-      InfoModal.warning(self.requiredmessage || `DateTime "${self.name}" is required.`);
+      InfoModal.warning(self.requiredmessage || `日期时间 "${self.name}" 为必填项。`);
     },
   }))
   .actions((self) => {
@@ -307,11 +307,11 @@ const Model = types
 
         const { min, max } = self;
 
-        if (min && date < min) errors.push(`min date is ${min}`);
-        if (max && date > max) errors.push(`max date is ${max}`);
+        if (min && date < min) errors.push(`最小日期为 ${min}`);
+        if (max && date > max) errors.push(`最大日期为 ${max}`);
 
         if (errors.length) {
-          InfoModal.warning(`Date "${date}" is not valid: ${errors.join(", ")}.`);
+          InfoModal.warning(`日期 "${date}" 无效：${errors.join(", ")}。`);
           return false;
         }
         return true;
@@ -374,7 +374,7 @@ const HtxDateTime = inject("store")(
             value={item.month}
             onChange={disabled ? undefined : item.onMonthChange}
           >
-            <option value="">Month...</option>
+            <option value="">月份...</option>
             {item.months.map((month, index) => (
               <option key={month} value={index + 1}>
                 {month}
@@ -390,7 +390,7 @@ const HtxDateTime = inject("store")(
             value={item.year || ""}
             onChange={disabled ? undefined : item.onYearChange}
           >
-            <option value="">Year...</option>
+            <option value="">年份...</option>
             {item.years.map((year) => (
               <option key={year} value={year}>
                 {year}
