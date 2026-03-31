@@ -1,0 +1,2 @@
+import label_studio_sdk
+print(label_studio_sdk.__file__)

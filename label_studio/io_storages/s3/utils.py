@@ -7,11 +7,13 @@ import re
 from urllib.parse import urlparse
 
 import boto3
+from botocore.config import Config
 from botocore.exceptions import ClientError
 from core.utils.params import get_env
 from django.conf import settings
 
 logger = logging.getLogger(__name__)
+
 
 
 def get_client_and_resource(
@@ -20,24 +22,44 @@ def get_client_and_resource(
     aws_access_key_id = aws_access_key_id or get_env('AWS_ACCESS_KEY_ID')
     aws_secret_access_key = aws_secret_access_key or get_env('AWS_SECRET_ACCESS_KEY')
     aws_session_token = aws_session_token or get_env('AWS_SESSION_TOKEN')
+    resolved_region_name = region_name or get_env('S3_region') or 'us-east-1'
+    resolved_s3_endpoint = s3_endpoint or get_env('S3_ENDPOINT')
+    endpoint_host = ''
+    if resolved_s3_endpoint:
+        endpoint_host = (urlparse(resolved_s3_endpoint).netloc or resolved_s3_endpoint).lower()
+
+    # OSS S3 compatibility is sensitive to host style in signatures.
+    # For aliyuncs endpoints, prefer virtual-hosted style unless explicitly overridden.
+    default_addressing_style = 'virtual' if 'aliyuncs.com' in endpoint_host else 'auto'
+    addressing_style = get_env('S3_ADDRESSING_STYLE') or default_addressing_style
     logger.debug(
         f'Create boto3 session with '
         f'access key id={aws_access_key_id}, '
         f'secret key={aws_secret_access_key[:4] + "..." if aws_secret_access_key else None}, '
-        f'session token={aws_session_token}'
+        f'session token={aws_session_token}, '
+        f'region={resolved_region_name}, '
+        f'endpoint={resolved_s3_endpoint}, '
+        f'addressing_style={addressing_style}'
     )
+
     session = boto3.Session(
         aws_access_key_id=aws_access_key_id,
         aws_secret_access_key=aws_secret_access_key,
         aws_session_token=aws_session_token,
+        region_name=resolved_region_name,
     )
-    settings = {'region_name': region_name or get_env('S3_region') or 'us-east-1'}
-    s3_endpoint = s3_endpoint or get_env('S3_ENDPOINT')
-    if s3_endpoint:
-        settings['endpoint_url'] = s3_endpoint
-    client = session.client('s3', config=boto3.session.Config(signature_version='s3v4'), **settings)
-    resource = session.resource('s3', config=boto3.session.Config(signature_version='s3v4'), **settings)
-    return client, resource
+
+    client_kwargs = {
+        'region_name': resolved_region_name,
+        'config': Config(signature_version='s3v4', s3={'addressing_style': addressing_style}),
+    }
+    if resolved_s3_endpoint:
+        client_kwargs['endpoint_url'] = resolved_s3_endpoint
+
+    s3 = session.client('s3', **client_kwargs)
+    res = session.resource('s3', **client_kwargs)
+    return s3, res
+
 
 
 def resolve_s3_url(url, client, presign=True, expires_in=3600):
@@ -135,3 +157,30 @@ class AWS(object):
                 logger.debug(key + ' matches file pattern')
                 return ''
         return 'No objects found matching the provided glob pattern'
+
+
+
+
+def catch_and_reraise_from_none(func):
+    """
+    For S3 storages - if s3_endpoint is not on a known domain, catch exception and
+    raise a new one with the previous context suppressed. See also: https://peps.python.org/pep-0409/
+    """
+
+    def wrapper(self, *args, **kwargs):
+        try:
+            return func(self, *args, **kwargs)
+        except Exception as e:
+            if self.s3_endpoint and (
+                domain := extractor.extract_urllib(urlparse(self.s3_endpoint)).registered_domain.lower()
+            ) not in [trusted_domain.lower() for trusted_domain in settings.S3_TRUSTED_STORAGE_DOMAINS]:
+                logger.error(f'Exception from unrecognized S3 domain: {e}', exc_info=True)
+                raise S3StorageError(
+                    f'Debugging info is not available for s3 endpoints on domain: {domain}. '
+                    'Please contact your Label Studio devops team if you require detailed error reporting for this domain.'
+                ) from None
+            else:
+                raise e
+
+    return wrapper
+

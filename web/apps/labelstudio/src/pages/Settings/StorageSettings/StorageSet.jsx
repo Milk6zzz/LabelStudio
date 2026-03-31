@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useState, useEffect } from "react";
 import { Button, Columns } from "../../../components";
 import { confirm, modal } from "../../../components/Modal/Modal";
 import { Spinner } from "../../../components/Spinner/Spinner";
@@ -121,7 +121,7 @@ export const StorageSet = ({ title, target, rootClass, buttonLabel }) => {
     [fetchStorages],
   );
 
-  useEffect(() => {
+   useEffect(() => {
     fetchStorages();
   }, [fetchStorages]);
 
