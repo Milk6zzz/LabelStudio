@@ -136,37 +136,37 @@ const LayoutSettings = observer(({ store }) => {
             setTimeout(triggerResizeEvent);
           }}
         >
-          Move sidepanel to the bottom
+          将侧边面板移动到底部
         </Checkbox>
       </Elem>
 
       <Elem name="field">
         <Checkbox checked={store.settings.displayLabelsByDefault} onChange={store.settings.toggleSidepanelModel}>
-          Display Labels by default in Results panel
+          在结果面板中默认显示标签
         </Checkbox>
       </Elem>
 
       <Elem name="field">
         <Checkbox
-          value="Show Annotations panel"
+          value="显示标注面板"
           defaultChecked={store.settings.showAnnotationsPanel}
           onChange={() => {
             store.settings.toggleAnnotationsPanel();
           }}
         >
-          Show Annotations panel
+          显示标注面板
         </Checkbox>
       </Elem>
 
       <Elem name="field">
         <Checkbox
-          value="Show Predictions panel"
+          value="显示预测面板"
           defaultChecked={store.settings.showPredictionsPanel}
           onChange={() => {
             store.settings.togglePredictionsPanel();
           }}
         >
-          Show Predictions panel
+          显示预测面板
         </Checkbox>
       </Elem>
 

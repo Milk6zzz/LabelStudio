@@ -1,4 +1,5 @@
 import { formatDistance } from "date-fns";
+import { zhCN } from "date-fns/locale";
 import { useCallback, useEffect, useState, useRef } from "react";
 import { Dropdown, Pagination, Spinner, Userpic } from "../../../components";
 import { usePage, usePageSize } from "../../../components/Pagination/Pagination";
@@ -13,7 +14,7 @@ import { confirm } from "../../../components/Modal/Modal";
 
 // 角色映射显示
 const ROLE_DISPLAY = {
-  'owner': 'Owner',
+  'owner': '所有者',
   'admin': '管理员',
   'annotator': '标注员'
 };
@@ -319,7 +320,7 @@ export const PeopleList = ({ onSelect, selectedUser, defaultSelected }) => {
   }, [usersList, defaultSelected, selectUser]);
 
   const renderRoleDisplay = useCallback((role) => {
-    return ROLE_DISPLAY[role] || 'Unknown Role';
+    return ROLE_DISPLAY[role] || '未知角色';
   }, []);
 
   // 显示角色切换确认对话框
@@ -401,7 +402,7 @@ export const PeopleList = ({ onSelect, selectedUser, defaultSelected }) => {
                         {`${user.first_name || ''} ${user.last_name || ''}`.trim() || '-'}
                       </Elem>
                       <Elem name="field" mix="last-activity">
-                        {user.last_activity ? formatDistance(new Date(user.last_activity), new Date(), { addSuffix: true }) : '-'}
+                        {user.last_activity ? formatDistance(new Date(user.last_activity), new Date(), { addSuffix: true, locale: zhCN }) : '-'}
                       </Elem>
                       <Elem name="field" mix="role">
                         <Elem name="role-info">
@@ -454,7 +455,7 @@ export const PeopleList = ({ onSelect, selectedUser, defaultSelected }) => {
                                 fontWeight: 'normal'
                               }}
                             >
-                              Delete
+                              删除
                             </button>
                           </Elem>
                         )}
@@ -465,7 +466,7 @@ export const PeopleList = ({ onSelect, selectedUser, defaultSelected }) => {
               </Elem>
             </Elem>
           ) : (
-            <div style={{ padding: "20px", textAlign: "center" }}>No users found</div>
+            <div style={{ padding: "20px", textAlign: "center" }}>未找到用户</div>
           )}
         </Elem>
         {!isLoading && usersList && usersList.length > 0 && (

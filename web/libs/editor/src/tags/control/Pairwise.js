@@ -97,7 +97,7 @@ const Model = types
 
     afterCreate() {
       if (self.names.length !== 2 || self.names[0] === self.names[1]) {
-        InfoModal.error("Incorrect toName parameter on Pairwise, must be two names separated by a comma: name1,name2");
+        InfoModal.error("Pairwise 的 toName 参数不正确，必须是用逗号分隔的两个名称：name1,name2");
       }
 
       let selection = {};

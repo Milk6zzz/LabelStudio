@@ -29,12 +29,12 @@ export const TestRequest = ({ backend }) => {
           sendTestRequest(backend);
         }}
       >
-        Send Request
+        发送请求
       </Button>
-      <Caption>This sends a test request to the prediction endpoint of the ML Backend using a random task.</Caption>
+      <Caption>这会向 ML 后端的预测接口发送一个使用随机任务的测试请求。</Caption>
       <Elem name={"blocks"}>
         <Elem name={"left"}>
-          <h4>Request</h4>
+          <h4>请求</h4>
           <Elem name={"code"}>
             <pre>
               {testResponse.url && "POST"} {testResponse.url}
@@ -45,7 +45,7 @@ export const TestRequest = ({ backend }) => {
           </Elem>
         </Elem>
         <Elem name={"right"}>
-          <h4>Response</h4>
+          <h4>响应</h4>
           <Elem name={"code"}>
             <pre>
               {testResponse.status}

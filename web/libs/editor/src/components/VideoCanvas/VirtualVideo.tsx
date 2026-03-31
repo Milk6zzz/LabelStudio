@@ -63,7 +63,7 @@ export const canPlayUrl = async (url: string) => {
   const modalExists = document.querySelector(".ant-modal");
 
   if (!supported && !modalExists)
-    InfoModal.error("There has been an error rendering your video, please check the format is supported");
+    InfoModal.error("视频渲染出错，请检查视频格式是否受支持");
   return supported;
 };
 

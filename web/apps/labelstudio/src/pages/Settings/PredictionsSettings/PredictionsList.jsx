@@ -43,8 +43,8 @@ const VersionCard = ({ version, selected, onSelect, editable, onDelete }) => {
   const confirmDelete = useCallback(
     (version) => {
       confirm({
-        title: "Delete Predictions",
-        body: "This action cannot be undone. Are you sure?",
+        title: "删除预测结果",
+        body: "此操作无法撤销，是否确认？",
         buttonLook: "destructive",
         onOk() {
           onDelete?.(version);
@@ -60,7 +60,7 @@ const VersionCard = ({ version, selected, onSelect, editable, onDelete }) => {
         <div className={rootClass.elem("title")}>
           {version.model_version}
           {version.model_version === "undefined" && (
-            <Tooltip title="Model version is undefined. Likely means that model_version field was missing when predictions were imported.">
+            <Tooltip title="模型版本未定义。可能是在导入预测结果时缺少了 model_version 字段。">
               <IconInfoOutline className={cn("help-icon")} width="14" height="14" />
             </Tooltip>
           )}
@@ -71,7 +71,7 @@ const VersionCard = ({ version, selected, onSelect, editable, onDelete }) => {
             &nbsp;{version.count}
           </div>
           <div className={rootClass.elem("group")}>
-            Last prediction created&nbsp;
+            最近预测创建于&nbsp;
             <Tooltip title={format(parseISO(version.latest), "yyyy-MM-dd HH:mm:ss")}>
               <span>{formatDistanceToNow(parseISO(version.latest), { addSuffix: true })}</span>
             </Tooltip>
@@ -84,7 +84,7 @@ const VersionCard = ({ version, selected, onSelect, editable, onDelete }) => {
           content={
             <Menu size="medium" contextual>
               <Menu.Item onClick={() => confirmDelete(version)} isDangerous>
-                Delete
+                删除
               </Menu.Item>
             </Menu>
           }

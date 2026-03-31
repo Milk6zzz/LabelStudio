@@ -40,7 +40,7 @@ export const ErrorWrapper = ({
           name="heidi"
           src={absoluteURL("/static/images/opossum_broken.svg")}
           height="111"
-          alt="Heidi's down"
+          alt="Heidi 出故障了"
         />
       )}
 
@@ -79,8 +79,8 @@ export const ErrorWrapper = ({
       {(version || errorId) && (
         <Elem name="version">
           <Space>
-            {version && `Version: ${version}`}
-            {errorId && `Error ID: ${errorId}`}
+            {version && `版本：${version}`}
+            {errorId && `错误 ID：${errorId}`}
           </Space>
         </Elem>
       )}
@@ -88,17 +88,17 @@ export const ErrorWrapper = ({
       <Elem name="actions">
         <Space spread>
           <Elem tag={Button} name="action-slack" target="_blank" icon={<LsSlack />} href={SLACK_INVITE_URL}>
-            Ask on Slack
+            在 Slack 提问
           </Elem>
 
           <Space size="small">
             {preparedStackTrace && (
               <Button disabled={copied} onClick={copyStacktrace} style={{ width: 180 }}>
-                {copied ? "Copied" : "Copy Stacktrace"}
+                {copied ? "已复制" : "复制堆栈信息"}
               </Button>
             )}
-            {onGoBack && <Button onClick={onGoBack}>Go Back</Button>}
-            {onReload && <Button onClick={onReload}>Reload</Button>}
+            {onGoBack && <Button onClick={onGoBack}>返回</Button>}
+            {onReload && <Button onClick={onReload}>重新加载</Button>}
           </Space>
         </Space>
       </Elem>

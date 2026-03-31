@@ -49,7 +49,7 @@ export const ViewColumnTypeShort = (type) => typeShortMap[type] || "str";
 const typeNameMap = {
   String: "字符串",
   Number: "数值",
-  Boolean: "Boolean",
+  Boolean: "布尔值",
   Datetime: "日期时间",
   Image: "图片",
   Audio: "音频",
@@ -60,7 +60,7 @@ const typeNameMap = {
   TimeSeries: "时间序列",
 };
 
-export const ViewColumnTypeName = (type) => typeNameMap[type] || "String";
+export const ViewColumnTypeName = (type) => typeNameMap[type] || "字符串";
 
 const COLUMN_TITLE_MAP = {
   "ID": "ID",

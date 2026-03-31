@@ -93,14 +93,14 @@ export const Select: SelectComponent<SelectProps> = ({
   style,
   multiple,
   searchable,
-  searchPlaceholder = "Search...",
+  searchPlaceholder = "搜索...",
   renderMultipleSelected,
   onChange,
   variant,
   surface,
   dataTestid,
   tabIndex = 0,
-  placeholder = "Select value",
+  placeholder = "选择值",
 }) => {
   const dropdown = useRef<any>();
   const rootRef = useRef();
@@ -196,7 +196,7 @@ export const Select: SelectComponent<SelectProps> = ({
       return renderMultipleSelected(Array.isArray(currentValue) ? currentValue : [currentValue || ""]);
     }
     if (multiple && Array.isArray(currentValue) && currentValue?.length > 1) {
-      return <>Multiple values selected</>;
+      return <>已选择多个值</>;
     }
 
     const foundChild = findSelectedChild(children, defaultValue ?? currentValue) as any;

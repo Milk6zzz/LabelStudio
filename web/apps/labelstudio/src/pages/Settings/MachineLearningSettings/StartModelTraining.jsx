@@ -24,12 +24,10 @@ export const StartModelTraining = ({ backend }) => {
   return (
     <Block name="test-request">
       <Description style={{ marginTop: 0, maxWidth: 680 }}>
-        You're about to manually trigger your model's training process. This action will start the learning phase based
-        on how the train method is implemented in the ML Backend. Proceed to begin this process.
+        你将手动触发模型训练过程。该操作会根据 ML 后端中的训练方法实现来启动学习阶段。
         <br />
         <br />
-        *Note: Currently, there is no built-in feedback loop within this interface for tracking the training progress.
-        You'll need to monitor the model's training steps directly through the model's own tools and environment.
+        * 注意：当前界面不提供训练进度的内置反馈，你需要通过模型自身的工具和环境来监控训练步骤。
       </Description>
 
       {response || (
@@ -38,14 +36,14 @@ export const StartModelTraining = ({ backend }) => {
             onStartTraining(backend);
           }}
         >
-          Start Training
+          开始训练
         </Button>
       )}
 
       {response && (
         <>
-          <pre>Request Sent!</pre>
-          <pre>Response: {JSON.stringify(response, null, 2)}</pre>
+          <pre>请求已发送！</pre>
+          <pre>响应：{JSON.stringify(response, null, 2)}</pre>
         </>
       )}
     </Block>
