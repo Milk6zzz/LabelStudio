@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    { "source": "/react-app/:path*", "destination": "/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "http://172.23.215.180:8080" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Origin, Content-Type, Accept, Authorization" }
+      ]
+    }
+  ]
+}
